@@ -7,5 +7,5 @@ Rime imports the modules and Home Manager files in this repository directly.
 This fork removes the glass look, adds selectable asciispace wallpapers, and
 carries only the behavior Rime uses. It is not a standalone distribution.
 
-The code is MIT licensed (see `LICENSE`); sounds credit their sources in
+The code is licensed under the WTFPL (see `LICENSE`); sounds credit their sources in
 `sounds/CREDITS.md`.

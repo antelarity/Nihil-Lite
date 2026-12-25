@@ -94,7 +94,7 @@ def capabilities(settings):
             "git": level >= 1, "shell": level >= 1, "desktop": level >= 2, "home": level >= 2}
 
 DEV_FILE = "/var/lib/nihil/dev"
-CHECKOUTS = ("~/nixos-config", "~/Nihil-Shell")
+CHECKOUTS = ("~/nixos-config", "~/Nihil-Rime")
 
 
 DEMANDING = re.compile(
