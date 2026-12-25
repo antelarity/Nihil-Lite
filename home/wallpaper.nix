@@ -29,8 +29,15 @@ let
 		}
 
 		apply() {
-			local name="$1" output file scene
+			local name="$1" output file scene=""
 			[ -d "$dir/$name" ] || { echo "nihil-wallpaper: unknown wallpaper '$name'" >&2; exit 1; }
+			if [ "''${name#ascii-}" != "$name" ]; then
+				scene="$(printf '%s\n' '${sceneLines}' | jq -r --arg name "''${name#ascii-}" '.[$name]')"
+				if [ -z "$scene" ] || [ "$scene" = null ]; then
+					echo "nihil-wallpaper: unknown ascii scene '$name'" >&2
+					exit 1
+				fi
+			fi
 			install -d -m 700 "$(dirname "$state")"
 			echo "$name" > "$state"
 			ln -sfn "$dir/$name" "$state-current"
@@ -53,15 +60,13 @@ let
 			done
 			if [ "''${name#ascii-}" != "$name" ]; then
 				install -d -m 700 "$asciiDir"
-				scene="$(printf '%s\n' '${sceneLines}' | jq -r --arg name "$name" '.[$name]')"
-				if [ -z "$scene" ] || [ "$scene" = null ]; then
-					echo "nihil-wallpaper: unknown ascii scene '$name'" >&2
-					exit 1
-				fi
 				printf '%s\n' "$scene" > "$asciiDir/scene.tmp"
 				mv -f "$asciiDir/scene.tmp" "$asciiDir/scene"
 				awww clear 000000ff > /dev/null 2>&1 || true
-				${systemctl} --user start nihil-ascii > /dev/null 2>&1 || true
+				if ! ${systemctl} --user start nihil-ascii; then
+					echo "nihil-wallpaper: failed to start nihil-ascii" >&2
+					exit 1
+				fi
 			else
 				${systemctl} --user stop nihil-ascii > /dev/null 2>&1 || true
 				for output in $(${hyprctl} -j monitors | jq -r '.[].name'); do
