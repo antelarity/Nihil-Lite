@@ -118,8 +118,8 @@ Item {
         case "control": {
             const setting = data.setting ?? args.setting ?? "";
             const label = root.settingName(setting);
-            // Within a sentence in lower case, but for the names of things: Wi-Fi, Bluetooth.
-            const named = setting === "wifi" || setting === "bluetooth" ? label : label.toLocaleLowerCase();
+            // Within a sentence in lower case, but for the names of things: Wi-Fi.
+            const named = setting === "wifi" ? label : label.toLocaleLowerCase();
             if (running) return setting === "screenshot" ? Lang.toolShooting : Lang.toolControl.arg(named);
             if (setting === "lock") return Lang.actLock;
             if (setting === "wallpaper" && (data.value === "next" || data.value === "prev"))
@@ -139,8 +139,8 @@ Item {
     function settingName(setting: string): string {
         return ({ volume: Lang.settingVolume, mute: Lang.settingMute, mic: Lang.tileMic,
                   brightness: Lang.settingBrightness, dnd: Lang.settingDnd, caffeine: Lang.settingCaffeine,
-                  night: Lang.settingNight, wifi: Lang.tileWifi, bluetooth: Lang.tileBluetooth,
-                  wallpaper: Lang.settingWallpaper, glass: Lang.settingGlass,
+                  night: Lang.settingNight, wifi: Lang.tileWifi,
+                  wallpaper: Lang.settingWallpaper,
                   workspace: Lang.settingWorkspace, screenshot: Lang.tileShot, record: Lang.settingRecord,
                   lock: Lang.settingLock })[setting] ?? setting;
     }

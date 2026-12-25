@@ -168,21 +168,6 @@ Scope {
             id: scene
             anchors.fill: parent
 
-            property Item glassBackdrop: Machine.glass ? backdrop.item : null
-
-            Loader {
-                id: backdrop
-                active: Machine.glass
-                sourceComponent: Backdrop {
-                    id: behind
-                    output: root.output
-                    screenSize: Qt.vector2d(win.width, win.height)
-                    dim: 1 - Tokens.scrim * win.veil
-                    windows: win.bumps.some(bump => bump.d > 0.5) || popups.shown
-                        || Glass.underFrame(behind.monitor, root.inset, root.edge, win.width, win.height)
-                }
-            }
-
             Rectangle {
                 anchors.fill: parent
                 color: Tokens.black
@@ -199,16 +184,6 @@ Scope {
 
             FrameShape {
                 anchors.fill: parent
-                visible: !glassFrame.visible
-                inset: root.inset
-                edge: root.edge
-                bumps: win.bumps
-            }
-
-            FrameGlass {
-                id: glassFrame
-                anchors.fill: parent
-                source: scene.glassBackdrop
                 inset: root.inset
                 edge: root.edge
                 bumps: win.bumps

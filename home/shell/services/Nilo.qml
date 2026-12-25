@@ -208,14 +208,7 @@ Singleton {
         if (setting === "wifi" && flag(word, false) === null) {
             Network.join(t, answer => send(Object.assign({ op: "answer", id: id }, answer)));
             return null;
-        }
-        if (setting === "bluetooth" && flag(word, false) === null) {
-            const leave = /^disconnect\b/.test(word);
-            Bt.reach(leave ? t.replace(/^disconnect\s*/i, "") : t, !leave,
-                     answer => send(Object.assign({ op: "answer", id: id }, answer)));
-            return null;
-        }
-        if (setting === "screenshot") {
+        }        if (setting === "screenshot") {
             const mode = word === "region" ? "region" : "screen";
             Drawers.close();
             Recorder.capture(mode);
@@ -225,11 +218,9 @@ Singleton {
             dnd: [Notifs.dnd, on => Notifs.dnd = on],
             caffeine: [Caffeine.on, on => Caffeine.set(on)],
             night: [Toggles.night, on => Toggles.night = on],
-            glass: [Machine.glass, on => Machine.setGlass(on)],
             mute: [Audio.muted, on => { if (on !== Audio.muted) Audio.toggleMute(); }],
             mic: [!Audio.micMuted, on => { if (on === Audio.micMuted) Audio.toggleMic(); }],
             wifi: [Network.wifiEnabled, on => Network.setWifi(on)],
-            bluetooth: [Bt.enabled, on => Bt.setEnabled(on)],
             record: [Recorder.recording, on => { if (on !== Recorder.recording) { Drawers.close(); Recorder.toggle(); } }]
         };
         if (switches[setting]) {

@@ -18,7 +18,6 @@
 		./home/hypridle.nix
 		./home/hyprlock.nix
 		./home/zen.nix
-		./home/bluetooth.nix
 		./home/cli.nix
 		./home/refresh.nix
 		./home/shell.nix

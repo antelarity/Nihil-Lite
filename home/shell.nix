@@ -144,16 +144,75 @@ let
 
 	langQml = qml.lang;
 
-	shaders = import ../theme/shaders.nix { inherit pkgs; };
+	layoutNames = { us = "en"; gb = "en"; };
+	layoutLabels = lib.map (layout: layoutNames.${layout} or layout)
+		(lib.filter (layout: layout != "") (lib.splitString "," osConfig.services.xserver.xkb.layout));
+	keyboardLayoutQml = pkgs.writeText "KeyboardLayout.qml" ''
+		pragma Singleton
+
+		import QtQuick
+		import Quickshell
+		import Quickshell.Hyprland
+		import Quickshell.Io
+		import qs.config
+
+		Singleton {
+		    id: root
+
+		    readonly property var labels: (${builtins.toJSON layoutLabels})
+		    readonly property bool enabled: labels.length > 1
+		    property int index: 0
+		    readonly property string label: labels[index] ?? ""
+
+		    function refresh(): void {
+		        if (!reader.running)
+		            reader.running = true;
+		    }
+
+		    function next(): void {
+		        if (!enabled)
+		            return;
+		        index = (index + 1) % labels.length;
+		        Quickshell.execDetached([Config.cmd.hyprctl, "switchxkblayout", "all", "next"]);
+		    }
+
+		    Process {
+		        id: reader
+		        command: [Config.cmd.hyprctl, "-j", "devices"]
+		        stdout: StdioCollector {
+		            onStreamFinished: {
+		                try {
+		                    const keyboards = JSON.parse(text).keyboards ?? [];
+		                    const keyboard = keyboards.find(k => k.main) ?? keyboards[0];
+		                    if (keyboard && Number.isInteger(keyboard.active_layout_index))
+		                        root.index = keyboard.active_layout_index;
+		                } catch (e) {
+		                    console.warn("nihil: keyboard layout:", e);
+		                }
+		            }
+		        }
+		    }
+
+		    Connections {
+		        target: Hyprland
+		        function onRawEvent(event: var): void {
+		            if (event.name === "activelayout")
+		                root.refresh();
+		        }
+		    }
+
+		    Component.onCompleted: root.refresh()
+		}
+	'';
 
 	shell = pkgs.runCommand "nihil-shell" { } ''
 		cp -r ${./shell} $out
 		chmod -R u+w $out
-		cp ${shaders}/*.qsb $out/shaders/
 		mkdir -p $out/config
 		cp ${tokensQml} $out/theme/Tokens.qml
 		cp ${configQml} $out/config/Config.qml
 		cp ${langQml} $out/config/Lang.qml
+		cp ${keyboardLayoutQml} $out/services/KeyboardLayout.qml
 		substituteInPlace $out/shell.qml --replace-fail "@ICON_THEME@" "${iconTheme}"
 	'';
 

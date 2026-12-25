@@ -272,7 +272,6 @@
 		settingCaffeine = "Cafeína";
 		settingNight = "Luz nocturna";
 		settingWallpaper = "Fondo";
-		settingGlass = "Cristal";
 		settingWorkspace = "Escritorio";
 		settingRecord = "Grabación";
 		settingLock = "Bloqueo";
@@ -639,7 +638,6 @@
 		calDay = "ddd d";
 		calNothing = "Nada a la vista";
 		calUntitled = "Sin título";
-		cfgGlass = "Cristal ahumado";
 		cfgWidgetClock = "Reloj";
 		cfgWidgetCalendar = "Calendario";
 		cfgWidgetNetwork = "Red";
@@ -1131,7 +1129,6 @@
 		settingCaffeine = "Caffeine";
 		settingNight = "Night light";
 		settingWallpaper = "Wallpaper";
-		settingGlass = "Glass";
 		settingWorkspace = "Workspace";
 		settingRecord = "Recording";
 		settingLock = "Lock";
@@ -1498,7 +1495,6 @@
 		calDay = "ddd d";
 		calNothing = "Nothing coming up";
 		calUntitled = "No title";
-		cfgGlass = "Smoked glass";
 		cfgWidgetClock = "Clock";
 		cfgWidgetCalendar = "Calendar";
 		cfgWidgetNetwork = "Network";

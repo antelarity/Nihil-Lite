@@ -1,13 +1,6 @@
 # kitty.nix by poligle
 
 { config, pkgs, lib, ... }:
-let
-	glass = pkgs.writeShellScript "kitty-glass" ''
-		if [ "$(cat "${config.xdg.stateHome}/nihil/glass" 2> /dev/null)" = on ]; then
-			echo "background_opacity 0.8"
-		fi
-	'';
-in
 {
 	programs.kitty = 
 	{
@@ -25,8 +18,6 @@ in
 			inactive_tab_font_style = "bold";
 			dynamic_background_opacity = true;
 		};
-
-		extraConfig = "geninclude ${glass}";
 
 		keybindings =
 		{

@@ -325,6 +325,7 @@ in
 	{
 		polkit-agent = "${pkgs.lxqt.lxqt-policykit}/bin/lxqt-policykit-agent";
 		nm-applet = "${pkgs.networkmanagerapplet}/bin/nm-applet --indicator";
+		wl-gammarelay-rs = "${pkgs.wl-gammarelay-rs}/bin/wl-gammarelay-rs run";
 	};
 
 	warnings = lib.mapAttrsToList (combo: same:
@@ -348,22 +349,6 @@ in
 
 		settings =
 		{
-			# Smoked glass, switched in Preferences: nihil-wallpaper reloads this when it changes.
-			glassIsOn =
-			{
-				_var = lua ''
-					function()
-						local file = io.open("${config.xdg.stateHome}/nihil/glass")
-						if not file then
-							return false
-						end
-						local state = file:read("*l")
-						file:close()
-						return state == "on"
-					end
-				'';
-			};
-
 			lidIsClosed =
 			{
 				_var = lua ''
@@ -415,22 +400,12 @@ in
 				{
 					rounding = t.windows.rounding;
 					active_opacity = 1.0;
-					inactive_opacity = lua "glassIsOn() and 0.85 or 1.0";
+					inactive_opacity = 1.0;
 					fullscreen_opacity = 1.0;
 
 					shadow.enabled = false;
 
-					blur =
-					{
-						enabled = lua "glassIsOn()";
-						size = 4;
-						passes = 2;
-						brightness = 0.5;
-						contrast = 1.0;
-						noise = 0;
-						xray = false;
-						popups = false;
-					};
+					blur.enabled = false;
 				};
 
 				dwindle.preserve_split = true;
@@ -491,6 +466,11 @@ in
 
 			window_rule =
 			[
+				{
+					name = "nihil-maximized-rounding";
+					match.fullscreen = true;
+					rounding = t.frame.radius;
+				}
 				{ name = "suppress-maximize"; match.class = ".*"; suppress_event = "maximize"; }
 				{ name = "kitty-float"; match.class = "kitty"; float = true; size = "800 500"; center = true; }
 				{ name = "thunar-float"; match.class = "thunar"; float = true; center = true; }

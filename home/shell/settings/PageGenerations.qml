@@ -137,7 +137,7 @@ Flickable {
         }
 
         // Made only while open: every generation has a row, and each its changes, its keys
-        // and two asks for a password, each a field with glass of its own.
+        // and two asks for a password, each a field of its own.
         Loader {
             id: details
             active: row.open

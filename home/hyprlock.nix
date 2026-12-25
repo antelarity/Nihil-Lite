@@ -92,40 +92,23 @@ let
 		}) screens;
 	});
 
-	percent = part: whole: "${toString (part * 100.0 / whole)}%";
-	# The pill is in the picture, at the screen's scale; the field over it, clear, in its place.
-	glassLook = pkgs.writeText "hyprlock-glass.conf" (lib.hm.generators.toHyprconf
-	{
-		attrs."input-field" = lib.mapAttrsToList (output: o: fieldStyle o.scale //
-		{
-			monitor = output;
-			size = "${percent field.width (o.width / o.scale)}, ${percent field.height (o.height / o.scale)}";
-			outline_thickness = 1;
-			rounding = -1;
-			outer_color = "rgba(0, 0, 0, 0.0)";
-			inner_color = "rgba(0, 0, 0, 0.0)";
-			position = "0%, ${percent field.y (o.height / o.scale)}";
-		}) nihil.outputs;
-	});
+	plainPython = pkgs.python3.withPackages (ps: [ ps.numpy ps.pillow ]);
 
-	glassPython = pkgs.python3.withPackages (ps: [ ps.numpy ps.pillow ]);
-
-	lockGlass = pkgs.writeShellApplication
+	lockPlain = pkgs.writeShellApplication
 	{
-		name = "nihil-lock-glass";
+		name = "nihil-lock-plain";
 		runtimeInputs = [ pkgs.coreutils pkgs.findutils pkgs.util-linux ];
 		text = let
-			glass = "${glassPython}/bin/python3 ${./lock/glass.py}";
+			plain = "${plainPython}/bin/python3 ${./lock/plain.py}";
 			sizes = output: let o = nihil.outputs.${output}; in "--logical ${toString (o.width / o.scale)} ${toString (o.height / o.scale)}";
 			darker = "--dim ${toString dim} --column ${toString column.width} ${toString column.ramp} ${toString column.darkness}";
-			fieldArgs = "--field ${toString field.width} ${toString field.height} ${toString field.y}";
-			panelArgs = "--panel ${toString panel.x} ${toString panel.y} ${toString panel.width} ${toString panel.height} ${toString panel.radius}";
+			panelArgs = "--flat ${toString panel.x} ${toString panel.y} ${toString panel.width} ${toString panel.height} ${toString panel.radius} ${t.palette.void} ${t.palette.line}";
 			# What the pictures are made from and with: another, and they're made again.
 			recipe = builtins.hashString "sha256" (builtins.toJSON
 			{
-				inherit dim column field panel;
+				inherit dim column panel;
 				inherit (nihil) outputs primaryOutput;
-				script = builtins.hashFile "sha256" ./lock/glass.py;
+				script = builtins.hashFile "sha256" ./lock/plain.py;
 			});
 		in ''
 			state="${state}"
@@ -137,14 +120,9 @@ let
 			}
 			bake() {
 				${lib.concatMapStringsSep "\n" (output: ''
-					if [ "$1" = glass ]; then
-						${glass} "$2/${output}.png" "$3/${output}.png" ${sizes output} ${darker} ${fieldArgs} || return 1
-						${glass} "$2/${output}.png" "$3/${output}-media.png" ${sizes output} ${darker} ${fieldArgs} ${panelArgs} || return 1
-					else
-						${glass} "$2/${output}.png" "$3/${output}.png" ${sizes output} ${darker} || return 1
-						${glass} "$2/${output}.png" "$3/${output}-media.png" ${sizes output} ${darker} ${panelArgs} --flat ${t.palette.void} ${t.palette.line} || return 1
-					fi'') (lib.attrNames nihil.outputs)}
-				${glass} "$2/${nihil.primaryOutput}.png" "$3/fallback.png" ${sizes nihil.primaryOutput} ${darker} || return 1
+					${plain} "$1/${output}.png" "$2/${output}.png" ${sizes output} ${darker} || return 1
+					${plain} "$1/${output}.png" "$2/${output}-media.png" ${sizes output} ${darker} ${panelArgs} || return 1'') (lib.attrNames nihil.outputs)}
+				${plain} "$1/${nihil.primaryOutput}.png" "$2/fallback.png" ${sizes nihil.primaryOutput} ${darker} || return 1
 			}
 			if [ "''${1:-}" = --links ]; then
 				# Links from before, into the store, point at Home Manager's files now.
@@ -153,30 +131,25 @@ let
 					/nix/store/*) ln -sfn "$data/wallpapers/''${wallpaper##*/}" "$state/wallpaper-current" ;;
 				esac
 				case "$(readlink "$state/hyprlock-look.conf" 2> /dev/null || true)" in
-					"$data"/*) ;;
-					*-hyprlock-glass.conf) ln -sfn "$data/hyprlock-glass.conf" "$state/hyprlock-look.conf" ;;
+					"$data"/hyprlock-plain.conf) ;;
 					*) plain ;;
 				esac
 				[ -L "$state/lock-current" ] || plain
 				exit 0
 			fi
-			exec 9> "$state/.lock-glass"
+			exec 9> "$state/.lock-plain"
 			flock 9
 			wall=$(readlink -f "$state/wallpaper-current" || true)
 			if [ -z "$wall" ] || [ ! -d "$wall" ]; then
 				plain
 				exit 0
 			fi
-			look=plain
-			if [ "$(cat "$state/glass" 2> /dev/null || true)" = on ]; then
-				look=glass
-			fi
-			key=$(printf '%s %s %s' "$look" "$wall" "${recipe}" | sha1sum | cut -c1-16)
-			made="$state/lock-$look/$key"
+			key=$(printf '%s %s' "$wall" "${recipe}" | sha1sum | cut -c1-16)
+			made="$state/lock-plain/$key"
 			if [ ! -e "$made/.done" ]; then
 				rm -rf "$made.tmp"
 				mkdir -p "$made.tmp"
-				if ! bake "$look" "$wall" "$made.tmp"; then
+				if ! bake "$wall" "$made.tmp"; then
 					rm -rf "$made.tmp"
 					plain
 					exit 0
@@ -186,10 +159,8 @@ let
 				mv "$made.tmp" "$made"
 			fi
 			ln -sfn "$made" "$state/lock-current"
-			ln -sfn "$data/hyprlock-$look.conf" "$state/hyprlock-look.conf"
-			for other in "$state/lock-glass" "$state/lock-plain"; do
-				[ -d "$other" ] && find "$other" -mindepth 1 -maxdepth 1 ! -name "$key" -exec rm -rf {} +
-			done
+			ln -sfn "$data/hyprlock-plain.conf" "$state/hyprlock-look.conf"
+			[ -d "$state/lock-plain" ] && find "$state/lock-plain" -mindepth 1 -maxdepth 1 ! -name "$key" -exec rm -rf {} +
 			exit 0
 		'';
 	};
@@ -305,13 +276,12 @@ in
 {
 	stylix.targets.hyprlock.enable = false;
 
-	home.packages = [ lockGlass ];
+	home.packages = [ lockPlain ];
 
 	xdg.dataFile."nihil/hyprlock-plain.conf".source = plainLook;
-	xdg.dataFile."nihil/hyprlock-glass.conf".source = glassLook;
 
 	home.activation.nihilLockLinks = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-		run ${lockGlass}/bin/nihil-lock-glass --links
+		run ${lockPlain}/bin/nihil-lock-plain --links
 	'';
 
 	programs.hyprlock =

@@ -57,7 +57,7 @@ let
     '';
 
     gui = pkgs.runCommand "nihil-installer-gui" { } ''
-        mkdir -p $out/theme $out/config $out/components $out/shaders
+        mkdir -p $out/theme $out/config $out/components
         cp ${./gui/shell.qml} $out/shell.qml
         cp ${../home/shell/components/Txt.qml} $out/components/Txt.qml
         cp ${../home/shell/components/Label.qml} $out/components/Label.qml
@@ -73,7 +73,6 @@ let
         cp ${../home/shell/components/ListRow.qml} $out/components/ListRow.qml
         cp ${../home/shell/components/Alert.qml} $out/components/Alert.qml
         cp ${../home/shell/components/Steps.qml} $out/components/Steps.qml
-        cp ${import ../theme/shaders.nix { inherit pkgs; }}/surface.*.qsb $out/shaders/
         cp ${qml.tokens} $out/theme/Tokens.qml
         cp ${qml.lang} $out/config/Lang.qml
         cp ${configQml} $out/config/Config.qml

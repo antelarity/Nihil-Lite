@@ -214,7 +214,7 @@ Flickable {
         property string title: ""
         property var combo: null
         // Made only while open: the page has a row for every action and program, and each editor
-        // is fields and keys, with glass of their own.
+        // is fields and keys of their own.
         property Component editor: null
         readonly property bool open: page.editing === entry
 

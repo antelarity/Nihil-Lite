@@ -29,7 +29,6 @@ let
 		    readonly property var environment: (${builtins.toJSON [ "XDG_SESSION_TYPE=wayland" ]})
 		    readonly property string wallpaper: "/var/lib/nihil/greeter/wallpaper.png"
 		    readonly property string wallpapers: "/var/lib/nihil/greeter/wallpapers"
-		    readonly property string glass: "/var/lib/nihil/greeter/glass"
 		    readonly property string primaryOutput: "${nihil.primaryOutput}"
 		    readonly property string touch: "${pkgs.coreutils}/bin/touch"
 		    readonly property var reboot: (${builtins.toJSON [ "${config.systemd.package}/bin/systemctl" "reboot" ]})
@@ -38,14 +37,13 @@ let
 	'';
 
 	greeter = pkgs.runCommand "nihil-greeter" { } ''
-		mkdir -p $out/theme $out/config $out/components $out/shaders
+		mkdir -p $out/theme $out/config $out/components
 		cp ${../greeter/shell.qml} $out/shell.qml
 		cp ${../greeter/Auth.js} $out/Auth.js
 		cp ${../home/shell/components/Txt.qml} $out/components/Txt.qml
 		cp ${../home/shell/components/Label.qml} $out/components/Label.qml
 		cp ${../home/shell/components/Surface.qml} $out/components/Surface.qml
 		cp ${../home/shell/components/Alert.qml} $out/components/Alert.qml
-		cp ${import ../theme/shaders.nix { inherit pkgs; }}/surface.*.qsb $out/shaders/
 		cp ${qml.tokens} $out/theme/Tokens.qml
 		cp ${qml.lang} $out/config/Lang.qml
 		cp ${configQml} $out/config/Config.qml
@@ -68,7 +66,7 @@ let
 		if [ "$(cat "$falls" 2> /dev/null || echo 0)" -ge 2 ]; then
 			rm -f "$falls"
 			echo "nihil-greeter: it fell twice, ReGreet instead" >&2
-			exec ${lib.getExe config.programs.regreet.package}
+			exec ${lib.getExe config.services.displayManager.regreet.package}
 		fi
 
 		${quickshell}/bin/quickshell -p ${greeter} &
@@ -90,7 +88,7 @@ let
 		echo "nihil-greeter: Quickshell didn't come up, ReGreet instead" >&2
 		kill "$pid" 2> /dev/null
 		wait "$pid" 2> /dev/null
-		exec ${lib.getExe config.programs.regreet.package}
+		exec ${lib.getExe config.services.displayManager.regreet.package}
 	'';
 in
 {

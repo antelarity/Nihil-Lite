@@ -1,7 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
-import Quickshell.Bluetooth
 import qs.theme
 import qs.config
 import qs.services
@@ -41,7 +40,6 @@ Item {
             expanded = "";
             armed = "";
             Network.askPassword = "";
-            Bt.scan(false);
         }
     }
 
@@ -53,7 +51,6 @@ Item {
             Updates.maybeCheck();
             Qt.callLater(() => { flick.toEnd(); updatePassword.grab(); });
         }
-        Bt.scan(expanded === "bt");
     }
 
     function update(): void {
@@ -188,16 +185,6 @@ Item {
                     onExpand: root.toggleSection("wifi")
                 }
 
-                Tile {
-                    Layout.fillWidth: true
-                    glyph: Bt.enabled ? Icons.btOn : Icons.btOff
-                    label: Lang.tileBluetooth
-                    active: Bt.enabled
-                    expandable: true
-                    expanded: root.expanded === "bt"
-                    onToggled: Bt.setEnabled(!Bt.enabled)
-                    onExpand: root.toggleSection("bt")
-                }
 
                 Tile {
                     Layout.fillWidth: true
@@ -326,41 +313,6 @@ Item {
                     Layout.fillWidth: true
                     limit: 12
                     active: root.expanded === "wifi"
-                }
-            }
-
-            ColumnLayout {
-                Layout.fillWidth: true
-                visible: root.expanded === "bt"
-                spacing: 4
-
-                RowLayout {
-                    Layout.fillWidth: true
-
-                    Label { text: Bt.discovering ? Lang.scanning : Lang.devices }
-                    Item { Layout.fillWidth: true }
-                    CircleButton { glyph: Icons.refresh; label: Bt.discovering ? Lang.scanStop : Lang.scan; size: 28; onClicked: Bt.scan(!Bt.discovering) }
-                    CircleButton { glyph: Icons.cog; label: Lang.moreSettings; size: 28; onClicked: { Drawers.close(); Apps.run([Config.cmd.blueman]); } }
-                }
-
-                Repeater {
-                    model: root.expanded === "bt" ? Bt.devices.slice(0, 10) : []
-
-                    ListRow {
-                        required property var modelData
-
-                        glyph: modelData.connected ? Icons.btConnected : Icons.btOn
-                        title: modelData.name || modelData.address
-                        detail: modelData.batteryAvailable ? Lang.percent.arg(Math.round(modelData.battery * 100)) : (modelData.paired ? "" : Lang.newDevice)
-                        current: modelData.connected
-                        busy: modelData.state === BluetoothDeviceState.Connecting || modelData.state === BluetoothDeviceState.Disconnecting
-                        onClicked: Bt.toggleDevice(modelData)
-                    }
-                }
-
-                Label {
-                    visible: Bt.devices.length === 0
-                    text: Bt.enabled ? Lang.noDevices : Lang.btOff
                 }
             }
 

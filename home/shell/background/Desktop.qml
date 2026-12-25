@@ -19,7 +19,7 @@ Scope {
         return screens.length > 0 ? screens[0] : null;
     }
     // Where the widgets go, worked out as the frame works out its edges: placed by hand, not
-    // within what other surfaces reserve, so the glass bends exactly what's behind them.
+    // within what other surfaces reserve.
     readonly property int gap: 24
     readonly property bool anyBar: Quickshell.screens.some(s => Config.barOutputs.indexOf(s.name) >= 0)
     readonly property int inset: root.target !== null && (Config.barOutputs.indexOf(root.target.name) >= 0
@@ -471,21 +471,9 @@ Scope {
             precision: SystemClock.Minutes
         }
 
-        Loader {
-            id: backdrop
-            active: Machine.glass && root.target !== null
-            sourceComponent: Backdrop {
-                output: root.target.name
-                origin: Qt.vector2d(root.deskLeft, root.deskTop)
-                screenSize: Qt.vector2d(root.target.width, root.target.height)
-            }
-        }
-
         Item {
             id: desk
             anchors.fill: parent
-
-            property Item glassBackdrop: Machine.glass ? backdrop.item : null
 
             onWidthChanged: settling.restart()
             onHeightChanged: settling.restart()

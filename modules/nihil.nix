@@ -62,6 +62,7 @@ in
     [
         ./nilo.nix
         ./settings.nix
+        ./ascii.nix
         (lib.mkRemovedOptionModule [ "nihil" "soundPack" ] "NIHIL has one pack of sounds, sounds/nihil.")
     ];
 
@@ -198,6 +199,11 @@ in
             inherit pkgs lib;
             outputs = cfg.outputs;
             dirs = [ ../wallpapers ] ++ cfg.extraWallpapers;
+            ascii = lib.optionalAttrs cfg.ascii.enable
+            {
+                sceneNames = cfg.ascii.scenes;
+                inherit (cfg.ascii) sceneLines package;
+            };
         };
         nihil.fonts = import ../theme/fonts.nix { inherit pkgs; };
 

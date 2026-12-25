@@ -1,6 +1,6 @@
 # wallpapers.nix by poligle
 
-{ pkgs, lib, outputs, dirs }:
+{ pkgs, lib, outputs, dirs, ascii ? null }:
 let
 	python = pkgs.python3.withPackages (ps: [ ps.numpy ps.pillow ]);
 
@@ -42,6 +42,24 @@ let
 
 	renderer = builtins.path { path = ./dotmatrix.py; name = "nihil-dotmatrix.py"; };
 
+	asciiRender = name: line: output: size: pkgs.runCommand "nihil-wallpaper-ascii-${name}-${output}"
+		{ nativeBuildInputs = [ python ]; }
+		''
+			echo "nihil: rendering ascii-${name} for ${output}"
+			mkdir -p scene
+			printf '%s\n' ${lib.escapeShellArg line} > scene/scene
+			python3 ${./ascii-render.py} ${ascii.package}/bin/asciispace scene ${toString size.width} ${toString size.height} $out
+		'';
+
+	asciiNames = if ascii == null then [ ] else map (name: "ascii-${name}") ascii.sceneNames;
+
+	asciiLink = name: line: ''
+		mkdir -p $out/ascii-${name}
+		${lib.concatStrings (lib.mapAttrsToList (output: size: ''
+			ln -s ${asciiRender name line output size} $out/ascii-${name}/${output}.png
+		'') outputs)}
+	'';
+
 	render = name: picture: output: size: pkgs.runCommand "nihil-wallpaper-${name}-${output}"
 		{ nativeBuildInputs = [ python ]; }
 		''
@@ -58,9 +76,10 @@ let
 in
 pkgs.runCommand "nihil-wallpapers"
 {
-	passthru.names = builtins.attrNames pictures;
+	passthru.names = builtins.attrNames pictures ++ asciiNames;
 }
 ''
 	mkdir -p $out
 	${lib.concatStrings (lib.mapAttrsToList link pictures)}
+	${lib.concatStrings (lib.mapAttrsToList (name: line: asciiLink name line) (if ascii == null then { } else ascii.sceneLines))}
 ''

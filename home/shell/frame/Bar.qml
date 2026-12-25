@@ -90,6 +90,10 @@ Item {
             anchors.horizontalCenter: parent.horizontalCenter
         }
 
+        LanguageButton {
+            anchors.horizontalCenter: parent.horizontalCenter
+        }
+
         CircleButton {
             anchors.horizontalCenter: parent.horizontalCenter
             visible: Caffeine.on

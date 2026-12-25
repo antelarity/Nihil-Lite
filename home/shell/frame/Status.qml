@@ -27,12 +27,6 @@ Item {
         }
 
         Ico {
-            anchors.horizontalCenter: parent.horizontalCenter
-            glyph: !Bt.enabled ? Icons.btOff : Bt.connected.length > 0 ? Icons.btConnected : Icons.btOn
-            color: Bt.connected.length > 0 ? Tokens.ink : Tokens.muted
-        }
-
-        Ico {
             id: speaker
             anchors.horizontalCenter: parent.horizontalCenter
             glyph: Icons.volume(Audio.volume, Audio.muted)

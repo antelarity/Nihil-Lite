@@ -105,16 +105,6 @@ Flickable {
             }
         }
 
-        Setting {
-            Layout.topMargin: 18
-            title: Lang.cfgGlass
-
-            Toggle {
-                on: Machine.glass
-                onToggled: Machine.setGlass(!on)
-            }
-        }
-
         Heading {
             Layout.topMargin: 18
             title: Lang.cfgWidgets

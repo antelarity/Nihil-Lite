@@ -56,21 +56,6 @@ Scope {
         Item {
             anchors.fill: parent
 
-            property Item glassBackdrop: Machine.glass ? backdrop.item : null
-
-            Loader {
-                id: backdrop
-                // Only while it's shown: with windows: true it captures every window, and speeds up
-                // Glass's timer for all, as long as it exists.
-                active: Machine.glass && win.visible && win.target !== null
-                sourceComponent: Backdrop {
-                    output: win.target.name
-                    screenSize: Qt.vector2d(win.width, win.height)
-                    dim: 1 - Tokens.scrim
-                    windows: true
-                }
-            }
-
             Surface {
                 anchors.centerIn: parent
                 width: Math.min(1060, parent.width - 120)

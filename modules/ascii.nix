@@ -1,0 +1,46 @@
+# ascii.nix by antelarity
+
+{ config, lib, pkgs, ... }:
+let
+    ascii = import ../theme/ascii.nix { inherit lib; };
+    cfg = config.nihil.ascii;
+in
+{
+    options.nihil.ascii =
+    {
+        enable = lib.mkEnableOption "asciispace animated wallpaper scenes";
+
+        scenes = lib.mkOption
+        {
+            type = lib.types.listOf (lib.types.enum ascii.names);
+            default = ascii.names;
+            description = "Built-in asciispace scenes offered as ascii-<scene> wallpapers.";
+        };
+
+        settings = lib.mkOption
+        {
+            type = lib.types.attrsOf (lib.types.attrsOf lib.types.anything);
+            default = { };
+            example = { moth = { speed = 90; fps = 20; }; };
+            description = "Per-scene overrides for the asciispace scene fields.";
+        };
+
+        sceneLines =
+        {
+            type = lib.types.attrsOf lib.types.str;
+            readOnly = true;
+            description = "Encoded asciispace scene line for each enabled scene.";
+        };
+
+        package =
+        {
+            type = lib.types.package;
+            readOnly = true;
+            description = "The asciispace engine.";
+        };
+    };
+
+    config.nihil.ascii.sceneLines = lib.genAttrs cfg.scenes
+        (name: ascii.encode name (cfg.settings.${name} or { }));
+    config.nihil.ascii.package = import ../pkgs/asciispace.nix { inherit pkgs; };
+}

@@ -235,12 +235,6 @@ ShellRoot {
             Keys.onEscapePressed: text = ""
         }
 
-        FileView {
-            id: glassFlag
-            path: Config.glass
-            blockLoading: true
-        }
-
         Repeater {
             model: root.faces
 
@@ -254,8 +248,6 @@ ShellRoot {
                 width: face.modelData.rect.width
                 height: face.modelData.rect.height
                 opacity: root.shown
-
-                property Item glassBackdrop: glassFlag.text().trim() === "on" && wall.status === Image.Ready ? glassSource : null
 
                 // The screen's own render, dot for dot as the desktop shows it; for a screen
                 // nihil.outputs doesn't have, the primary's.
@@ -275,7 +267,7 @@ ShellRoot {
                 }
 
                 // Under the column of text, the wallpaper darker: a dot behind a small letter
-                // would take it. The lock screen has it in its pictures (home/lock/glass.py).
+                // would take it. The lock screen has it in its pictures (home/lock/plain.py).
                 Rectangle {
                     anchors.horizontalCenter: parent.horizontalCenter
                     width: 560
@@ -287,15 +279,6 @@ ShellRoot {
                         GradientStop { position: 0.8; color: Qt.rgba(0, 0, 0, 0.7) }
                         GradientStop { position: 1; color: "transparent" }
                     }
-                }
-
-                Item {
-                    id: glassSource
-                    readonly property Item texture: wall
-                    // The wallpaper covers this face's screen: from the window's corner to its own.
-                    readonly property vector2d origin: Qt.vector2d(-face.x, -face.y)
-                    readonly property vector2d screenSize: Qt.vector2d(face.width, face.height)
-                    readonly property real dim: 0.55
                 }
 
                 Txt {

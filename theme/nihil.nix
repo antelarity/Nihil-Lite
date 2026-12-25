@@ -49,9 +49,9 @@ in
 	fonts =
 	{
 		dot   = "Doto";                     # dot matrix: clocks, big numbers, one-word titles
-		sans  = "Space Grotesk";            # interface text
-		mono  = "Space Mono";               # labels and metadata
-		code  = "JetBrainsMono Nerd Font";  # terminal and editors
+		sans  = "Nordwand Mono";            # interface text
+		mono  = "Nordwand Mono";               # labels and metadata
+		code  = "Nerdwand Mono";  # terminal and editors
 		icons = "JetBrainsMono Nerd Font";  # Material Design glyphs (nf-md)
 	};
 

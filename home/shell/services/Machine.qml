@@ -39,7 +39,6 @@ Singleton {
     property string passwordState: ""
 
     property string wallpaper: ""
-    property bool glass: false
 
     property var widgets: Config.widgetDefaults
     // Where each widget was put on the desktop, by name, inside the frame: [x, y, "left" or
@@ -533,11 +532,6 @@ Singleton {
         return Lang["wall" + name.charAt(0).toUpperCase() + name.slice(1)] ?? Case.sentence(name.replace(/[-_]/g, " "));
     }
 
-    function setGlass(on: bool): void {
-        root.glass = on;
-        Quickshell.execDetached([Config.cmd.wallpaper, "glass", on ? "on" : "off"]);
-    }
-
     function apply(password: string): void {
         if (root.changes === 0 || root.switching(applier, password))
             return;
@@ -777,14 +771,6 @@ Singleton {
         }
     }
 
-    Process {
-        command: [Config.cmd.wallpaper, "glass"]
-        running: true
-        stdout: StdioCollector {
-            onStreamFinished: root.glass = text.trim() === "on"
-        }
-    }
-
     // Never /tmp: another user could make these files first, and root reads them.
     readonly property string runtimeDir: Quickshell.env("XDG_RUNTIME_DIR") ?? ""
     readonly property string newPassword: runtimeDir + "/nihil-new-password"
@@ -982,7 +968,5 @@ Singleton {
         }
         function welcome(): void { root.show("hello", true); }
         function wallpapers(): void { Drawers.toggle("wallpapers", ""); }
-        function glass(on: string): void { root.setGlass(on === "on"); }
-        function look(): string { return root.glass ? "glass" : "plain"; }
     }
 }

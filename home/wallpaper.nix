@@ -3,7 +3,11 @@
 { config, osConfig, pkgs, lib, ... }:
 let
 	nihil = osConfig.nihil;
+	ascii = nihil.ascii;
 	hyprctl = "${osConfig.programs.hyprland.package}/bin/hyprctl";
+	systemctl = "${pkgs.systemd}/bin/systemctl";
+	asciiDir = "${config.xdg.stateHome}/nihil/ascii";
+	sceneLines = builtins.toJSON ascii.sceneLines;
 
 	nihil-wallpaper = pkgs.writeShellScriptBin "nihil-wallpaper" ''
 		set -euo pipefail
@@ -13,7 +17,7 @@ let
 		# into the store would outlive it, and a collection would empty it.
 		dir="${config.xdg.dataHome}/nihil/wallpapers"
 		state="${config.xdg.stateHome}/nihil/wallpaper"
-		glass="${config.xdg.stateHome}/nihil/glass"
+		asciiDir="${asciiDir}"
 		names=( ${lib.escapeShellArgs nihil.wallpapers.names} )
 
 		current() {
@@ -25,7 +29,7 @@ let
 		}
 
 		apply() {
-			local name="$1" output file
+			local name="$1" output file scene
 			[ -d "$dir/$name" ] || { echo "nihil-wallpaper: unknown wallpaper '$name'" >&2; exit 1; }
 			install -d -m 700 "$(dirname "$state")"
 			echo "$name" > "$state"
@@ -40,7 +44,6 @@ let
 						share "$dir/$name/$output.png" "/var/lib/nihil/greeter/wallpapers/$output.png"
 					fi
 				done
-				look > /var/lib/nihil/greeter/glass
 			fi
 			# Started with the daemon, the socket may not be there yet; and one screen awww doesn't
 			# know yet is no reason to leave the others bare.
@@ -48,14 +51,28 @@ let
 				awww query > /dev/null 2>&1 && break
 				sleep 0.1
 			done
-			for output in $(${hyprctl} -j monitors | jq -r '.[].name'); do
-				file="$dir/$name/$output.gif"
-				[ -r "$file" ] || file="$dir/$name/$output.png"
-				[ -r "$file" ] || file="$dir/$name/${nihil.primaryOutput}.png"
-				awww img --outputs "$output" "$file" || echo "nihil-wallpaper: $output: awww img failed" >&2
-			done
-			if command -v nihil-lock-glass > /dev/null; then
-				nihil-lock-glass > /dev/null 2>&1 &
+			if [ "''${name#ascii-}" != "$name" ]; then
+				install -d -m 700 "$asciiDir"
+				scene="$(printf '%s\n' '${sceneLines}' | jq -r --arg name "$name" '.[$name]')"
+				if [ -z "$scene" ] || [ "$scene" = null ]; then
+					echo "nihil-wallpaper: unknown ascii scene '$name'" >&2
+					exit 1
+				fi
+				printf '%s\n' "$scene" > "$asciiDir/scene.tmp"
+				mv -f "$asciiDir/scene.tmp" "$asciiDir/scene"
+				awww clear 000000ff > /dev/null 2>&1 || true
+				${systemctl} --user start nihil-ascii > /dev/null 2>&1 || true
+			else
+				${systemctl} --user stop nihil-ascii > /dev/null 2>&1 || true
+				for output in $(${hyprctl} -j monitors | jq -r '.[].name'); do
+					file="$dir/$name/$output.gif"
+					[ -r "$file" ] || file="$dir/$name/$output.png"
+					[ -r "$file" ] || file="$dir/$name/${nihil.primaryOutput}.png"
+					awww img --outputs "$output" "$file" || echo "nihil-wallpaper: $output: awww img failed" >&2
+				done
+			fi
+			if command -v nihil-lock-plain > /dev/null; then
+				nihil-lock-plain > /dev/null 2>&1 &
 			fi
 		}
 
@@ -63,10 +80,6 @@ let
 			if [ -L "$2" ] || ! cmp -s "$1" "$2"; then
 				cp -f "$1" "$2.tmp" && mv -f "$2.tmp" "$2"
 			fi
-		}
-
-		look() {
-			if [ "$(cat "$glass" 2> /dev/null)" = on ]; then echo on; else echo off; fi
 		}
 
 		step() {
@@ -88,26 +101,56 @@ let
 			set)     apply "''${2:?Usage: nihil-wallpaper set <name>}" ;;
 			list)    printf '%s\n' "''${names[@]}" ;;
 			current) current ;;
-			glass)
-				case "''${2:-}" in
-					"") look ;;
-					on | off)
-						install -d -m 700 "$(dirname "$glass")"
-						echo "$2" > "$glass"
-						# Hyprland reads it with the rest of its configuration (home/hyprland.nix).
-						${hyprctl} reload config-only > /dev/null 2>&1 || true
-						apply "$(current)"
-						pkill -USR1 -x 'kitty|\.kitty-wrapped' || true
-						;;
-					*) echo "Usage: nihil-wallpaper glass [on|off]" >&2; exit 2 ;;
+			*)       echo "Usage: nihil-wallpaper [restore|next|prev|set <name>|list|current]" >&2; exit 2 ;;
+		esac
+	'';
+
+	nihil-ascii = pkgs.writeShellScriptBin "nihil-ascii" ''
+		set -euo pipefail
+		export PATH="${lib.makeBinPath [ nihil-wallpaper pkgs.coreutils pkgs.gnugrep pkgs.gnused ]}"
+
+		scenes() {
+			nihil-wallpaper list | grep '^ascii-' | sed 's/^ascii-//' || true
+		}
+
+		case "''${1:-list}" in
+			list) scenes ;;
+			current)
+				now="$(nihil-wallpaper current)"
+				case "$now" in
+					ascii-*) echo "''${now#ascii-}" ;;
+					*) exit 1 ;;
 				esac
 				;;
-			*)       echo "Usage: nihil-wallpaper [restore|next|prev|set <name>|list|current|glass [on|off]]" >&2; exit 2 ;;
+			set)
+				[ -n "''${2:-}" ] || { echo "Usage: nihil-ascii set <scene>" >&2; exit 2; }
+				nihil-wallpaper set "ascii-''${2#ascii-}"
+				;;
+			next | prev)
+				mapfile -t list < <(scenes)
+				[ "''${#list[@]}" -gt 0 ] || exit 1
+				now="$(nihil-wallpaper current)"
+				index=-1
+				for i in "''${!list[@]}"; do
+					if [ "ascii-''${list[$i]}" = "$now" ]; then
+						index="$i"
+					fi
+				done
+				if [ "$index" -lt 0 ]; then
+					index=0
+				else
+					step=1
+					[ "$1" = prev ] && step=-1
+					index=$(( (index + step + ''${#list[@]}) % ''${#list[@]} ))
+				fi
+				nihil-wallpaper set "ascii-''${list[$index]}"
+				;;
+			*) echo "Usage: nihil-ascii [list|current|next|prev|set <scene>]" >&2; exit 2 ;;
 		esac
 	'';
 in
 {
-	home.packages = [ nihil-wallpaper ];
+	home.packages = [ nihil-wallpaper ] ++ lib.optionals ascii.enable [ nihil-ascii ascii.package ];
 
 	xdg.dataFile."nihil/wallpapers".source = nihil.wallpapers;
 
@@ -131,6 +174,23 @@ in
 		Install =
 		{
 			WantedBy = [ "graphical-session.target" ];
+		};
+	};
+
+	systemd.user.services.nihil-ascii = lib.mkIf ascii.enable
+	{
+		Unit =
+		{
+			Description = "NIHIL ASCII wallpaper (asciispace)";
+			After = [ "graphical-session.target" ];
+			PartOf = [ "graphical-session.target" ];
+		};
+
+		Service =
+		{
+			ExecStart = "${ascii.package}/bin/asciispace ${asciiDir}";
+			Restart = "on-failure";
+			RestartSec = 1;
 		};
 	};
 }

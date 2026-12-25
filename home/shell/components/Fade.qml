@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Effects
 
 // A layer's effect: what's in the layer thins out to nothing over its last pixels at the top or
-// at the bottom, and what's behind it shows through there, black or glass.
+// at the bottom, and what's behind it shows through there.
 MultiEffect {
     id: root
 

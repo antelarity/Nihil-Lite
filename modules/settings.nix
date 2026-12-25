@@ -10,7 +10,7 @@ let
     sshKeys = get [ "sshKeys" ] [ ];
     known = [ "version" "user" "host" "language" "locale" "timeZone" "keyboard" "outputs" "primaryOutput"
         "wallpaper" "nilo" "binds" "gestures" "programs" "fingerprint" "ssh" "sshKeys" "generations" "deck"
-        "clipboard" "bootSound" ];
+        "clipboard" "bootSound" "ascii" ];
     unknown = lib.subtractLists known (builtins.attrNames s);
 in
 {
@@ -138,6 +138,12 @@ in
                 enable = lib.mkDefault (get [ "nilo" "enable" ] false);
                 acceleration = lib.mkDefault (get [ "nilo" "acceleration" ] "cpu");
                 integratedGpu = lib.mkDefault (get [ "nilo" "integratedGpu" ] false);
+            };
+
+            ascii =
+            {
+                enable = lib.mkDefault (get [ "ascii" "enable" ] false);
+                scenes = lib.mkIf ((get [ "ascii" ] { }) ? scenes) (lib.mkDefault (get [ "ascii" "scenes" ] [ ]));
             };
         };
     };
