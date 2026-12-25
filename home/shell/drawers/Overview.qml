@@ -34,9 +34,9 @@ Item {
         + 2 * Tokens.drawerPadding
     implicitHeight: Tokens.drawerPaddingTop + root.cardH + 30 + 48
 
-    readonly property string wallpaper: Machine.wallpaper !== "" ? Machine.wallpaper : Machine.get("wallpaper", "night")
+    readonly property string wallpaper: Machine.wallpaper
     function wallpaperFor(output: string): string {
-        return "file://" + Config.wallpaperDir + "/" + root.wallpaper + "/" + output + ".png";
+        return Machine.previewUrl(root.wallpaper, output);
     }
 
     // A screen's size as windows see it: Hyprland gives its mode's, before scale and turn.

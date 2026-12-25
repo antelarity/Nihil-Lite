@@ -9,7 +9,7 @@ in
     stylix = 
     {
         enable = true;
-        image = "${nihil.wallpapers}/${nihil.wallpaper}/${nihil.primaryOutput}.png";
+        image = "${nihil.wallpaperDir}/${nihil.primaryOutput}.png";
         base16Scheme = tokens.base16;
         polarity = lib.mkDefault "dark";
 

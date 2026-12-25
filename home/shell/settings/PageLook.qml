@@ -9,7 +9,7 @@ import qs.components
 Flickable {
     id: page
 
-    readonly property string current: Machine.wallpaper !== "" ? Machine.wallpaper : Machine.get("wallpaper", "night")
+    readonly property string current: Machine.wallpaper
 
     // Opened at the calendars, the last thing in it: kept at the end as it comes in, until it's
     // scrolled by hand, with the address ready.
@@ -32,7 +32,10 @@ Flickable {
     onContentHeightChanged: if (page.following) page.toEnd()
     onHeightChanged: if (page.following) page.toEnd()
     onMovementStarted: page.following = false
-    Component.onCompleted: page.reveal()
+    Component.onCompleted: {
+        Machine.refreshWallpaper();
+        page.reveal();
+    }
 
     Connections {
         target: Machine
@@ -48,12 +51,49 @@ Flickable {
             title: Lang.cfgLook
         }
 
+        Setting {
+            title: Lang.cfgWallpaperSource
+
+            Choice {
+                options: [
+                    { value: "asciispace", label: Lang.cfgSourceAsciispace },
+                    { value: "custom", label: Lang.cfgSourceCustom }
+                ]
+                value: Machine.wallpaperSource
+                onPicked: value => Machine.setWallpaperSource(value)
+            }
+        }
+
+        Setting {
+            visible: Machine.wallpaperSource === "custom"
+            title: Lang.cfgWallpaperMode
+
+            Choice {
+                options: [
+                    { value: "dots", label: Lang.cfgModeDots },
+                    { value: "ascii", label: Lang.cfgModeAscii },
+                    { value: "image", label: Lang.cfgModeImage }
+                ]
+                value: Machine.wallpaperMode
+                onPicked: value => Machine.setWallpaperMode(value)
+            }
+        }
+
+        Txt {
+            visible: Machine.wallpaperSource === "custom" && Machine.wallpapers.length === 0
+            Layout.fillWidth: true
+            text: Lang.cfgWallpaperEmpty.arg(Config.customWallpaperDir)
+            color: Tokens.muted
+            wrapMode: Text.WordWrap
+            elide: Text.ElideNone
+        }
+
         Flow {
             Layout.fillWidth: true
             spacing: 14
 
             Repeater {
-                model: Config.wallpapers
+                model: Machine.wallpapers
 
                 Column {
                     id: card
@@ -81,7 +121,7 @@ Flickable {
 
                             Image {
                                 anchors.fill: parent
-                                source: "file://" + Config.wallpaperDir + "/" + card.modelData + "/" + Config.primaryOutput + ".png"
+                                source: Machine.previewUrl(card.modelData, Config.primaryOutput)
                                 sourceSize.width: 416
                                 fillMode: Image.PreserveAspectCrop
                                 asynchronous: true

@@ -412,12 +412,15 @@
 		cfgTimeZone = "Zona horaria";
 		cfgTimeZonePlaceholder = "Busca tu ciudad";
 		cfgLook = "Aspecto";
+		cfgWallpaperSource = "Origen del fondo";
+		cfgSourceAsciispace = "asciispace";
+		cfgSourceCustom = "Personalizado";
+		cfgWallpaperMode = "Modo del fondo";
+		cfgModeDots = "Puntos";
+		cfgModeAscii = "Ascii";
+		cfgModeImage = "Imagen";
+		cfgWallpaperEmpty = "Sin imágenes en %1";
 		cfgApps = "Aplicaciones";
-		wallAntenna = "Antena";
-		wallBlackhole = "Agujero negro";
-		wallGalaxy = "Galaxia";
-		wallNight = "Noche";
-		wallSisyphus = "Sísifo";
 		cfgKeys = "Atajos";
 		cfgKeyNone = "Sin tecla";
 		cfgKeyName = "Tecla: D, F5, Return, Space, comma…";
@@ -512,6 +515,7 @@
 		welNetBody = "NIHIL se actualiza y aplica cambios por internet: conéctate a una red.";
 		welNetDone = "Conectado a %1.";
 		wpHint = "[%1] Siguiente|[Shift + %1] Anterior|[← →] Elegir|[Enter] Quedárselo|[Esc] Volver";
+		wpModeHint = "[↑ ↓] Modo: %1";
 		ovHint = "[%1] Siguiente|[Shift + %1] Anterior|[← →] Elegir|[Enter] Ir|[Esc] Volver";
 
 		bindCopy = "Copiar";
@@ -1269,12 +1273,15 @@
 		cfgTimeZone = "Time zone";
 		cfgTimeZonePlaceholder = "Look for your city";
 		cfgLook = "Appearance";
+		cfgWallpaperSource = "Wallpaper source";
+		cfgSourceAsciispace = "asciispace";
+		cfgSourceCustom = "Custom";
+		cfgWallpaperMode = "Wallpaper mode";
+		cfgModeDots = "Dots";
+		cfgModeAscii = "Ascii";
+		cfgModeImage = "Image";
+		cfgWallpaperEmpty = "No images in %1";
 		cfgApps = "Apps";
-		wallAntenna = "Antenna";
-		wallBlackhole = "Black hole";
-		wallGalaxy = "Galaxy";
-		wallNight = "Night";
-		wallSisyphus = "Sisyphus";
 		cfgKeys = "Shortcuts";
 		cfgKeyNone = "No key";
 		cfgKeyName = "Key: D, F5, Return, Space, comma…";
@@ -1369,6 +1376,7 @@
 		welNetBody = "NIHIL updates and applies changes over the internet: connect to a network.";
 		welNetDone = "Connected to %1.";
 		wpHint = "[%1] Next|[Shift + %1] Previous|[← →] Choose|[Enter] Keep|[Esc] Back";
+		wpModeHint = "[Up/Down] Mode: %1";
 		ovHint = "[%1] Next|[Shift + %1] Previous|[← →] Choose|[Enter] Go|[Esc] Back";
 
 		bindCopy = "Copy";

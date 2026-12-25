@@ -14,7 +14,7 @@ in
         {
             type = lib.types.listOf (lib.types.enum ascii.names);
             default = ascii.names;
-            description = "Built-in asciispace scenes offered as ascii-<scene> wallpapers.";
+            description = "Built-in asciispace scenes offered as wallpapers.";
         };
 
         settings = lib.mkOption
@@ -32,6 +32,13 @@ in
             description = "Encoded asciispace scene line for each enabled scene.";
         };
 
+        imageScene = lib.mkOption
+        {
+            type = lib.types.str;
+            readOnly = true;
+            description = "Encoded asciispace scene line for custom image wallpapers.";
+        };
+
         package = lib.mkOption
         {
             type = lib.types.package;
@@ -42,5 +49,6 @@ in
 
     config.nihil.ascii.sceneLines = lib.genAttrs cfg.scenes
         (name: ascii.encode name (cfg.settings.${name} or { }));
+    config.nihil.ascii.imageScene = ascii.encode "image" { };
     config.nihil.ascii.package = import ../pkgs/asciispace.nix { inherit pkgs; };
 }

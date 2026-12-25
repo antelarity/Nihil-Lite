@@ -9,8 +9,8 @@ let
     outputs = get [ "outputs" ] { };
     sshKeys = get [ "sshKeys" ] [ ];
     known = [ "version" "user" "host" "language" "locale" "timeZone" "keyboard" "outputs" "primaryOutput"
-        "wallpaper" "nilo" "binds" "gestures" "programs" "fingerprint" "ssh" "sshKeys" "generations" "deck"
-        "clipboard" "bootSound" "ascii" ];
+        "wallpaper" "wallpaperSource" "wallpaperMode" "nilo" "binds" "gestures" "programs" "fingerprint"
+        "ssh" "sshKeys" "generations" "deck" "clipboard" "bootSound" "ascii" ];
     unknown = lib.subtractLists known (builtins.attrNames s);
 in
 {
@@ -122,7 +122,9 @@ in
             language = lib.mkDefault (get [ "language" ] "en");
             clipboard = lib.mkDefault (get [ "clipboard" ] 8);
             bootSound = lib.mkDefault (get [ "bootSound" ] true);
-            wallpaper = lib.mkDefault (get [ "wallpaper" ] "night");
+            wallpaper = lib.mkDefault (get [ "wallpaper" ] "rift");
+            wallpaperSource = lib.mkDefault (get [ "wallpaperSource" ] "asciispace");
+            wallpaperMode = lib.mkDefault (get [ "wallpaperMode" ] "dots");
             outputs = lib.mapAttrs (_: lib.mapAttrs (_: lib.mkDefault)) outputs;
             # Among the screens in the end, local.nix's too: a laptop's panel, else one of settings.json's.
             primaryOutput = lib.mkDefault (get [ "primaryOutput" ]

@@ -34,6 +34,10 @@ let
             then "keyboard's layout, variant and model are text"
         elif (.outputs | either(type == "object" and all(.[]; type == "object"))) | not then "outputs has an object for each screen"
         elif all(.primaryOutput, .wallpaper; either(text)) | not then "primaryOutput and wallpaper are text"
+        elif (.wallpaperSource | either(. == "asciispace" or . == "custom")) | not
+            then "wallpaperSource is asciispace or custom"
+        elif (.wallpaperMode | either(. == "dots" or . == "ascii" or . == "image")) | not
+            then "wallpaperMode is dots, ascii or image"
         elif (.nilo | either(type == "object" and all(.enable, .integratedGpu; either(flag))
                 and (.acceleration | either(IN($accelerations[]))))) | not
             then "nilo's enable and integratedGpu are true or false, and its acceleration \($accelerations | join(", "))"

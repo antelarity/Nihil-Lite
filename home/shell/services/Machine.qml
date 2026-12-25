@@ -39,6 +39,10 @@ Singleton {
     property string passwordState: ""
 
     property string wallpaper: ""
+    property string wallpaperSource: Config.defaultWallpaperSource
+    property string wallpaperMode: Config.defaultWallpaperMode
+    property var wallpapers: []
+    property int wallpaperVersion: 0
 
     property var widgets: Config.widgetDefaults
     // Where each widget was put on the desktop, by name, inside the frame: [x, y, "left" or
@@ -516,20 +520,101 @@ Singleton {
         }
     }
 
+    function startWallpaperAction(args: var): void {
+        wallpaperAction.command = [Config.cmd.wallpaper].concat(args);
+        wallpaperAction.running = true;
+    }
+
+    function queueWallpaper(args: var): void {
+        const replaceLast = args[0] === "set" && wallpaperAction.queue.length > 0
+            && wallpaperAction.queue[wallpaperAction.queue.length - 1][0] === "set";
+        if (replaceLast)
+            wallpaperAction.queue[wallpaperAction.queue.length - 1] = args;
+        else
+            wallpaperAction.queue = wallpaperAction.queue.concat([args]);
+        if (!wallpaperAction.running) {
+            const next = wallpaperAction.queue[0];
+            wallpaperAction.queue = wallpaperAction.queue.slice(1);
+            startWallpaperAction(next);
+        }
+    }
+
+    function refreshWallpaper(): void {
+        if (wallpaperStatus.running) {
+            wallpaperStatus.pending = true;
+            return;
+        }
+        wallpaperStatus.running = true;
+    }
+
+    function refreshWallpaperList(): void {
+        if (wallpaperList.running) {
+            wallpaperList.pending = true;
+            return;
+        }
+        wallpaperList.running = true;
+    }
+
+    function refreshWallpaperPreviews(): void {
+        if (root.wallpaperSource !== "custom")
+            return;
+        if (wallpaperPreviews.running) {
+            wallpaperPreviews.pending = true;
+            return;
+        }
+        wallpaperPreviews.running = true;
+    }
+
     function liveWallpaper(name: string): void {
         if (name === "")
             return;
         root.wallpaper = name;
-        Quickshell.execDetached([Config.cmd.wallpaper, "set", name]);
+        queueWallpaper(["set", name]);
     }
 
     function setWallpaper(name: string): void {
         liveWallpaper(name);
     }
 
-    // A wallpaper's name in the language in use; one of one's own, as its file is called.
+    function setWallpaperSource(source: string): void {
+        if (source === root.wallpaperSource)
+            return;
+        root.wallpaperSource = source;
+        root.wallpaper = "";
+        root.wallpapers = [];
+        queueWallpaper(["source", source]);
+    }
+
+    function setWallpaperMode(mode: string): void {
+        if (mode === root.wallpaperMode)
+            return;
+        root.wallpaperMode = mode;
+        queueWallpaper(["mode", mode]);
+    }
+
+    function cycleWallpaperMode(delta: int): void {
+        const modes = ["dots", "ascii", "image"];
+        const index = modes.indexOf(root.wallpaperMode);
+        root.setWallpaperMode(modes[(index + delta + modes.length) % modes.length]);
+    }
+
+    function previewUrl(name: string, output: string): string {
+        const target = output !== "" ? output : Config.primaryOutput;
+        if (name === "")
+            return "file://" + Config.wallpaperDir + "/fallback/" + encodeURIComponent(target) + ".png";
+        if (root.wallpaperSource === "asciispace")
+            return "file://" + Config.wallpaperDir + "/" + encodeURIComponent(name) + "/" + encodeURIComponent(target) + ".png";
+        return "file://" + Config.wallpaperCacheDir + "/custom/" + encodeURIComponent(root.wallpaperMode)
+            + "/" + encodeURIComponent(name) + "/" + encodeURIComponent(target) + ".png?v=" + root.wallpaperVersion;
+    }
+
     function wallpaperName(name: string): string {
-        return Lang["wall" + name.charAt(0).toUpperCase() + name.slice(1)] ?? Case.sentence(name.replace(/[-_]/g, " "));
+        const plain = root.wallpaperSource === "asciispace" ? name : name.replace(/\.[^.]+$/, "");
+        return Case.sentence(plain.replace(/[-_]/g, " "));
+    }
+
+    function wallpaperModeName(mode: string): string {
+        return mode === "dots" ? Lang.cfgModeDots : mode === "ascii" ? Lang.cfgModeAscii : Lang.cfgModeImage;
     }
 
     function apply(password: string): void {
@@ -764,10 +849,84 @@ Singleton {
     }
 
     Process {
-        command: [Config.cmd.wallpaper, "current"]
+        id: wallpaperStatus
+
+        property bool pending: false
+
+        command: [Config.cmd.wallpaper, "status"]
         running: true
         stdout: StdioCollector {
-            onStreamFinished: root.wallpaper = text.trim()
+            onStreamFinished: {
+                try {
+                    const status = JSON.parse(text);
+                    root.wallpaperSource = status.source ?? Config.defaultWallpaperSource;
+                    root.wallpaperMode = status.mode ?? Config.defaultWallpaperMode;
+                    root.wallpaper = status.name ?? "";
+                } catch (error) {
+                    console.warn("nihil: wallpaper status:", error);
+                }
+                root.wallpaperVersion += 1;
+                root.refreshWallpaperList();
+                root.refreshWallpaperPreviews();
+            }
+        }
+        onExited: {
+            if (wallpaperStatus.pending) {
+                wallpaperStatus.pending = false;
+                wallpaperStatus.running = true;
+            }
+        }
+    }
+
+    Process {
+        id: wallpaperList
+
+        property bool pending: false
+
+        command: [Config.cmd.wallpaper, "list"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                root.wallpapers = text.split("\n").filter(name => name !== "");
+                root.refreshWallpaperPreviews();
+            }
+        }
+        onExited: {
+            if (wallpaperList.pending) {
+                wallpaperList.pending = false;
+                wallpaperList.running = true;
+            }
+        }
+    }
+
+    Process {
+        id: wallpaperPreviews
+
+        property bool pending: false
+
+        command: [Config.cmd.wallpaper, "previews"]
+        onExited: {
+            root.wallpaperVersion += 1;
+            if (wallpaperPreviews.pending) {
+                wallpaperPreviews.pending = false;
+                wallpaperPreviews.running = true;
+            }
+        }
+    }
+
+    Process {
+        id: wallpaperAction
+
+        property var queue: []
+
+        command: [Config.cmd.wallpaper]
+        onExited: code => {
+            if (code !== 0)
+                console.warn("nihil: wallpaper command failed:", wallpaperAction.command.join(" "));
+            root.refreshWallpaper();
+            const next = wallpaperAction.queue[0];
+            wallpaperAction.queue = wallpaperAction.queue.slice(1);
+            if (next !== undefined)
+                root.startWallpaperAction(next);
         }
     }
 

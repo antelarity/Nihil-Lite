@@ -122,7 +122,6 @@ let
 		    readonly property var widgets: ${builtins.toJSON widgets}
 		    readonly property var widgetDefaults: ${builtins.toJSON widgetDefaults}
 		    readonly property var trayHidden: ${builtins.toJSON nihil.trayHidden}
-		    readonly property var wallpapers: ${builtins.toJSON nihil.wallpapers.names}
 		    readonly property int clipboard: ${toString nihil.clipboard}
 		    readonly property string cavaConfig: "${cavaConfig}"
 		    readonly property string xkbLayouts: "${xkbLayouts}"
@@ -133,6 +132,11 @@ let
 
 		    readonly property string settingsFile: "${nihil.flake}/settings.json"
 		    readonly property string wallpaperDir: "${nihil.wallpapers}"
+		    readonly property string wallpaperCacheDir: "${config.xdg.cacheHome}/nihil/wallpapers"
+		    readonly property string customWallpaperDir: "${config.home.homeDirectory}/Images/Wallpapers"
+		    readonly property string defaultWallpaperSource: "${nihil.wallpaperSource}"
+		    readonly property string defaultWallpaperMode: "${nihil.wallpaperMode}"
+		    readonly property string defaultWallpaper: "${nihil.wallpaper}"
 		    readonly property string user: "${nihil.user.name}"
 		    readonly property string greeting: ${builtins.toJSON nihil.user.greeting}
 		    readonly property var binds: (${builtins.toJSON nihil.binds})

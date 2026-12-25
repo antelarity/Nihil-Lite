@@ -243,13 +243,13 @@ Singleton {
             const t = String(value ?? "").trim();
             const step = t === "" || t === "next" ? "next" : t === "prev" || t === "previous" ? "prev" : "";
             if (step !== "") {
-                Quickshell.execDetached([Config.cmd.wallpaper, step]);
+                Machine.queueWallpaper([step]);
                 return { ok: true, value: step };
             }
             const wanted = t.toLowerCase().replace(/[\s_-]+/g, "");
-            const name = Config.wallpapers.find(n => n.toLowerCase().replace(/[\s_-]+/g, "") === wanted)
-                ?? Config.wallpapers.find(n => n.toLowerCase().includes(t.toLowerCase()));
-            if (!name) return { ok: false, error: "no wallpaper called " + t + "; there are " + Config.wallpapers.join(", ") };
+            const name = Machine.wallpapers.find(n => n.toLowerCase().replace(/[\s_-]+/g, "") === wanted)
+                ?? Machine.wallpapers.find(n => n.toLowerCase().includes(t.toLowerCase()));
+            if (!name) return { ok: false, error: "no wallpaper called " + t + "; there are " + Machine.wallpapers.join(", ") };
             Machine.setWallpaper(name);
             return { ok: true, value: name };
         }

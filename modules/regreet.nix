@@ -92,8 +92,8 @@ in
     systemd.tmpfiles.rules =
     [
         "d /var/lib/nihil/greeter 0755 ${config.nihil.user.name} users -"
-        "L /var/lib/nihil/greeter/wallpaper.png - - - - /etc/nihil/wallpapers/${config.nihil.wallpaper}/${config.nihil.primaryOutput}.png"
+        "L /var/lib/nihil/greeter/wallpaper.png - - - - /etc/nihil/wallpapers/${config.nihil.wallpaperSubdir}/${config.nihil.primaryOutput}.png"
         "d /var/lib/nihil/greeter/wallpapers 0755 ${config.nihil.user.name} users -"
-    ] ++ map (output: "L /var/lib/nihil/greeter/wallpapers/${output}.png - - - - /etc/nihil/wallpapers/${config.nihil.wallpaper}/${output}.png")
+    ] ++ map (output: "L /var/lib/nihil/greeter/wallpapers/${output}.png - - - - /etc/nihil/wallpapers/${config.nihil.wallpaperSubdir}/${output}.png")
         (lib.attrNames config.nihil.outputs);
 }

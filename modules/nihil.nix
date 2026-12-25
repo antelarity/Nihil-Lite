@@ -89,14 +89,39 @@ in
             description = "Output for the desktop widgets and the lock/login backgrounds.";
         };
 
+        wallpaperSource = lib.mkOption
+        {
+            type = lib.types.enum [ "asciispace" "custom" ];
+            default = "asciispace";
+            description = "Default wallpaper source: built-in asciispace scenes or images from ~/Images/Wallpapers.";
+        };
+
+        wallpaperMode = lib.mkOption
+        {
+            type = lib.types.enum [ "dots" "ascii" "image" ];
+            default = "dots";
+            description = "Default render mode for custom wallpapers.";
+        };
+
         wallpaper = lib.mkOption
         {
             type = lib.types.str;
-            default = "night";
-            description = ''
-                Default wallpaper: a picture's name, its file name without the
-                extension in letters, digits, "_" and "-" (theme/wallpapers.nix).
-            '';
+            default = "rift";
+            description = "Default asciispace scene name.";
+        };
+
+        wallpaperSubdir = lib.mkOption
+        {
+            type = lib.types.str;
+            readOnly = true;
+            description = "Directory under nihil.wallpapers holding the default wallpaper's renders.";
+        };
+
+        wallpaperDir = lib.mkOption
+        {
+            type = lib.types.str;
+            readOnly = true;
+            description = "Store directory of the default wallpaper's renders.";
         };
 
         language = lib.mkOption
@@ -126,17 +151,6 @@ in
             '';
         };
 
-        extraWallpapers = lib.mkOption
-        {
-            type = lib.types.listOf lib.types.path;
-            default = [ ];
-            example = lib.literalExpression "[ ./wallpapers ]";
-            description = ''
-                More folders of pictures (PNG, JPEG, GIF or WebP, any name), drawn
-                as dots like NIHIL's own; a name repeated replaces NIHIL's.
-            '';
-        };
-
         trayHidden = lib.mkOption
         {
             type = lib.types.listOf lib.types.str;
@@ -161,7 +175,7 @@ in
         {
             type = lib.types.package;
             readOnly = true;
-            description = "Dot-matrix renders of every wallpaper for every output.";
+            description = "Rendered asciispace scenes and the fallback image for every output.";
         };
 
         fonts = lib.mkOption
@@ -181,8 +195,9 @@ in
                 message = "nihil.primaryOutput must be one of nihil.outputs.";
             }
             {
-                assertion = builtins.elem cfg.wallpaper cfg.wallpapers.names;
-                message = "nihil.wallpaper must be one of the wallpapers: ${lib.concatStringsSep ", " cfg.wallpapers.names}.";
+                assertion = cfg.wallpaperSource != "asciispace"
+                    || (cfg.ascii.enable && builtins.elem cfg.wallpaper cfg.wallpapers.names);
+                message = "nihil.wallpaper must be one of the asciispace scenes and nihil.ascii.enable must be true: ${lib.concatStringsSep ", " cfg.wallpapers.names}.";
             }
             {
                 assertion = let languages = builtins.attrValues (import ../theme/i18n.nix); in
@@ -198,13 +213,17 @@ in
         {
             inherit pkgs lib;
             outputs = cfg.outputs;
-            dirs = [ ../wallpapers ] ++ cfg.extraWallpapers;
             ascii = lib.optionalAttrs cfg.ascii.enable
             {
                 sceneNames = cfg.ascii.scenes;
                 inherit (cfg.ascii) sceneLines package;
             };
         };
+        nihil.wallpaperSubdir = if cfg.wallpaperSource == "asciispace" && cfg.ascii.enable
+            && builtins.elem cfg.wallpaper cfg.wallpapers.names
+            then cfg.wallpaper
+            else "fallback";
+        nihil.wallpaperDir = "${cfg.wallpapers}/${cfg.wallpaperSubdir}";
         nihil.fonts = import ../theme/fonts.nix { inherit pkgs; };
 
         nihil.sounds = lib.genAttrs [ "switch" "open" "close" "special" "fullscreen" "lock" "power" "menu" "notify" "critical" "volume" "charge" ]

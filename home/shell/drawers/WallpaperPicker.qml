@@ -14,13 +14,13 @@ Item {
     // Chosen with Enter or a click: closed any other way (Esc, a click outside, another drawer),
     // the wallpaper goes back to the one it was.
     property bool kept: false
-    readonly property var names: Config.wallpapers
+    readonly property var names: Machine.wallpapers
     readonly property real cardW: 208
     readonly property real small: 0.86
     readonly property real gap: 14
 
     // The chosen card whole and the rest smaller, the gaps between them and the drawer's sides.
-    implicitWidth: Math.max(0, names.length - 1) * (Math.round(cardW * small) + gap) + cardW + 2 * Tokens.drawerPadding
+    implicitWidth: names.length === 0 ? 460 : Math.max(0, names.length - 1) * (Math.round(cardW * small) + gap) + cardW + 2 * Tokens.drawerPadding
 
     // Shown once the arrows rest a moment: a key held down doesn't start a set for every step.
     function show(i: int): void {
@@ -78,6 +78,14 @@ Item {
         focus: root.active
         Keys.onLeftPressed: root.show(root.index - 1)
         Keys.onRightPressed: root.show(root.index + 1)
+        Keys.onUpPressed: {
+            if (Machine.wallpaperSource === "custom")
+                Machine.cycleWallpaperMode(1);
+        }
+        Keys.onDownPressed: {
+            if (Machine.wallpaperSource === "custom")
+                Machine.cycleWallpaperMode(-1);
+        }
         Keys.onReturnPressed: root.choose(root.index)
         Keys.onEnterPressed: root.choose(root.index)
         Keys.onEscapePressed: Drawers.close()
@@ -86,6 +94,9 @@ Item {
         Keys.onPressed: event => {
             if (Switcher.wallpapers.keyCode > 0 && event.key === Switcher.wallpapers.keyCode) {
                 root.show(root.index + (event.modifiers & Qt.ShiftModifier ? -1 : 1));
+                event.accepted = true;
+            } else if (Machine.wallpaperSource === "custom" && event.key === Qt.Key_M && !(event.modifiers & (Qt.ControlModifier | Qt.AltModifier | Qt.MetaModifier))) {
+                Machine.cycleWallpaperMode(1);
                 event.accepted = true;
             }
         }
@@ -96,6 +107,7 @@ Item {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottomMargin: 16
         text: Lang.wpHint.arg(Case.key(Switcher.wallpapers.keyName !== "" ? Switcher.wallpapers.keyName : "Tab"))
+            + (Machine.wallpaperSource === "custom" ? "|" + Lang.wpModeHint.arg(Machine.wallpaperModeName(Machine.wallpaperMode)) : "")
     }
 
     ListView {
@@ -149,7 +161,7 @@ Item {
 
                 Image {
                     anchors.fill: parent
-                    source: "file://" + Config.wallpaperDir + "/" + card.modelData + "/" + Config.primaryOutput + ".png"
+                    source: Machine.previewUrl(card.modelData, Config.primaryOutput)
                     sourceSize.width: 416
                     fillMode: Image.PreserveAspectCrop
                     asynchronous: true
