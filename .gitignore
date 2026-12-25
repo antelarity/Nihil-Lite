@@ -1,7 +1,3 @@
-# .gitignore by poligle
-
-tools/
-
 # Build results
 result
 result-*
@@ -19,11 +15,11 @@ result-*
 .direnv/
 .envrc
 
-# Sys Trash
+# OS files
 .DS_Store
 
 # Logs
 *.log
 
-# Python (the tests of home/nilo and home/deck)
+# Python
 __pycache__/
