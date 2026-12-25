@@ -25,14 +25,14 @@ in
             description = "Per-scene overrides for the asciispace scene fields.";
         };
 
-        sceneLines =
+        sceneLines = lib.mkOption
         {
             type = lib.types.attrsOf lib.types.str;
             readOnly = true;
             description = "Encoded asciispace scene line for each enabled scene.";
         };
 
-        package =
+        package = lib.mkOption
         {
             type = lib.types.package;
             readOnly = true;

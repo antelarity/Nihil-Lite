@@ -67,6 +67,7 @@ let
 		cava = "${pkgs.cava}/bin/cava";
 		qalc = "${pkgs.libqalculate}/bin/qalc";
 		wlCopy = "${pkgs.wl-clipboard}/bin/wl-copy";
+		busctl = "${pkgs.systemd}/bin/busctl";
 		systemctl = "${pkgs.systemd}/bin/systemctl";
 		uwsm = "${osConfig.programs.uwsm.package}/bin/uwsm";
 		xdgOpen = "${pkgs.xdg-utils}/bin/xdg-open";

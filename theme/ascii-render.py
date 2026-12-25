@@ -27,4 +27,4 @@ finally:
 if not data.startswith(b"BM"):
     raise SystemExit("asciispace returned no BMP")
 image = Image.open(io.BytesIO(data)).convert("RGB")
-image.save(output)
+image.save(output, format="PNG")

@@ -27,7 +27,7 @@ Singleton {
         value = level;
         if (software) {
             Quickshell.execDetached([
-                "${pkgs.systemd}/bin/busctl",
+                Config.cmd.busctl,
                 "--user", "set-property",
                 "rs.wl-gammarelay", "/", "rs.wl.gammarelay",
                 "Brightness", "d", level.toFixed(4)
@@ -66,7 +66,7 @@ Singleton {
     Process {
         id: softwareReader
         command: [
-            "${pkgs.systemd}/bin/busctl",
+            Config.cmd.busctl,
             "--user", "get-property",
             "rs.wl-gammarelay", "/", "rs.wl-gammarelay",
             "Brightness"
