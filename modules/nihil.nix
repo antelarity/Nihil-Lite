@@ -3,6 +3,7 @@
 { config, lib, pkgs, ... }:
 let
     cfg = config.nihil;
+    firstWord = text: lib.head (lib.splitString " " text);
 
     outputType = lib.types.submodule
     {
@@ -61,13 +62,50 @@ in
     imports =
     [
         ./nilo.nix
-        ./settings.nix
         ./ascii.nix
         (lib.mkRemovedOptionModule [ "nihil" "soundPack" ] "NIHIL has one pack of sounds, sounds/nihil.")
     ];
 
     options.nihil =
     {
+        flake = lib.mkOption
+        {
+            type = lib.types.str;
+            default = "/etc/nixos";
+            description = "Where the machine's flake is.";
+        };
+
+        user =
+        {
+            name = lib.mkOption
+            {
+                type = lib.types.strMatching "[a-z_][a-z0-9_-]*";
+                default = "nihil";
+                description = "The account of the person using this machine.";
+            };
+
+            fullName = lib.mkOption
+            {
+                type = lib.types.str;
+                default = "";
+                description = "Their name, as the greeter and the welcome say it.";
+            };
+
+            greeting = lib.mkOption
+            {
+                type = lib.types.str;
+                default = if config.nihil.user.fullName != "" then firstWord config.nihil.user.fullName else "";
+                description = "The name the greeter uses (the first word of fullName).";
+            };
+        };
+
+        fingerprint = lib.mkOption
+        {
+            type = lib.types.bool;
+            default = false;
+            description = "Fingerprint reader for sudo, polkit and the greeter (fprintd).";
+        };
+
         tokens = lib.mkOption
         {
             type = lib.types.attrs;

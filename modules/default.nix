@@ -11,7 +11,6 @@
 		./nix.nix
 		./packages.nix
 		./regreet.nix
-		./settings.nix
 		./stylix.nix
 		./users.nix
 	];
