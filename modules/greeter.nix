@@ -6,6 +6,8 @@ let
 	qml = import ../theme/qml.nix { inherit pkgs lib nihil; };
 	greeterUser = config.services.greetd.settings.default_session.user;
 	scale = nihil.outputs.${nihil.primaryOutput}.scale or 1;
+	asciiEngine = if nihil.ascii.enable then "${nihil.ascii.package}/bin/asciispace" else "";
+	asciiOutputs = lib.mapAttrs (_: o: { inherit (o) width height; }) nihil.outputs;
 	# Quickshell 0.3.0 takes the success greetd answers a cancel with for a finished login: changing
 	# user, or skipping the fingerprint, left the greeter dark. Fixed upstream after 0.3.0, so the
 	# patch goes only on that version, and nothing gets rebuilt on any other.
@@ -30,6 +32,9 @@ let
 		    readonly property string wallpaper: "/var/lib/nihil/greeter/wallpaper.png"
 		    readonly property string wallpapers: "/var/lib/nihil/greeter/wallpapers"
 		    readonly property string primaryOutput: "${nihil.primaryOutput}"
+		    readonly property string asciiEngine: "${asciiEngine}"
+		    readonly property string asciiDir: "/var/lib/nihil/greeter/ascii"
+		    readonly property var asciiOutputs: (${builtins.toJSON asciiOutputs})
 		    readonly property string touch: "${pkgs.coreutils}/bin/touch"
 		    readonly property var reboot: (${builtins.toJSON [ "${config.systemd.package}/bin/systemctl" "reboot" ]})
 		    readonly property var powerOff: (${builtins.toJSON [ "${config.systemd.package}/bin/systemctl" "poweroff" ]})

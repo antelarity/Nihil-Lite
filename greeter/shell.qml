@@ -242,11 +242,15 @@ ShellRoot {
                 id: face
 
                 required property var modelData
+                property bool liveReady: false
+                property int frame: 0
+                readonly property var paperSize: Config.asciiOutputs[modelData.name]
+                    ?? Config.asciiOutputs[Config.primaryOutput] ?? { width: 1920; height: 1080 }
 
-                x: face.modelData.rect.x
-                y: face.modelData.rect.y
-                width: face.modelData.rect.width
-                height: face.modelData.rect.height
+                x: modelData.rect.x
+                y: modelData.rect.y
+                width: modelData.rect.width
+                height: modelData.rect.height
                 opacity: root.shown
 
                 // The screen's own render, dot for dot as the desktop shows it; for a screen
@@ -260,9 +264,50 @@ ShellRoot {
                     asynchronous: true
                     mipmap: true
                     opacity: 0.55
+                    visible: !face.liveReady
                     onStatusChanged: {
                         if (status === Image.Error)
                             own = false;
+                    }
+                }
+
+                // asciispace streams BMP frames through two memfds it prints paths to; the
+                // slots repeat, so the counter keeps each frame from looking cached.
+                Image {
+                    id: live
+                    anchors.fill: parent
+                    source: ""
+                    fillMode: Image.PreserveAspectCrop
+                    asynchronous: true
+                    cache: false
+                    mipmap: true
+                    opacity: 0.55
+                    visible: face.liveReady
+                    onStatusChanged: {
+                        if (status === Image.Ready)
+                            face.liveReady = true;
+                        else if (status === Image.Error)
+                            face.liveReady = false;
+                    }
+                }
+
+                Process {
+                    id: frames
+                    command: [
+                        Config.asciiEngine, "--lock", Config.asciiDir,
+                        String(face.paperSize.width), String(face.paperSize.height), "0"
+                    ]
+                    running: Config.asciiEngine !== ""
+                    stdout: SplitParser {
+                        onRead: data => {
+                            const path = String(data).trim().split(" ")[0];
+                            if (path.startsWith("/proc/"))
+                                live.source = "file://" + path + "?frame=" + (face.frame++);
+                        }
+                    }
+                    onExited: {
+                        live.source = "";
+                        face.liveReady = false;
                     }
                 }
 

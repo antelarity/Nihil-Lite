@@ -171,6 +171,20 @@ let
 			fi
 		}
 
+		copy_greeter_ascii() {
+			local mode="$1"
+			[ -w /var/lib/nihil/greeter ] || return 0
+			rm -rf /var/lib/nihil/greeter/ascii
+			if [ "$mode" = scene ] || [ "$mode" = ascii ]; then
+				[ -r "$asciiDir/scene" ] || return 0
+				install -d -m 755 /var/lib/nihil/greeter/ascii
+				install -m 644 "$asciiDir/scene" /var/lib/nihil/greeter/ascii/scene
+				if [ "$mode" = ascii ] && [ -r "$asciiDir/image.gray" ]; then
+					install -m 644 "$asciiDir/image.gray" /var/lib/nihil/greeter/ascii/image.gray
+				fi
+			fi
+		}
+
 		wait_awww() {
 			local i
 			for i in $(seq 50); do
@@ -220,11 +234,12 @@ let
 				return 1
 			fi
 			ln -sfn "$store/$name" "$currentLink"
-			copy_greeter "$store/$name"
 			wait_awww
 			install -d -m 700 "$asciiDir"
 			printf '%s\n' "$scene" > "$asciiDir/scene.tmp"
 			mv -f "$asciiDir/scene.tmp" "$asciiDir/scene"
+			copy_greeter "$store/$name"
+			copy_greeter_ascii scene
 			awww clear 000000ff > /dev/null 2>&1 || true
 			if ! ${systemctl} --user start nihil-ascii; then
 				echo "nihil-wallpaper: failed to start nihil-ascii" >&2
@@ -236,8 +251,10 @@ let
 			local name="$1" mode="$2" rendered source output file
 			if [ -z "$name" ]; then
 				${systemctl} --user stop nihil-ascii > /dev/null 2>&1 || true
+				rm -rf "$asciiDir"
 				ln -sfn "$store/fallback" "$currentLink"
 				copy_greeter "$store/fallback"
+				copy_greeter_ascii static
 				wait_awww
 				awww clear 000000ff > /dev/null 2>&1 || true
 				return 0
@@ -255,13 +272,16 @@ let
 				"$renderer" gray "$source" "$asciiDir"
 				printf '%s\n' "$imageScene" > "$asciiDir/scene.tmp"
 				mv -f "$asciiDir/scene.tmp" "$asciiDir/scene"
+				copy_greeter_ascii ascii
 				awww clear 000000ff > /dev/null 2>&1 || true
 				if ! ${systemctl} --user start nihil-ascii; then
 					echo "nihil-wallpaper: failed to start nihil-ascii" >&2
 					return 1
 				fi
 			else
+				copy_greeter_ascii static
 				${systemctl} --user stop nihil-ascii > /dev/null 2>&1 || true
+				rm -rf "$asciiDir"
 				for output in $(${hyprctl} -j monitors | jq -r '.[].name'); do
 					file="$rendered/$output.png"
 					[ -r "$file" ] || file="$rendered/$primary.png"

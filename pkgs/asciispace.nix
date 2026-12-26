@@ -1,13 +1,13 @@
 { pkgs }:
 pkgs.stdenv.mkDerivation {
   pname = "asciispace";
-  version = "0.0.0-unstable-2026-12-25";
+  version = "0.0.0-unstable-2026-12-26";
 
   src = pkgs.fetchFromGitHub {
     owner = "dr6m6";
     repo = "asciispace";
-    rev = "6e5b0252e7cde3cdc97221b0481578712fda7c49";
-    hash = "sha256-o6cSSkQkTb7Hkk4U9RbNn233lj9asCH5Iwem+QVko7I=";
+    rev = "d9533fc942c42581a0ffab7b96c17f4be4c8459e";
+    hash = "sha256-oYa8iuUvH7oATWcfQAoacsNEVP2eZI5Kpza9ubDxmgo=";
   };
 
   nativeBuildInputs = with pkgs; [
