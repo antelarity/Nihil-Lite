@@ -32,8 +32,6 @@ Item {
         { id: "reboot", name: Lang.actReboot, hint: Lang.hintSystem, keys: "reboot restart", glyph: Icons.restart, command: [Config.cmd.systemctl, "reboot"], confirm: true },
         { id: "power", name: Lang.actPowerOff, hint: Lang.hintSystem, keys: "power off shutdown", glyph: Icons.power, command: [Config.cmd.powerOff], confirm: true },
         { id: "logout", name: Lang.actLogout, hint: Lang.hintSession, keys: "logout exit", glyph: Icons.logout, command: [Config.cmd.uwsm, "stop"], confirm: true },
-        { id: "next", name: Lang.actNextWallpaper, hint: Lang.hintWallpaper, keys: "wallpaper next", glyph: Icons.image, command: [Config.cmd.wallpaper, "next"] },
-        { id: "prev", name: Lang.actPrevWallpaper, hint: Lang.hintWallpaper, keys: "wallpaper previous", glyph: Icons.image, command: [Config.cmd.wallpaper, "prev"] },
         { id: "wallpapers", name: Lang.bindWallpapers, hint: Lang.hintWallpaper, keys: "wallpaper choose pick", glyph: Icons.image },
         { id: "dnd", name: Lang.actDnd, hint: Notifs.dnd ? Lang.hintOn : Lang.hintOff, keys: "dnd silent", glyph: Notifs.dnd ? Icons.bellOff : Icons.bell },
         { id: "night", name: Lang.actNight, hint: Toggles.night ? Lang.hintOn : Lang.hintOff, keys: "night light", glyph: Icons.night },
