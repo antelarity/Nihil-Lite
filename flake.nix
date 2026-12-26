@@ -25,5 +25,31 @@
 		};
 	};
 
-	outputs = { ... }: { };
+	outputs = inputs@{
+		self,
+		...
+	}:
+	let
+		homeModule =
+			{
+				imports =
+				[
+					inputs.zen-browser.homeModules.beta
+					./home/default.nix
+				];
+			};
+	in
+	{
+		nixosModules =
+		{
+			default = ./modules/default.nix;
+			nihil = ./modules/default.nix;
+		};
+
+		homeModules =
+		{
+			default = homeModule;
+			nihil = homeModule;
+		};
+	};
 }

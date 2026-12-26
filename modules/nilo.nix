@@ -107,7 +107,7 @@ in
         contextLength = lib.mkOption
         {
             type = lib.types.ints.between 2048 262144;
-            default = 16384;
+            default = 32768;
             description = "Context window Nilo asks for, in tokens: more remembers more and takes more memory.";
         };
 

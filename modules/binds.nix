@@ -30,7 +30,7 @@ let
 
     programs =
     [
-        { name = "Terminal"; exec = "kitty"; keys = "SUPER + Super_L"; }
+        { name = "Terminal"; exec = "kitty"; keys = "SUPER + Return"; }
         { name = config.nihil.strings.bindFiles; exec = "thunar"; keys = "SUPER + E"; }
         { name = "Zen"; exec = "zen-beta"; keys = "SUPER + X"; }
     ];

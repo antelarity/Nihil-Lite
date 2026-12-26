@@ -9,12 +9,12 @@ in
     {
         enable = true; 
 
-        theme.name = lib.mkForce "adw-gtk3-dark";
+        theme.name = lib.mkDefault "adw-gtk3-dark";
 
         iconTheme =
         {
-            name = "Colloid-Grey-Dark";
-            package = pkgs.colloid-icon-theme.override { colorVariants = [ "grey" ]; };
+            name = lib.mkDefault "Colloid-Grey-Dark";
+            package = lib.mkDefault (pkgs.colloid-icon-theme.override { colorVariants = [ "grey" ]; });
         };
 
         gtk3.extraConfig = 

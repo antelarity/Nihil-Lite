@@ -140,6 +140,7 @@ in
                 enable = lib.mkDefault (get [ "nilo" "enable" ] false);
                 acceleration = lib.mkDefault (get [ "nilo" "acceleration" ] "cpu");
                 integratedGpu = lib.mkDefault (get [ "nilo" "integratedGpu" ] false);
+                contextLength = lib.mkDefault (get [ "nilo" "contextLength" ] 32768);
             };
 
             ascii =

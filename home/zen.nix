@@ -1,13 +1,11 @@
 # zen.nix by poligle
 
-{ config, osConfig, lib, pkgs, inputs, ... }:
+{ config, osConfig, lib, pkgs, ... }:
 let
     colors = config.lib.stylix.colors.withHashtag;
     palette = lib.mapAttrs (_: hex: "#${hex}") osConfig.nihil.tokens.palette;
 in
 {
-    imports = [ inputs.zen-browser.homeModules.beta ];
-
     programs.zen-browser =
     {
         enable = true;
@@ -20,6 +18,9 @@ in
                 {
                     "ui.highlight" = colors.base03;
                     "ui.highlighttext" = colors.base06;
+                    "font.name.monospace.x-cyrillic" = config.stylix.fonts.monospace.name;
+                    "font.name.sans-serif.x-cyrillic" = config.stylix.fonts.sansSerif.name;
+                    "font.name.serif.x-cyrillic" = config.stylix.fonts.serif.name;
                 };
 
                 # Stylix's theme leaves the find bar (Ctrl + F) in Zen's light colours.

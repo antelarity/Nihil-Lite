@@ -432,6 +432,7 @@ in
 					kb_layout = xkb.layout;
 					kb_variant = xkb.variant;
 					kb_model = xkb.model;
+					kb_options = xkb.options;
 					follow_mouse = 1;
 					sensitivity = 0;
 					touchpad.natural_scroll = false;
@@ -507,8 +508,8 @@ in
 
 				(bind "mouse:275" ''hl.dsp.focus({ workspace = "e-1" })'')
 				(bind "mouse:276" ''hl.dsp.focus({ workspace = "e+1" })'')
-				(bindWith "SUPER + mouse:272" "hl.dsp.window.drag()" { drag = true; })
-				(bindWith "mouse:274" "hl.dsp.window.drag()" { drag = true; })
+				(bindWith "SUPER + mouse:272" "hl.dsp.window.drag()" { mouse = true; })
+				(bindWith "mouse:274" "hl.dsp.window.drag()" { mouse = true; })
 
 				(bindWith "switch:on:Lid Switch" lidClose { locked = true; })
 				(bindWith "switch:off:Lid Switch" lidOpen { locked = true; })
