@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Render a custom wallpaper image in any supported mode.
+# render a custom wallpaper image in any supported mode.
 
 import importlib.util
 import io

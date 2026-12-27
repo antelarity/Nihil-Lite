@@ -53,7 +53,7 @@ let
             {
                 type = lib.types.ints.between 0 7;
                 default = 0;
-                description = "Rotation: 0 none, 1 90°, 2 180°, 3 270°; 4 to 7 the same, flipped.";
+                description = "Rotation: 0 none, 1 90 degrees, 2 180 degrees, 3 270 degrees; 4 to 7 the same, flipped.";
             };
         };
     };

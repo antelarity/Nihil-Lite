@@ -11,6 +11,5 @@
 		./scripts.nix
 		./shell.nix
 		./wallpaper.nix
-		./zen.nix
 	];
 }
