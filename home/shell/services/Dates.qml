@@ -20,7 +20,7 @@ Singleton {
         return Case.sentence(date.toLocaleString(Qt.locale(Lang.locale), Lang.dateShort)) + ", " + time;
     }
 
-    // A day within a sentence: «3 de marzo».
+    // a day within a sentence: "3 march".
     function day(seconds: real): string {
         return new Date(seconds * 1000).toLocaleString(Qt.locale(Lang.locale), Lang.dateShort);
     }

@@ -58,8 +58,8 @@ in
             })
         ];
 
-        # Announced as NIHIL, not by the computer's own name, which goes with it from network to
-        # network: the phone finds it by its pin, and has its name from the QR.
+        # announced as nihil, not by the computer's own name, which goes with it from network to
+        # network: the phone finds it by its pin, and has its name from the qr.
         services.avahi =
         {
             enable = true;

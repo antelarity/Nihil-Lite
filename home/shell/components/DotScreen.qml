@@ -10,7 +10,7 @@ Item {
     property int radius: Tokens.radiusCard
     readonly property alias status: art.status
 
-    // The dots, as paths: each on a pixel's centre and an odd number of pixels across, with a pixel
+    // the dots, as paths: each on a pixel's centre and an odd number of pixels across, with a pixel
     // at least clear of the next, so they come out round and apart; none past the rounded corners.
     function dots(ctx: var, width: real, height: real): void {
         const p = root.pitch, r = (p - 1 - p % 2) / 2, first = Math.floor(p / 2) + 0.5;
@@ -44,7 +44,7 @@ Item {
         color: Tokens.surface
     }
 
-    // With no picture, the dots unlit.
+    // with no picture, the dots unlit.
     Canvas {
         id: idle
         anchors.fill: parent
@@ -77,9 +77,9 @@ Item {
         sourceSize.height: root.height * 2
     }
 
-    // The mask's edge sits at half a dot's cover, softened over a quarter of the range either side:
+    // the mask's edge sits at half a dot's cover, softened over a quarter of the range either side:
     // a dot's rim stays whole and its corners part lit, so it reads round, and nothing shows
-    // between dots. With the defaults, 0 and 0, the mask let the whole picture through.
+    // between dots. with the defaults, 0 and 0, the mask let the whole picture through.
     MultiEffect {
         anchors.fill: parent
         source: art
@@ -98,7 +98,7 @@ Item {
         anchors.fill: parent
         visible: false
         layer.enabled: true
-        // Bigger with its card, smoothed rather than in blocks.
+        // bigger with its card, smoothed rather than in blocks.
         layer.smooth: true
 
         onWidthChanged: requestPaint()

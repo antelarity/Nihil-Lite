@@ -22,8 +22,8 @@
             };
         };
 
-        # Collecting removes generations but not their boot entries: the menu kept offering ones
-        # that no longer exist. Writing the entries again after it is what nihil generations clean does.
+        # collecting removes generations but not their boot entries: the menu kept offering ones
+        # that no longer exist. writing the entries again after it is what nihil generations clean does.
         systemd.services.nix-gc.serviceConfig.ExecStartPost =
             [ "/nix/var/nix/profiles/system/bin/switch-to-configuration boot" ];
 

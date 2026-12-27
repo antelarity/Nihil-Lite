@@ -1,7 +1,7 @@
 import QtQuick
 import qs.theme
 
-// Which of a flow's pages is shown: the one shown a pill, those done dim, those to come off. While
+// which of a flow's pages is shown: the one shown a pill, those done dim, those to come off. while
 // clickable, one done takes a click back to it.
 Row {
     id: root

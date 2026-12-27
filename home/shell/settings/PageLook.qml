@@ -11,7 +11,7 @@ Flickable {
 
     readonly property string current: Machine.wallpaper
 
-    // Opened at the calendars, the last thing in it: kept at the end as it comes in, until it's
+    // opened at the calendars, the last thing in it: kept at the end as it comes in, until it's
     // scrolled by hand, with the address ready.
     property bool following: false
 
@@ -112,7 +112,7 @@ Flickable {
                         border.width: card.chosen ? 2 : 1
                         border.color: card.chosen ? Tokens.ink : (cardArea.containsMouse ? Tokens.muted : Tokens.line)
 
-                        // The picture within the card's curve, as in the wallpapers' drawer.
+                        // the picture within the card's curve, as in the wallpapers' drawer.
                         ClippingRectangle {
                             anchors.fill: parent
                             anchors.margins: 3
@@ -150,7 +150,7 @@ Flickable {
             title: Lang.cfgWidgets
         }
 
-        // Not in the welcome, which can't step aside for the desktop.
+        // not in the welcome, which can't step aside for the desktop.
         Setting {
             visible: Machine.widgets.length > 0 && !Machine.welcoming
             title: Lang.cfgWidgetsArrange
@@ -161,7 +161,7 @@ Flickable {
             }
         }
 
-        // Photos and notes, as many as wanted, are added here and taken away on the desktop.
+        // photos and notes, as many as wanted, are added here and taken away on the desktop.
         Repeater {
             model: Config.widgets
 
@@ -189,7 +189,7 @@ Flickable {
             }
         }
 
-        // The weather's: where, looked for by its name when it's left.
+        // the weather's: where, looked for by its name when it's left.
         Setting {
             visible: Machine.widgets.indexOf("weather") >= 0
             title: Lang.cfgWeatherPlace
@@ -209,7 +209,7 @@ Flickable {
             }
         }
 
-        // The GitHub one's: whose contributions.
+        // the github one's: whose contributions.
         Setting {
             visible: Machine.widgets.indexOf("github") >= 0
             title: Lang.cfgGithubUser
@@ -219,7 +219,7 @@ Flickable {
                 width: 240
                 value: Machine.widgetOptions.github?.user ?? ""
                 invalid: githubUser.text !== "" && !Contributions.valid(githubUser.text)
-                // Kept when it's left, and only a name GitHub could have.
+                // kept when it's left, and only a name github could have.
                 onFinished: {
                     const name = githubUser.text;
                     if (name !== githubUser.value && (name === "" || Contributions.valid(name)))
@@ -228,7 +228,7 @@ Flickable {
             }
         }
 
-        // The calendar widget's: what's subscribed to, read-only.
+        // the calendar widget's: what's subscribed to, read-only.
         Heading {
             Layout.topMargin: 18
             visible: Calendar.shown
@@ -253,7 +253,7 @@ Flickable {
             }
         }
 
-        // A new one by its address, which nihil-calendar keeps where only the user reads it, and
+        // a new one by its address, which nihil-calendar keeps where only the user reads it, and
         // never in settings.json: whoever has the address reads the calendar.
         Setting {
             visible: Calendar.shown
@@ -281,7 +281,7 @@ Flickable {
                 }
             }
 
-            // Once it's in, the field is empty for the next.
+            // once it's in, the field is empty for the next.
             Connections {
                 target: Calendar
                 function onAddingChanged(): void {

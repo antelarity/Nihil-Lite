@@ -1,8 +1,8 @@
 import QtQuick
 import qs.theme
 
-// What went wrong, in ink after a red LED; or, when nothing did, a note in its own grey. The same
-// wherever it's said: Space Grotesk at 13.
+// what went wrong, in ink after a red led; or, when nothing did, a note in its own grey. the same
+// wherever it's said: space grotesk at 13.
 Item {
     id: root
 

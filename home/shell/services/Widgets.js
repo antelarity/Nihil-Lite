@@ -1,7 +1,7 @@
 .pragma library
 
-// The desktop widgets as widgets.json keeps them: { on, at, size, opts }. Photos and notes can be
-// several, each named as its kind and then -2, -3…; of the rest there's one each.
+// the desktop widgets as widgets.json keeps them: { on, at, size, opts }. photos and notes can be
+// several, each named as its kind and then -2, -3...; of the rest there's one each.
 
 const SEVERAL = ["photo", "note"];
 
@@ -22,12 +22,12 @@ function number(name) {
     return kindOf(name) === name ? 1 : Number(name.slice(name.lastIndexOf("-") + 1));
 }
 
-// Those of a kind that are on, the first first.
+// those of a kind that are on, the first first.
 function instances(on, kind) {
     return on.filter(name => kindOf(name) === kind).sort((a, b) => number(a) - number(b));
 }
 
-// The first name of a kind nothing has: not on, and none of `taken`, such as a picture left
+// the first name of a kind nothing has: not on, and none of `taken`, such as a picture left
 // behind or one thrown away while arranging, whose file only goes once that's kept.
 function freeName(kind, on, taken) {
     for (let n = 1; ; n++) {
@@ -37,7 +37,7 @@ function freeName(kind, on, taken) {
     }
 }
 
-// A size as it's kept: how many times bigger, for one that grows as a whole, or its width and
+// a size as it's kept: how many times bigger, for one that grows as a whole, or its width and
 // height, for one made to any shape.
 function size(value) {
     if (Number.isFinite(value) && value >= 0.5 && value <= 3)
@@ -47,7 +47,7 @@ function size(value) {
     return null;
 }
 
-// A place as it's kept: how far from the edges of the desktop it keeps to, and which, [x, y,
+// a place as it's kept: how far from the edges of the desktop it keeps to, and which, [x, y,
 // "left" or "right", "top" or "bottom"]; or, kept before places kept to edges, [x, y] from the top
 // left, read as it was. null if it's neither.
 function place(at) {
@@ -59,8 +59,8 @@ function place(at) {
     return (at[2] === "left" || at[2] === "right") && (at[3] === "top" || at[3] === "bottom") ? xy.concat([at[2], at[3]]) : null;
 }
 
-// What widgets.json holds, of widgets there are and in shapes that make sense: null if it isn't
-// JSON. An older file was only the list of those on; on is null when it says nothing of them.
+// what widgets.json holds, of widgets there are and in shapes that make sense: null if it isn't
+// json. an older file was only the list of those on; on is null when it says nothing of them.
 function read(text, kinds) {
     let kept = null;
     try {
@@ -94,8 +94,8 @@ function read(text, kinds) {
     return out;
 }
 
-// The pictures' files once arranging ends, by name in the state folder. Kept: those thrown away
-// go, and those put in while it lasted take their places, or go if their widget went too. Not
+// the pictures' files once arranging ends, by name in the state folder. kept: those thrown away
+// go, and those put in while it lasted take their places, or go if their widget went too. not
 // kept: only those put in go.
 function settle(keep, on, doomed, staged) {
     if (!keep)

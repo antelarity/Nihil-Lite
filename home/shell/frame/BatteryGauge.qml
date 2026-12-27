@@ -32,7 +32,7 @@ Item {
         color: Battery.low ? Tokens.ink : Tokens.muted
     }
 
-    // The charging sweep, a step every half second, and only where the bar is shown: each step is a
+    // the charging sweep, a step every half second, and only where the bar is shown: each step is a
     // frame of the whole screen.
     Timer {
         running: root.visible && Battery.charging && !Battery.full

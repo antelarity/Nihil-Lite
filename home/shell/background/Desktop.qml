@@ -18,7 +18,7 @@ Scope {
             if (screens[i].name === Config.primaryOutput) return screens[i];
         return screens.length > 0 ? screens[0] : null;
     }
-    // Where the widgets go, worked out as the frame works out its edges: placed by hand, not
+    // where the widgets go, worked out as the frame works out its edges: placed by hand, not
     // within what other surfaces reserve.
     readonly property int gap: 24
     readonly property bool anyBar: Quickshell.screens.some(s => Config.barOutputs.indexOf(s.name) >= 0)
@@ -27,21 +27,21 @@ Scope {
     readonly property int deskLeft: root.inset + root.gap
     readonly property int deskTop: Tokens.frameThickness + root.gap
     readonly property int deskEdge: Tokens.frameThickness + root.gap
-    // Two steps of the grid from one widget to the next.
+    // two steps of the grid from one widget to the next.
     readonly property int spacing: 16
-    // A widget lands on a grid, so those side by side line up: counted from the edge of the desk
+    // a widget lands on a grid, so those side by side line up: counted from the edge of the desk
     // it's nearest to, so the last one is as far from its edge as the first is from the other.
     readonly property int cell: 8
-    // How small and how big one can be made, against its own size.
+    // how small and how big one can be made, against its own size.
     readonly property real smallest: 0.75
     readonly property real largest: 2.5
-    // Most cards' width as they come, and the columns' those turned on with no place go down.
+    // most cards' width as they come, and the columns' those turned on with no place go down.
     readonly property int column: 320
-    // A new photo's size, as it comes.
+    // a new photo's size, as it comes.
     readonly property int photoWidth: 320
     readonly property int photoHeight: 248
 
-    // The note being written, by name, in its sheet over the windows; "" while none is.
+    // the note being written, by name, in its sheet over the windows; "" while none is.
     property string writing: ""
     readonly property var noteVoices: ({ ink: String(Tokens.ink), dim: String(Tokens.dim), code: String(Tokens.code), surface: String(Tokens.surface),
                                          mono: Tokens.fontMono, icons: Tokens.fontIcons, breaks: true, tasks: true, size: Tokens.textSmall, line: 1.25 })
@@ -56,7 +56,7 @@ Scope {
         Qt.callLater(() => words.forceActiveFocus());
     }
 
-    // Kept as it's written, and once more as it's left.
+    // kept as it's written, and once more as it's left.
     function written(): void {
         if (root.writing === "")
             return;
@@ -66,7 +66,7 @@ Scope {
         root.writing = "";
     }
 
-    // Another note, as big as this one and beside it if there's room, written at once; none where
+    // another note, as big as this one and beside it if there's room, written at once; none where
     // the desk has no room for it.
     function noteBeside(card: var): void {
         const at = Desk.beside({ x: card.x, y: card.y, w: card.width, h: card.height }, card.width, card.height, root.boxes(card),
@@ -78,7 +78,7 @@ Scope {
         root.write(Machine.addWidget("note", root.kept(at.x, at.y, card.width, card.height), [Math.round(card.width), Math.round(card.height)]));
     }
 
-    // A task's mark ticks it; any other link, of the web only, opens.
+    // a task's mark ticks it; any other link, of the web only, opens.
     function followNote(name: string, link: string): void {
         if (link.startsWith("task:"))
             Machine.setWidgetOption(name, "text", Markdown.toggled(Machine.widgetOptions[name]?.text ?? "", Number(link.slice(5))));
@@ -100,7 +100,7 @@ Scope {
         }
     }
 
-    // One file from Files, of a kind a photo can show.
+    // one file from files, of a kind a photo can show.
     function picture(drag: var): bool {
         return drag.hasUrls && drag.urls.length === 1 && /^file:\/\/\/.+\.(png|jpe?g|gif|bmp|webp)$/i.test(drag.urls[0].toString());
     }
@@ -118,31 +118,31 @@ Scope {
         return out;
     }
 
-    // Where each one shown is, by name: { x, y } in the desk, as Desk.layout works it out from where
-    // they're kept, in the order they were turned on. One whose corner is being dragged keeps its
+    // where each one shown is, by name: { x, y } in the desk, as desk.layout works it out from where
+    // they're kept, in the order they were turned on. one whose corner is being dragged keeps its
     // top left where it was as it grows.
     readonly property var spots: Desk.layout(root.cards().filter(card => card.visible)
         .sort((a, b) => Machine.widgets.indexOf(a.widget) - Machine.widgets.indexOf(b.widget))
         .map(card => ({ name: card.widget, w: card.width, h: card.height, at: card.sizing !== null ? [card.pinned.x, card.pinned.y] : card.place })),
         { w: desk.width, h: desk.height }, { gap: root.spacing, cell: root.cell, column: root.column })
 
-    // How a w × h box at (x, y) in the desk is kept: by the edges it's nearest to.
+    // how a w x h box at (x, y) in the desk is kept: by the edges it's nearest to.
     function kept(x: real, y: real, w: real, h: real): var {
         return Desk.anchor({ x: x, y: y, w: w, h: h }, { w: desk.width, h: desk.height });
     }
 
-    // The others, as boxes in the desk.
+    // the others, as boxes in the desk.
     function boxes(card: var): var {
         return root.cards().filter(other => other !== card && other.visible).map(other => ({ x: other.x, y: other.y, w: other.width, h: other.height }));
     }
 
-    // The place on the grid nearest (x, y) where the card fits, a gap clear of the others: { x, y },
+    // the place on the grid nearest (x, y) where the card fits, a gap clear of the others: { x, y },
     // or null if the desk has none.
     function room(card: var, x: real, y: real): var {
         return Desk.room(card.width, card.height, x, y, root.boxes(card), { w: desk.width, h: desk.height }, root.spacing, root.cell);
     }
 
-    // Let go at (x, y), it takes the nearest place free. The first one moved keeps the rest where
+    // let go at (x, y), it takes the nearest place free. the first one moved keeps the rest where
     // they show: from then on each one has its place.
     function drop(card: var, x: real, y: real): void {
         const places = {};
@@ -156,28 +156,28 @@ Scope {
         Machine.placeWidgets(places);
     }
 
-    // The size a card takes as its corner goes (dx, dy) from where it was at size `from`: its width
+    // the size a card takes as its corner goes (dx, dy) from where it was at size `from`: its width
     // on the grid, all of it within the desk, and short of the others it would run into.
     function resized(card: var, from: real, dx: real, dy: real): real {
         return Desk.scaled({ x: card.x, y: card.y, base: card.base, tall: card.tall }, from, dx, dy, root.boxes(card),
                            { w: desk.width, h: desk.height }, { gap: root.spacing, cell: root.cell, smallest: root.smallest, largest: root.largest });
     }
 
-    // The width and height one made to any shape takes as its corner goes (dx, dy) from `from`.
+    // the width and height one made to any shape takes as its corner goes (dx, dy) from `from`.
     function stretched(card: var, from: var, dx: real, dy: real): var {
         const out = Desk.stretched({ x: card.x, y: card.y, least: { w: card.least.width, h: card.least.height } }, from, dx, dy,
                                    root.boxes(card), { w: desk.width, h: desk.height }, { gap: root.spacing, cell: root.cell });
         return [out.w, out.h];
     }
 
-    // Whether a point in the desk is on the cross, where a card dropped is taken away.
+    // whether a point in the desk is on the cross, where a card dropped is taken away.
     function onBin(point: point): bool {
         return Machine.arranging && Math.hypot(point.x - (bin.x + bin.width / 2), point.y - (bin.y + bin.height / 2)) <= bin.width / 2;
     }
 
-    // Once what's kept has been read and the desk has its size. One turned on with no place keeps
+    // once what's kept has been read and the desk has its size. one turned on with no place keeps
     // the one it shows in, where the columns had room for it; one with nowhere but over another
-    // stays without a place. Places put there before they kept to edges are kept to the edges
+    // stays without a place. places put there before they kept to edges are kept to the edges
     // nearest them now, from where they show, and written so with whatever is kept next.
     function settle(): void {
         if (!Machine.widgetsRead || desk.width <= 0 || desk.height <= 0)
@@ -196,14 +196,14 @@ Scope {
             Machine.placeWidgets(placed);
     }
 
-    // Once what's shown has settled: a few turned on at once, or read from the file, all at once.
+    // once what's shown has settled: a few turned on at once, or read from the file, all at once.
     Timer {
         id: settling
         interval: 0
         onTriggered: root.settle()
     }
 
-    // A reading as a row of dots: its name, how full, and the figure.
+    // a reading as a row of dots: its name, how full, and the figure.
     component Gauge: RowLayout {
         id: gauge
 
@@ -211,7 +211,7 @@ Scope {
         property real value: 0
         property string reading: ""
         property bool alert: false
-        // Its name's size, bigger in a card made small; its figure's, and their columns, with it.
+        // its name's size, bigger in a card made small; its figure's, and their columns, with it.
         property real fine: Tokens.textLabel
         readonly property real figure: Math.max(Tokens.textCaption, gauge.fine)
 
@@ -247,9 +247,9 @@ Scope {
         id: card
 
         property string widget: ""
-        // Its width as it comes: all of it grows and shrinks from there, from its corner.
+        // its width as it comes: all of it grows and shrinks from there, from its corner.
         property real base: 320
-        // Or, made to any shape, its width and height apart, and what's in it laid out again; at
+        // or, made to any shape, its width and height apart, and what's in it laid out again; at
         // the least this big.
         property bool free: false
         property size least: Qt.size(200, 120)
@@ -257,25 +257,25 @@ Scope {
 
         readonly property var place: Machine.widgetPlaces[card.widget] ?? null
         readonly property real tall: inner.implicitHeight + 40
-        // How big it is: being resized, as kept, or as it comes. A number is how many times its
+        // how big it is: being resized, as kept, or as it comes. a number is how many times its
         // size; [width, height], for one made to any shape.
         readonly property var shape: card.sizing !== null ? card.sizing : (Machine.widgetSizes[card.widget] ?? null)
         readonly property real times: typeof card.shape === "number" ? card.shape : 1
         readonly property bool shaped: card.free && Array.isArray(card.shape)
         readonly property real size: card.free ? 1 : card.times
-        // Its smallest text, as it's drawn before the card's own scale: 11 pixels on the screen at
+        // its smallest text, as it's drawn before the card's own scale: 11 pixels on the screen at
         // the least, however small the card is made.
         readonly property real fine: Tokens.textLabel / Math.min(1, card.size)
-        // While it's dragged: where the pointer took it, in the desk and on the card, and how far it
-        // has gone since. Over the cross it shrinks towards the pointer.
+        // while it's dragged: where the pointer took it, in the desk and on the card, and how far it
+        // has gone since. over the cross it shrinks towards the pointer.
         property point grab: Qt.point(0, 0)
         property point hold: Qt.point(0, 0)
         property point moved: Qt.point(0, 0)
         property bool dragging: false
         readonly property bool binned: card.dragging && root.onBin(Qt.point(card.grab.x + card.moved.x, card.grab.y + card.moved.y))
-        // Over the cross, a photo or a note goes for good, with its picture or its text.
+        // over the cross, a photo or a note goes for good, with its picture or its text.
         readonly property bool doomed: card.binned && Machine.several(card.widget)
-        // While its corner is dragged: the size it's taking, and where its top left stays.
+        // while its corner is dragged: the size it's taking, and where its top left stays.
         property var sizing: null
         property point pinned: Qt.point(0, 0)
 
@@ -305,7 +305,7 @@ Scope {
                 root.drop(card, x, y);
         }
 
-        // Kept by its edges again at its new size, from where it is.
+        // kept by its edges again at its new size, from where it is.
         function sized(): void {
             if (card.sizing === null)
                 return;
@@ -318,14 +318,14 @@ Scope {
         visible: root.enabled(card.widget)
         onVisibleChanged: settling.restart()
         width: card.shaped ? card.shape[0] : card.base * card.times
-        // Up to the grid, what's left over under what's in it.
+        // up to the grid, what's left over under what's in it.
         implicitHeight: card.shaped ? card.shape[1] : Math.ceil(card.tall * card.times / root.cell) * root.cell
         height: implicitHeight
-        // Where it rests, while it's dragged too.
+        // where it rests, while it's dragged too.
         readonly property var spot: root.spots[card.widget] ?? null
         readonly property real restX: card.spot !== null ? card.spot.x : 0
         readonly property real restY: card.spot !== null ? card.spot.y : 0
-        // While dragged, where the pointer takes it, the cross included.
+        // while dragged, where the pointer takes it, the cross included.
         readonly property real leftAt: card.restX + card.moved.x
         readonly property real topAt: card.restY + card.moved.y
         x: card.dragging ? card.leftAt : card.restX
@@ -343,11 +343,11 @@ Scope {
         pane: true
         radius: Tokens.drawerRadius
         color: Tokens.black
-        // Shrunk to a third over the cross, its red as thick as a line.
+        // shrunk to a third over the cross, its red as thick as a line.
         border.width: card.doomed ? 3 : 1
         border.color: card.doomed ? Tokens.interrupt : Machine.arranging ? Tokens.ink : Tokens.line
 
-        // A long press on a card starts arranging, and goes on moving it from there.
+        // a long press on a card starts arranging, and goes on moving it from there.
         MouseArea {
             id: hold
             z: -1
@@ -387,7 +387,7 @@ Scope {
             }
         }
 
-        // While arranging, all of the card moves it, its buttons too.
+        // while arranging, all of the card moves it, its buttons too.
         MouseArea {
             id: handle
             z: 10
@@ -401,7 +401,7 @@ Scope {
             onCanceled: card.leave()
         }
 
-        // While arranging, its corner makes it bigger or smaller.
+        // while arranging, its corner makes it bigger or smaller.
         MouseArea {
             id: corner
 
@@ -457,7 +457,7 @@ Scope {
         visible: root.target !== null
         color: "transparent"
 
-        // Under the windows, and over them while arranging: the desktop may be covered.
+        // under the windows, and over them while arranging: the desktop may be covered.
         WlrLayershell.layer: Machine.arranging ? WlrLayer.Top : WlrLayer.Bottom
         WlrLayershell.namespace: "nihil-widgets"
         WlrLayershell.keyboardFocus: Machine.arranging ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
@@ -478,7 +478,7 @@ Scope {
             onWidthChanged: settling.restart()
             onHeightChanged: settling.restart()
 
-            // Esc puts back what was there when arranging began; Enter, or a click away from them,
+            // esc puts back what was there when arranging began; enter, or a click away from them,
             // keeps what's there now.
             Keys.onEscapePressed: Machine.stopArranging(false)
             Keys.onReturnPressed: Machine.stopArranging(true)
@@ -492,7 +492,7 @@ Scope {
                 }
             }
 
-            // Arranging, the windows step back; a click away from the widgets is done.
+            // arranging, the windows step back; a click away from the widgets is done.
             Rectangle {
                 anchors.fill: parent
                 z: -2
@@ -507,7 +507,7 @@ Scope {
                 }
             }
 
-            // A picture dropped from Files where there's no photo is a new one, where it fell; with no
+            // a picture dropped from files where there's no photo is a new one, where it fell; with no
             // room for one on the desk, it isn't taken.
             DropArea {
                 id: deskDrop
@@ -576,12 +576,12 @@ Scope {
                 }
             }
 
-            // The month, a dot under each day with something on it, and what comes next.
+            // the month, a dot under each day with something on it, and what comes next.
             Card {
                 id: calendarCard
                 widget: "calendar"
                 free: true
-                // A row of text at the least, or the key that adds a calendar when there is none.
+                // a row of text at the least, or the key that adds a calendar when there is none.
                 least: Qt.size(280, calendarCard.listTop + (Calendar.any ? 36 : 56))
 
                 readonly property date now: clock.date
@@ -591,7 +591,7 @@ Scope {
                 readonly property int first: Qt.locale(Lang.locale).firstDayOfWeek
                 readonly property var days: Calendar.month(calendarCard.year, calendarCard.month, calendarCard.first)
                 readonly property var busy: Calendar.busy(calendarCard.year, calendarCard.month)
-                // Rows for what comes next: three as it comes, and as many as fit made taller. When
+                // rows for what comes next: three as it comes, and as many as fit made taller. when
                 // the calendars couldn't be read, the last one says so.
                 readonly property real listTop: 20 + monthGrid.y + monthGrid.height + 12
                 readonly property int rows: calendarCard.shaped ? Math.max(1, Math.floor((calendarCard.height - 20 - calendarCard.listTop + 6) / 22)) : 3
@@ -640,11 +640,11 @@ Scope {
 
                             width: calendarCard.cell
                             height: 30
-                            // A sixth week of nothing but the next month's days isn't drawn, and
+                            // a sixth week of nothing but the next month's days isn't drawn, and
                             // keeps its room.
                             opacity: date.index < 35 || calendarCard.days[35].inMonth ? 1 : 0
 
-                            // The day and its circle a little up, for the dot under them.
+                            // the day and its circle a little up, for the dot under them.
                             Rectangle {
                                 anchors.centerIn: parent
                                 anchors.verticalCenterOffset: -2
@@ -677,8 +677,8 @@ Scope {
                     }
                 }
 
-                // What comes next, a row each, or the key that adds a calendar; below, what room is
-                // left. Each row keeps its room with nothing in it, so the card is as tall with
+                // what comes next, a row each, or the key that adds a calendar; below, what room is
+                // left. each row keeps its room with nothing in it, so the card is as tall with
                 // nothing coming as with three.
                 Item {
                     id: agenda
@@ -722,7 +722,7 @@ Scope {
                         }
                     }
 
-                    // In the rows after what's shown.
+                    // in the rows after what's shown.
                     ColumnLayout {
                         id: said
 
@@ -756,7 +756,7 @@ Scope {
                 }
             }
 
-            // How the computer is: the processor, the memory, its temperature and the system's disk.
+            // how the computer is: the processor, the memory, its temperature and the system's disk.
             Card {
                 id: systemCard
                 widget: "system"
@@ -856,18 +856,18 @@ Scope {
                 }
             }
 
-            // The weather where it was told: now, today's highest and lowest, and the days after;
+            // the weather where it was told: now, today's highest and lowest, and the days after;
             // dashes for what hasn't been read, as the music has them.
             Card {
                 id: weatherCard
                 widget: "weather"
 
                 readonly property var forecast: Weather.current ? Weather.forecast : null
-                // Today at the place and the three days after it, by their dates: one read before
-                // midnight starts with yesterday. A day it hasn't has no sky and no figures.
+                // today at the place and the three days after it, by their dates: one read before
+                // midnight starts with yesterday. a day it hasn't has no sky and no figures.
                 readonly property var days: Weather.days(clock.date.getTime())
                 readonly property var today: weatherCard.days[0]
-                // The last read failed: with nothing read before it says so, and over what was, it
+                // the last read failed: with nothing read before it says so, and over what was, it
                 // says when that was read.
                 readonly property bool failed: Weather.placed && Weather.failed
                 readonly property string readAt: {
@@ -876,7 +876,7 @@ Scope {
                         : Case.sentence(at.toLocaleString(Qt.locale(Lang.locale), "ddd HH:mm"));
                 }
 
-                // As tall whichever shows at its right, so the rows under it stay where they are.
+                // as tall whichever shows at its right, so the rows under it stay where they are.
                 RowLayout {
                     Layout.fillWidth: true
                     Layout.preferredHeight: Math.max(weatherPlace.implicitHeight, weatherSky.implicitHeight, weatherFailed.implicitHeight)
@@ -902,7 +902,7 @@ Scope {
                         font.pixelSize: Math.max(Tokens.textCaption, weatherCard.fine)
                     }
 
-                    // At the right, by the edge; the hour of what's shown is never cut short.
+                    // at the right, by the edge; the hour of what's shown is never cut short.
                     Item {
                         Layout.fillWidth: true
                         Layout.preferredWidth: 0
@@ -1006,7 +1006,7 @@ Scope {
                 }
             }
 
-            // Pictures of one's own, in dots, as many as wanted.
+            // pictures of one's own, in dots, as many as wanted.
             Repeater {
                 id: photos
                 model: Machine.photos
@@ -1041,7 +1041,7 @@ Scope {
                             elide: Text.ElideNone
                         }
 
-                        // A picture from Files, in place of the one it has.
+                        // a picture from files, in place of the one it has.
                         DropArea {
                             id: dropping
                             anchors.fill: parent
@@ -1064,7 +1064,7 @@ Scope {
                 }
             }
 
-            // Notes of one's own, as many as wanted: Markdown, written with the pencil.
+            // notes of one's own, as many as wanted: markdown, written with the pencil.
             Repeater {
                 id: notes
                 model: Machine.notes
@@ -1103,16 +1103,16 @@ Scope {
                         }
                     }
 
-                    // What doesn't fit stays below the last line that shows whole, under a fade; the
+                    // what doesn't fit stays below the last line that shows whole, under a fade; the
                     // wheel brings it up a line at a time.
                     Item {
                         id: notePage
 
                         readonly property string html: Markdown.html(noteCard.text, root.noteVoices)
-                        // How far down it's been brought, at the top of a line.
+                        // how far down it's been brought, at the top of a line.
                         property real scrolled: 0
                         property real wheeled: 0
-                        // From there, down to the last line that shows whole.
+                        // from there, down to the last line that shows whole.
                         readonly property real shown: {
                             const page = notePage.height, from = notePage.scrolled, limit = from + page;
                             if (lines.width <= 0 || noteCard.text === "" || lines.contentHeight <= limit)
@@ -1122,7 +1122,7 @@ Scope {
                         }
                         readonly property bool more: lines.contentHeight > notePage.scrolled + notePage.shown
 
-                        // The top of the line at y, of the one after it, and of the one before it.
+                        // the top of the line at y, of the one after it, and of the one before it.
                         function lineAt(y: real): real {
                             return lines.positionToRectangle(lines.positionAt(0, y)).y;
                         }
@@ -1150,7 +1150,7 @@ Scope {
                                 notePage.scrolled = notePage.above(notePage.scrolled);
                         }
 
-                        // Shorter than it was, it comes back down as far as all of the rest fits.
+                        // shorter than it was, it comes back down as far as all of the rest fits.
                         function fit(): void {
                             while (notePage.scrolled > 0 && lines.contentHeight - notePage.above(notePage.scrolled) <= notePage.height)
                                 notePage.scrolled = notePage.above(notePage.scrolled);
@@ -1191,7 +1191,7 @@ Scope {
                             }
                         }
 
-                        // The same, laid out alike and never shown: only a TextEdit tells where its
+                        // the same, laid out alike and never shown: only a textedit tells where its
                         // lines are, and one shown would keep the press that starts arranging.
                         TextEdit {
                             id: lines
@@ -1213,7 +1213,7 @@ Scope {
                             font.pixelSize: root.noteVoices.size
                         }
 
-                        // A notch at a time, a touchpad's small steps adding up to one.
+                        // a notch at a time, a touchpad's small steps adding up to one.
                         WheelHandler {
                             onWheel: event => {
                                 notePage.wheeled += event.angleDelta.y;
@@ -1227,7 +1227,7 @@ Scope {
                 }
             }
 
-            // A year of GitHub contributions, a dot a day: the more, the brighter.
+            // a year of github contributions, a dot a day: the more, the brighter.
             Card {
                 id: githubCard
                 widget: "github"
@@ -1237,13 +1237,13 @@ Scope {
                 readonly property int dot: 5
                 readonly property string today: Qt.formatDate(clock.date, "yyyy-MM-dd")
                 readonly property var cells: Contributions.cells(githubCard.weeks, Qt.locale(Lang.locale).firstDayOfWeek, githubCard.today)
-                // Off, then lit a step at a time to full.
+                // off, then lit a step at a time to full.
                 readonly property var shades: [0, 0.3, 0.52, 0.75, 1].map(f => Qt.tint(Tokens.off, Qt.rgba(Tokens.ink.r, Tokens.ink.g, Tokens.ink.b, f)))
-                // The last read failed, with nothing read before to show.
+                // the last read failed, with nothing read before to show.
                 readonly property bool failed: Contributions.valid(Contributions.user) && Contributions.failed
                     && !(Contributions.current && Contributions.total >= 0)
 
-                // A year of weeks side by side, as GitHub has it.
+                // a year of weeks side by side, as github has it.
                 base: 44 + githubCard.weeks * githubCard.pitch - (githubCard.pitch - githubCard.dot)
 
                 RowLayout {
@@ -1311,7 +1311,7 @@ Scope {
                 }
             }
 
-            // Where a card dropped is taken away: turned off, or, a photo or a note, gone. At the foot
+            // where a card dropped is taken away: turned off, or, a photo or a note, gone. at the foot
             // of the desk in the middle, or, with a card there, in the free place nearest to it, over
             // none while the desk has room; and still while one is dragged, as it keeps clear of
             // where each one rests.
@@ -1351,7 +1351,7 @@ Scope {
         }
     }
 
-    // Writing a note: its sheet over the windows, where it is, with the keyboard until Esc, its
+    // writing a note: its sheet over the windows, where it is, with the keyboard until esc, its
     // tick or a click away from it.
     PanelWindow {
         screen: root.target
@@ -1394,7 +1394,7 @@ Scope {
             border.width: 1
             border.color: Tokens.ink
 
-            // A click on it stays in it.
+            // a click on it stays in it.
             MouseArea {
                 anchors.fill: parent
                 onClicked: words.forceActiveFocus()
@@ -1431,7 +1431,7 @@ Scope {
                     boundsBehavior: Flickable.StopAtBounds
                     clip: true
 
-                    // What's being written stays in sight.
+                    // what's being written stays in sight.
                     function follow(r: rect): void {
                         if (r.y < page.contentY)
                             page.contentY = r.y;

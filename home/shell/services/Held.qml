@@ -3,15 +3,15 @@ import Quickshell
 import Quickshell.Hyprland
 import qs.config
 
-// A drawer opened with its key and, while that key's modifier is held, gone through with the
-// same key, Shift going back: let go, the one reached is chosen. Hyprland's submap
+// a drawer opened with its key and, while that key's modifier is held, gone through with the
+// same key, shift going back: let go, the one reached is chosen. hyprland's submap
 // nihil-<name> sends the keys while it's held, as global shortcuts.
 Scope {
     id: root
 
-    // The drawer's name, as Drawers and the shortcuts know it, and its key in Config.binds.
+    // the drawer's name, as drawers and the shortcuts know it, and its key in config.binds.
     required property string name
-    // What it's for, in the shortcuts' descriptions.
+    // what it's for, in the shortcuts' descriptions.
     required property string what
 
     property bool held: false
@@ -67,7 +67,7 @@ Scope {
             root.enter();
             return;
         }
-        // Open and let go of, its key closes it, as it closes the drawers that toggle.
+        // open and let go of, its key closes it, as it closes the drawers that toggle.
         if (!root.held) {
             Drawers.close();
             return;

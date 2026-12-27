@@ -3,16 +3,16 @@
 let
 	palette =
 	{
-		void    = "000000";   # frame, bar, drawers (OLED black)
+		void    = "000000";   # frame, bar, drawers (oled black)
 		surface = "0E0E0E";   # cards inside drawers           1.09:1
 		raised  = "1A1A1A";   # hover, slider tracks            1.21:1
 		line    = "2A2A2A";   # 1 px lines                      1.46:1
-		off     = "333333";   # LEDs that are switched off      1.66:1
+		off     = "333333";   # leds that are switched off      1.66:1
 		faint   = "5E5E5E";   # text of what can't be used      3.24:1
 		muted   = "858585";   # metadata, inactive icons        5.69:1
 		dim     = "A3A3A3";   # secondary text                  8.33:1
-		code    = "E6E6E6";   # code in notes and Nilo's chat  16.83:1
-		ink     = "F2F2F2";   # primary text, lit LEDs         18.76:1
+		code    = "E6E6E6";   # code in notes and nilo's chat  16.83:1
+		ink     = "F2F2F2";   # primary text, lit leds         18.76:1
 		signal  = "D71921";   # interrupts only (never small text, 4.05:1)
 	};
 in
@@ -53,13 +53,13 @@ in
 		sans  = "Nordwand Mono";            # interface text
 		mono  = "Nordwand Mono";               # labels and metadata
 		code  = "Nerdwand Mono";  # terminal and editors
-		icons = "JetBrainsMono Nerd Font";  # Material Design glyphs (nf-md)
+		icons = "JetBrainsMono Nerd Font";  # material design glyphs (nf-md)
 	};
 
-	# Text sizes, in pixels.
+	# text sizes, in pixels.
 	type =
 	{
-		label   = 11;   # labels and metadata, in Space Mono
+		label   = 11;   # labels and metadata, in space mono
 		caption = 12;   # what goes under or beside the rest
 		small   = 13;   # text where room is short: fields, menus, what went wrong
 		body    = 14;
@@ -68,7 +68,7 @@ in
 		display = 28;   # a greeting
 	};
 
-	# Doto's sizes that repeat; a clock is as big as its place.
+	# doto's sizes that repeat; a clock is as big as its place.
 	dots =
 	{
 		small = 20;   # the bar's clock, a level, a name over a page

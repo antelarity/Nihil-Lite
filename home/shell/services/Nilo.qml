@@ -44,7 +44,7 @@ Singleton {
     property string phase: "idle"
     property string tool: ""
     property var confirm: null
-    // A card shows this much at first; what's beyond it has to be seen before it can be confirmed.
+    // a card shows this much at first; what's beyond it has to be seen before it can be confirmed.
     readonly property int cardLines: 80
     readonly property int cardFiles: 8
     readonly property int cardChars: 800
@@ -87,8 +87,6 @@ Singleton {
     readonly property bool onboarded: settings.onboarded === true
     readonly property var current: models.find(m => m.tag === settings.model) ?? null
     readonly property bool installed: current?.installed === true
-    // The agent's own words are English: shown as they are only to a chat in English.
-    readonly property bool english: Lang.locale.startsWith("en")
 
     function start(): void {
         if (!enabled || wanted) return;
@@ -186,7 +184,7 @@ Singleton {
     function flag(text: string, now: bool): var {
         const t = String(text ?? "").trim().toLowerCase();
         if (t === "" || t === "toggle") return !now;
-        if (["on", "true", "1", "yes", "sí", "si"].includes(t)) return true;
+        if (["on", "true", "1", "yes"].includes(t)) return true;
         if (["off", "false", "0", "no"].includes(t)) return false;
         return null;
     }
@@ -274,7 +272,7 @@ Singleton {
         asideLater.restart();
     }
 
-    // The answer goes back once the deck has said what it did: sent, waiting for a device, or why not.
+    // the answer goes back once the deck has said what it did: sent, waiting for a device, or why not.
     function toPhone(e: var): void {
         const done = result => send(Object.assign({ op: "answer", id: e.id }, result.ok
             ? { ok: true, devices: result.devices ?? [] } : { ok: false, error: String(result.error ?? "vector") }));
@@ -330,7 +328,7 @@ Singleton {
         askAs(text, "");
     }
 
-    // A question another program asked, with nihil-ipc nilo ask, says so in the chat: the cards that follow
+    // a question another program asked, with nihil-ipc nilo ask, says so in the chat: the cards that follow
     // aren't the answer to anything typed here.
     function askAs(text: string, by: string): void {
         const question = text.trim();
@@ -343,7 +341,7 @@ Singleton {
         send({ op: "ask", text: question });
     }
 
-    // Asked with no model to answer: the chat says why, with the button that sees to it, as an empty
+    // asked with no model to answer: the chat says why, with the button that sees to it, as an empty
     // chat's notice does.
     function unready(): void {
         const code = !ollama ? "ollama-down" : "model-missing";
@@ -365,7 +363,7 @@ Singleton {
         send({ op: "reset" });
     }
 
-    // For the card it was asked from: a card left from before can't answer a newer one.
+    // for the card it was asked from: a card left from before can't answer a newer one.
     function answer(id: string, ok: bool): void {
         if (!confirm || confirm.id !== id) return;
         send({ op: "confirm", id: id, ok: ok });
@@ -393,14 +391,14 @@ Singleton {
 
     function editNotes(): void { send({ op: "notes" }); }
 
-    readonly property var opener: /^(?:[áa]bre(?:me)?|abrir|lanza|arranca|open|launch|start)\s+(.+?)[.!]*$/i
+    readonly property var opener: /^(?:open|launch|start)\s+(.+?)[.!]*$/i
 
     function quickOpen(text: string): bool {
         if (settings.apps !== true) return false;
         const m = text.match(opener);
         if (!m) return false;
-        const targets = m[1].split(/\s*,\s*|\s+(?:y|e|and)\s+/i)
-            .map(t => t.replace(/^(?:el|la|los|las|the|an?)\s+/i, "").trim())
+        const targets = m[1].split(/\s*,\s*|\s+and\s+/i)
+            .map(t => t.replace(/^(?:the|an?)\s+/i, "").trim())
             .filter(t => t !== "");
         if (targets.length === 0 || targets.length > 4) return false;
         const plan = [];
@@ -470,7 +468,7 @@ Singleton {
         case "no-model": return Lang.niloErrNoModel;
         case "bad-repo": return Lang.niloErrRepo.arg(detail);
         }
-        return english ? Lang.niloErrOther.arg((detail || code).slice(0, 160)) : Lang.niloErrPlain;
+        return Lang.niloErrOther.arg((detail || code).slice(0, 160));
     }
 
     function catalogue(e: var): void {
@@ -684,7 +682,7 @@ Singleton {
             root.loading = false;
             root.service = ({});
             root.exitCode = code;
-            // What the agent had going ends with it: its tools failed, its cards can't be answered.
+            // what the agent had going ends with it: its tools failed, its cards can't be answered.
             root.confirm = null;
             for (let i = 0; i < root.messages.count; i++) {
                 const m = root.messages.get(i);

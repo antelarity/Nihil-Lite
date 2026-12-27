@@ -6,21 +6,21 @@ import Quickshell.Io
 import qs.config
 import "Agenda.js" as Agenda
 
-// The calendars subscribed to in Preferences, read by nihil-calendar (home/calendar) for the
+// the calendars subscribed to in preferences, read by nihil-calendar (home/calendar) for the
 // calendar widget: what it kept at the last read first, then, while the widget is on and there's
 // any, every quarter of an hour, again when the network comes back after a read that didn't, and
 // at once after one is added or taken away.
 Singleton {
     id: root
 
-    // [{ id, name, ok }], and their events: [{ cal, title, where, allDay, start, end }] by start.
+    // [{ id, name, ok }], and their events: [{ cal, title, where, allday, start, end }] by start.
     property var calendars: []
     property var events: []
     property real updated: 0
     readonly property bool any: root.calendars.length > 0
     readonly property bool failed: root.calendars.some(calendar => !calendar.ok)
     readonly property bool shown: Machine.widgets.indexOf("calendar") >= 0
-    // Adding one: the address goes in on stdin, which no one else can read. Done once its answer is
+    // adding one: the address goes in on stdin, which no one else can read. done once its answer is
     // read, so what went wrong is known by then.
     property bool adding: false
     property string addError: ""
@@ -67,12 +67,12 @@ Singleton {
         remover.running = true;
     }
 
-    // As the widget asks: the next ones, the busy days of a month.
+    // as the widget asks: the next ones, the busy days of a month.
     function upcoming(now: real, count: int): var {
         return Agenda.upcoming(root.events, now, count);
     }
 
-    // The days of a month with something on them: { 19: true }.
+    // the days of a month with something on them: { 19: true }.
     function busy(y: int, m: int): var {
         const days = {};
         for (const day of Object.keys(Agenda.busy(root.events, y, m)))
@@ -84,7 +84,7 @@ Singleton {
         return Agenda.month(y, m, first);
     }
 
-    // A day by its short name and number, «Jue 19», without the dot some languages put after it.
+    // a day by its short name and number, "thu 19", without the dot some languages put after it.
     function dayName(date: var): string {
         return Case.sentence(date.toLocaleString(Qt.locale(Lang.locale), Lang.calDay).replace(/\./g, ""));
     }
@@ -93,7 +93,7 @@ Singleton {
         return event.title !== "" ? event.title : Lang.calUntitled;
     }
 
-    // When one is, in a few words: «Ahora», «Hoy, 10:00», «Mañana», «Jue 19, 18:30».
+    // when one is, in a few words: "now", "today, 10:00", "tomorrow", "thu 19, 18:30".
     function when(event: var, now: real): string {
         if (!event.allDay && event.start <= now && now < event.end)
             return Lang.calNow;
@@ -186,8 +186,8 @@ Singleton {
         }
     }
 
-    // What was kept, at once, and whether any calendar is subscribed to: then a read, which also
-    // finds one added or taken away by hand. With none, nothing runs.
+    // what was kept, at once, and whether any calendar is subscribed to: then a read, which also
+    // finds one added or taken away by hand. with none, nothing runs.
     Process {
         command: [Config.cmd.sh, "-c", "if [ -s \"$2\" ]; then echo some; else echo none; fi; cat \"$1\" 2>/dev/null", "sh",
                   root.keptFile, root.listFile]

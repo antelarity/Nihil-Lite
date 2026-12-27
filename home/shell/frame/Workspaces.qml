@@ -9,7 +9,7 @@ Column {
 
     spacing: 8
 
-    // Its own screen's: with two, each bar lights the workspace in front of it, not the one with
+    // its own screen's: with two, each bar lights the workspace in front of it, not the one with
     // the focus, which may be on the other.
     property string output: ""
     readonly property var monitor: Hyprland.monitors.values.find(m => m.name === root.output) ?? null
@@ -53,7 +53,7 @@ Column {
                 Behavior on color { ColorAnimation { duration: Tokens.animFast } }
             }
 
-            // Wider than the dot, and as tall as half the gap on each side: 32 px across, and
+            // wider than the dot, and as tall as half the gap on each side: 32 px across, and
             // nothing left between one and the next.
             MouseArea {
                 anchors.fill: parent
@@ -70,7 +70,7 @@ Column {
         }
     }
 
-    // A notch at a time, as the volume's: a touchpad's small steps add up to one.
+    // a notch at a time, as the volume's: a touchpad's small steps add up to one.
     WheelHandler {
         onWheel: event => {
             if (event.angleDelta.y === 0)

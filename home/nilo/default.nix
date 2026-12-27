@@ -4,8 +4,8 @@
 let
     nihil = osConfig.nihil;
     ollama = osConfig.services.ollama;
-    # Where Ollama answers: an address it listens on everywhere is reached on this computer, and an
-    # IPv6 one goes in brackets, or the port would read as part of it.
+    # where ollama answers: an address it listens on everywhere is reached on this computer, and an
+    # ipv6 one goes in brackets, or the port would read as part of it.
     host = { "0.0.0.0" = "127.0.0.1"; "::" = "::1"; }.${ollama.host} or ollama.host;
     address = if lib.hasInfix ":" host then "[${host}]" else host;
 

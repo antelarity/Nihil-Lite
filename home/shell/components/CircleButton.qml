@@ -5,18 +5,18 @@ Surface {
     id: root
 
     property string glyph: ""
-    // What it does, in words: its name for a screen reader, and shown beside it after a moment
-    // under the pointer, or while it has the keyboard's focus. A glyph alone says too little.
+    // what it does, in words: its name for a screen reader, and shown beside it after a moment
+    // under the pointer, or while it has the keyboard's focus. a glyph alone says too little.
     required property string label
     // 36, or 28 beside a list's title, in a row or on a card.
     property int size: 36
     property int glyphSize: Math.round(size * 0.45)
-    // Armed: a second click does it. Ringed in red then, and never at rest.
+    // armed: a second click does it. ringed in red then, and never at rest.
     property bool danger: false
     property bool filled: false
-    // On, as the launcher's logo while it's open: the glyph in ink.
+    // on, as the launcher's logo while it's open: the glyph in ink.
     property bool lit: false
-    // No ring at rest, only under the pointer: a close, a card's tools, the bar's.
+    // no ring at rest, only under the pointer: a close, a card's tools, the bar's.
     property bool bare: false
     readonly property alias hovered: area.containsMouse
     property bool lingered: false
@@ -74,7 +74,7 @@ Surface {
     Surface {
         id: tip
 
-        // Above it, or under it where there's no room above; and along, so as not to be cut by
+        // above it, or under it where there's no room above; and along, so as not to be cut by
         // what it's in: the nearest that clips, or else the window.
         property bool below: false
         property real along: 0

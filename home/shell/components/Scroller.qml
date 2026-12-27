@@ -2,9 +2,9 @@ import QtQuick
 import QtQuick.Controls as QQC
 import qs.theme
 
-// Beside a list or a page longer than what shows: a line of muted, there while there's more than
-// fits, as long as the part that shows and as far down. What the keyboard moves to on it comes into
-// sight, as in Nilo's settings.
+// beside a list or a page longer than what shows: a line of muted, there while there's more than
+// fits, as long as the part that shows and as far down. what the keyboard moves to on it comes into
+// sight, as in nilo's settings.
 QQC.ScrollIndicator {
     id: root
 

@@ -10,7 +10,7 @@ Singleton {
     id: root
 
     property string folder: ""
-    // A *.part or *.crdownload counts while it grows: one left behind (a download paused, a
+    // a *.part or *.crdownload counts while it grows: one left behind (a download paused, a
     // browser that crashed) would keep the glyph on for good.
     property int growing: 0
     readonly property bool active: root.folder !== "" && partial.count > 0 && root.growing > 0
@@ -36,7 +36,7 @@ Singleton {
         }
     }
 
-    // Written to in the last half minute. Looked at every few seconds while one grows, every
+    // written to in the last half minute. looked at every few seconds while one grows, every
     // minute while only old ones lie there, and at once when one comes or goes.
     Process {
         id: fresh

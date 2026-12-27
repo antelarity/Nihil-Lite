@@ -81,7 +81,7 @@ Surface {
                 text: root.notification?.appName || Lang.notice
             }
 
-            // As tall as the line it closes: the button reaches past it.
+            // as tall as the line it closes: the button reaches past it.
             Item {
                 Layout.preferredWidth: 14
                 Layout.preferredHeight: 14

@@ -7,7 +7,7 @@ import qs.config
 import qs.theme
 import "OpenMeteo.js" as OpenMeteo
 
-// The weather where the desktop widget was told, from Open-Meteo (no key): while the widget is
+// the weather where the desktop widget was told, from open-meteo (no key): while the widget is
 // on, every half hour by the wall clock, so within a minute of the computer waking too; and when
 // the network comes back after a try that didn't read, or with what was read that old.
 Singleton {
@@ -18,14 +18,14 @@ Singleton {
     readonly property bool placed: Number.isFinite(root.where.lat) && Number.isFinite(root.where.lon)
     readonly property string spot: root.placed ? root.where.lat + "," + root.where.lon : ""
     readonly property bool wanted: Machine.widgets.indexOf("weather") >= 0 && root.placed
-    // What was last read and where: { now: { temp, feels, code, day }, days: [{ date, code, max, min }] }.
+    // what was last read and where: { now: { temp, feels, code, day }, days: [{ date, code, max, min }] }.
     property var forecast: null
     property string of: ""
-    // When it was read, in ms since 1970.
+    // when it was read, in ms since 1970.
     property real readAt: 0
     property bool failed: false
     readonly property bool current: root.forecast !== null && root.of === root.spot
-    // A search for a place: the name it's for, and how the last one went.
+    // a search for a place: the name it's for, and how the last one went.
     property string searching: ""
     property string notFound: ""
     property bool searchFailed: false
@@ -56,19 +56,19 @@ Singleton {
         })[sky] ?? Icons.weatherCloudy;
     }
 
-    // Today at the place and the three days after it, at `now` (ms), of what was read for where
+    // today at the place and the three days after it, at `now` (ms), of what was read for where
     // it's told.
     function days(now: real): var {
         return OpenMeteo.days(root.current ? root.forecast : null, now);
     }
 
-    // Read half an hour ago or more, or, by a clock put back, later than now.
+    // read half an hour ago or more, or, by a clock put back, later than now.
     function stale(): bool {
         const age = Date.now() - root.readAt;
         return age < 0 || age >= 30 * root.minute;
     }
 
-    // 14°, -3°: whole degrees, and no minus for what rounds to nothing; dashes for none.
+    // 14 deg, -3 deg: whole degrees, and no minus for what rounds to nothing; dashes for none.
     function degrees(value: real): string {
         return Number.isFinite(value) ? (Math.round(value) || 0) + "°" : "--°";
     }
@@ -82,7 +82,7 @@ Singleton {
         page.running = true;
     }
 
-    // From Preferences: a name to look for, kept with where it is once found; none forgets it.
+    // from preferences: a name to look for, kept with where it is once found; none forgets it.
     function search(name: string): void {
         const wanted = name.trim();
         root.notFound = "";
@@ -97,14 +97,14 @@ Singleton {
         }
         root.searching = wanted;
         finder.command = [Config.cmd.curl, "-sS", "--max-time", "20", "--proto", "=https", "-w", "\n%{http_code}",
-                          OpenMeteo.searchUrl(wanted, Lang.locale.split("_")[0])];
+                          OpenMeteo.searchUrl(wanted)];
         finder.running = true;
     }
 
     onSpotChanged: root.read()
     onWantedChanged: root.read()
 
-    // A timer stands still while the computer sleeps; the wall clock doesn't.
+    // a timer stands still while the computer sleeps; the wall clock doesn't.
     Timer {
         interval: root.minute
         running: root.wanted
@@ -121,14 +121,14 @@ Singleton {
         onTriggered: root.read()
     }
 
-    // Once the one before has gone: a place changed while it read is read next.
+    // once the one before has gone: a place changed while it read is read next.
     Timer {
         id: again
         interval: 50
         onTriggered: page.running ? again.restart() : root.read()
     }
 
-    // And a name typed while another was looked for, after it.
+    // and a name typed while another was looked for, after it.
     Timer {
         id: searchNext
         interval: 50

@@ -1,6 +1,6 @@
 .pragma library
 
-// Where widgets go on the desktop, as plain boxes { x, y, w, h } in the desk's pixels: on a grid
+// where widgets go on the desktop, as plain boxes { x, y, w, h } in the desk's pixels: on a grid
 // of `cell` counted from the edge each is nearest to, within the desk { w, h }, and a `gap` clear
 // of each other.
 
@@ -11,20 +11,20 @@ function clear(box, others, gap) {
 
 // v on the grid between 0 and far, where one right up against the far edge starts: counted from
 // the end it's nearer, so the last place is up against that edge as the first is against the
-// other. `round` takes it to the nearest step (Math.round), or to none before v (Math.ceil) or
-// after it (Math.floor).
+// other. `round` takes it to the nearest step (math.round), or to none before v (math.ceil) or
+// after it (math.floor).
 function grid(v, far, cell, round) {
     return v <= far - v ? round(v / cell) * cell : far + round((v - far) / cell) * cell;
 }
 
-// The place on the grid nearest (x, y) where a w × h box fits, or null if the desk has none.
+// the place on the grid nearest (x, y) where a w x h box fits, or null if the desk has none.
 function room(w, h, x, y, others, desk, gap, cell) {
     const fw = desk.w - w, fh = desk.h - h;
     return nearest(w, h, Math.max(0, Math.min(fw, grid(x, fw, cell, Math.round))), Math.max(0, Math.min(fh, grid(y, fh, cell, Math.round))),
                    others, desk, gap);
 }
 
-// The place nearest (x, y) where a w × h box fits, or null if the desk has none. Where (x, y) is
+// the place nearest (x, y) where a w x h box fits, or null if the desk has none. where (x, y) is
 // taken, the nearest place free is a gap from another box or up against an edge of the desk, or
 // level with (x, y), on each axis: those are all it tries, so all of the desk is looked at.
 function nearest(w, h, x, y, others, desk, gap) {
@@ -51,7 +51,7 @@ function nearest(w, h, x, y, others, desk, gap) {
     return best;
 }
 
-// Beside a box, right of it or left, if there's room; else under it or over it; else wherever is
+// beside a box, right of it or left, if there's room; else under it or over it; else wherever is
 // nearest; null if nowhere is free.
 function beside(box, w, h, others, desk, gap, cell) {
     const all = others.concat([box]);
@@ -63,8 +63,8 @@ function beside(box, w, h, others, desk, gap, cell) {
     return room(w, h, box.x + box.w + gap, box.y, all, desk, gap, cell);
 }
 
-// How big one that grows as a whole gets as its corner goes (dx, dy) from where it was at size
-// `from`: card { x, y, base, tall } is at its top left, and base × tall its size at 1. Its
+// how big one that grows as a whole gets as its corner goes (dx, dy) from where it was at size
+// `from`: card { x, y, base, tall } is at its top left, and base x tall its size at 1. its
 // width on the grid, within the desk, and short of the others it would run into; its height, as
 // it's taken up to the grid, too.
 function scaled(card, from, dx, dy, others, desk, s) {
@@ -83,14 +83,14 @@ function scaled(card, from, dx, dy, others, desk, s) {
     return snapped > most ? Math.floor(card.base * most / s.cell) * s.cell / card.base : Math.max(s.smallest, snapped);
 }
 
-// The width and height of one made to any shape as its corner goes (dx, dy) from `from` { w, h }:
-// card { x, y, least: { w, h } }. Within the desk, and against each one it would run into, back
+// the width and height of one made to any shape as its corner goes (dx, dy) from `from` { w, h }:
+// card { x, y, least: { w, h } }. within the desk, and against each one it would run into, back
 // to its edge on the side that gives up less.
 function stretched(card, from, dx, dy, others, desk, s) {
     let w = Math.min(Math.max(card.least.w, from.w + dx), desk.w - card.x);
     let h = Math.min(Math.max(card.least.h, from.h + dy), desk.h - card.y);
     for (const o of others) {
-        // Left of it or over it, never in the way; in the way from the start, nothing to keep clear.
+        // left of it or over it, never in the way; in the way from the start, nothing to keep clear.
         if (o.x + o.w + s.gap <= card.x || o.y + o.h + s.gap <= card.y)
             continue;
         if (card.x + from.w + s.gap > o.x && card.y + from.h + s.gap > o.y)
@@ -106,8 +106,8 @@ function stretched(card, from, dx, dy, others, desk, s) {
     return { w: Math.max(card.least.w, Math.floor(w / s.cell) * s.cell), h: Math.max(card.least.h, Math.floor(h / s.cell) * s.cell) };
 }
 
-// A place as it's kept, from the box where it shows: [x, y, "left" or "right", "top" or "bottom"],
-// how far the box is from the edges of the desk it's nearest to, across and down. Kept so, it
+// a place as it's kept, from the box where it shows: [x, y, "left" or "right", "top" or "bottom"],
+// how far the box is from the edges of the desk it's nearest to, across and down. kept so, it
 // stays by them on a desk of another size, as a corner does.
 function anchor(box, desk) {
     const right = desk.w - box.x - box.w, bottom = desk.h - box.y - box.h;
@@ -115,8 +115,8 @@ function anchor(box, desk) {
             right < box.x ? "right" : "left", bottom < box.y ? "bottom" : "top"];
 }
 
-// Where a place kept puts a w × h box on the desk as it is now: its top left, within the desk, and
-// whether that pushed it in from an edge. One kept before places kept to edges, [x, y], is from
+// where a place kept puts a w x h box on the desk as it is now: its top left, within the desk, and
+// whether that pushed it in from an edge. one kept before places kept to edges, [x, y], is from
 // the top left, as it was.
 function spot(at, w, h, desk) {
     const x = at[2] === "right" ? desk.w - w - at[0] : at[0], y = at[3] === "bottom" ? desk.h - h - at[1] : at[1];
@@ -124,7 +124,7 @@ function spot(at, w, h, desk) {
     return { x: inX, y: inY, pushed: inX !== x || inY !== y };
 }
 
-// The first place free for a w × h box going down the desk's columns, `pitch` apart from the
+// the first place free for a w x h box going down the desk's columns, `pitch` apart from the
 // left, one after the other: in each, at the top or a gap under another box. null if no column
 // has room.
 function column(w, h, others, desk, gap, pitch) {
@@ -138,12 +138,12 @@ function column(w, h, others, desk, gap, pitch) {
     return null;
 }
 
-// Where each card { name, w, h, at } shows on the desk, by name: { x, y }, with `over` when it
-// has nowhere to go but over another. Cards come in the order they were turned on, with `at` as
-// kept, or null; s is { gap, cell, column }, column the width of the columns. Those kept go where
+// where each card { name, w, h, at } shows on the desk, by name: { x, y }, with `over` when it
+// has nowhere to go but over another. cards come in the order they were turned on, with `at` as
+// kept, or null; s is { gap, cell, column }, column the width of the columns. those kept go where
 // their edges put them, first those that fit there and then those pushed in from an edge, each
-// time those nearest their corners first. One that runs into one laid out before it goes to the
-// nearest place free while the desk is this size, and stays where it is if there's none. Then
+// time those nearest their corners first. one that runs into one laid out before it goes to the
+// nearest place free while the desk is this size, and stays where it is if there's none. then
 // those never put anywhere go down the columns, each in the first place free; with none, the
 // nearest to the top left.
 function layout(cards, desk, s) {

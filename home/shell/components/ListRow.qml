@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import qs.theme
 
-// A row of a list that does one thing when pressed: a network, a device, a page, an option. Raised
+// a row of a list that does one thing when pressed: a network, a device, a page, an option. raised
 // under the pointer; chosen, it stays raised and its title is lit; armed, it's ringed in red.
 Surface {
     id: item
@@ -11,10 +11,10 @@ Surface {
     property string title: ""
     property string detail: ""
     property int detailElide: Text.ElideRight
-    // A mark at its end, drawn as an icon, with the words a screen reader says for it.
+    // a mark at its end, drawn as an icon, with the words a screen reader says for it.
     property string detailGlyph: ""
     property string detailName: ""
-    // A LED before the title instead of a glyph, lit while it's the current one.
+    // a led before the title instead of a glyph, lit while it's the current one.
     property bool led: false
     property bool current: false
     property bool chosen: false

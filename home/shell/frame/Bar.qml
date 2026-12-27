@@ -133,8 +133,8 @@ Item {
 
             property bool dimmed: false
 
-            // A blink, not a fade: each frame of the frame's window redraws the whole screen, and a
-            // call with the microphone open lasts an hour. Two frames a second instead of sixty.
+            // a blink, not a fade: each frame of the frame's window redraws the whole screen, and a
+            // call with the microphone open lasts an hour. two frames a second instead of sixty.
             Timer {
                 interval: 900
                 repeat: true

@@ -84,11 +84,11 @@ in
         // lib.optionalAttrs (xkb.variant != "") { XKB_DEFAULT_VARIANT = xkb.variant; }
         // lib.optionalAttrs (xkb.model != "") { XKB_DEFAULT_MODEL = xkb.model; };
 
-    # Through /etc, which follows the generation that runs: a link straight into the store would
+    # through /etc, which follows the generation that runs: a link straight into the store would
     # point at nothing once a collection took it, until the next login copies the user's.
     environment.etc."nihil/wallpapers".source = config.nihil.wallpapers;
 
-    # The primary's render, for either login screen, and each screen's own, for NIHIL's.
+    # the primary's render, for either login screen, and each screen's own, for nihil's.
     systemd.tmpfiles.rules =
     [
         "d /var/lib/nihil/greeter 0755 ${config.nihil.user.name} users -"

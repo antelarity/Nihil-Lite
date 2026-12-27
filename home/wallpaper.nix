@@ -492,7 +492,7 @@ in
 		Service =
 		{
 			ExecStart = "${pkgs.awww}/bin/awww-daemon";
-			# A failure here would take the daemon down with it.
+			# a failure here would take the daemon down with it.
 			ExecStartPost = "-${nihil-wallpaper}/bin/nihil-wallpaper restore";
 			Restart = "on-failure";
 		};

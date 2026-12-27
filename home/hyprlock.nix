@@ -8,12 +8,12 @@ let
 	rgb = hex: "rgb(${hex})";
 
 	state = "${config.xdg.stateHome}/nihil";
-	# What the state's links point at: Home Manager's files, always this generation's, which no
-	# collection takes while it lives. A link straight into the store kept an older generation's,
+	# what the state's links point at: home manager's files, always this generation's, which no
+	# collection takes while it lives. a link straight into the store kept an older generation's,
 	# until a collection left it pointing at nothing.
 	data = "${config.xdg.dataHome}/nihil";
 
-	# A screen not in nihil.outputs, a projector say, gets the primary's without the field or the
+	# a screen not in nihil.outputs, a projector say, gets the primary's without the field or the
 	# panel, as it has neither, under each screen's own: a layer below theirs, as hyprlock's sort
 	# doesn't keep the order of equal ones.
 	backgrounds =
@@ -34,13 +34,13 @@ let
 		color = rgb t.palette.void;
 	}) nihil.outputs;
 
-	# The login screen's (greeter/shell.qml), made into the pictures: hyprlock's brightness is
-	# its blur's, and darkens nothing without it. The wallpaper at 0.55, and under the column of
+	# the login screen's (greeter/shell.qml), made into the pictures: hyprlock's brightness is
+	# its blur's, and darkens nothing without it. the wallpaper at 0.55, and under the column of
 	# text 560 px wide, ramps of a fifth at its sides, darker still.
 	dim = 0.55;
 	column = { width = 560; ramp = 0.2; darkness = 0.7; };
 
-	# hyprlock draws in a screen's pixels and scales nothing. While every one of nihil.outputs is
+	# hyprlock draws in a screen's pixels and scales nothing. while every one of nihil.outputs is
 	# at 1, the same widgets go on any screen; else each of them gets its own, at its scale, and a
 	# screen not there none, as hyprlock has no "every other screen".
 	screens = if lib.all (o: o.scale == 1) (lib.attrValues nihil.outputs)
@@ -48,14 +48,14 @@ let
 		else lib.mapAttrsToList (monitor: o: { inherit monitor; inherit (o) scale; }) nihil.outputs;
 	scaled = scale: value: builtins.floor (value * scale + 0.5);
 	at = scale: x: y: "${toString (scaled scale x)}, ${toString (scaled scale y)}";
-	# Points for pixels, at 96 dpi: as a label's size, and in 1024ths, as Pango's markup takes it.
+	# points for pixels, at 96 dpi: as a label's size, and in 1024ths, as pango's markup takes it.
 	points = scale: px: scaled scale (px * 0.75);
 	markup = scale: px: toString (scaled scale (px * 0.75 * 1024));
-	# A colour in Pango's markup: # would start a comment in hyprlock's configuration, ## is one.
+	# a colour in pango's markup: # would start a comment in hyprlock's configuration, ## is one.
 	inMarkup = colour: "##${colour}";
 
-	# As the login screen's: a pill under the clock, its words 13 px in grey, dots of 10 every 17
-	# (hyprlock floors 10 x 0.71), and what went wrong in ink after the red LED.
+	# as the login screen's: a pill under the clock, its words 13 px in grey, dots of 10 every 17
+	# (hyprlock floors 10 x 0.71), and what went wrong in ink after the red led.
 	field = { width = 280; height = 46; y = -56; };
 
 	panel = { x = 32; y = 32; width = 540; height = 200; radius = 40; };
@@ -103,7 +103,7 @@ let
 			sizes = output: let o = nihil.outputs.${output}; in "--logical ${toString (o.width / o.scale)} ${toString (o.height / o.scale)}";
 			darker = "--dim ${toString dim} --column ${toString column.width} ${toString column.ramp} ${toString column.darkness}";
 			panelArgs = "--flat ${toString panel.x} ${toString panel.y} ${toString panel.width} ${toString panel.height} ${toString panel.radius} ${t.palette.void} ${t.palette.line}";
-			# What the pictures are made from and with: another, and they're made again.
+			# what the pictures are made from and with: another, and they're made again.
 			recipe = builtins.hashString "sha256" (builtins.toJSON
 			{
 				inherit dim column panel;
@@ -125,7 +125,7 @@ let
 				${plain} "$1/${nihil.primaryOutput}.png" "$2/fallback.png" ${sizes nihil.primaryOutput} ${darker} || return 1
 			}
 			if [ "''${1:-}" = --links ]; then
-				# Links from before, into the store, point at Home Manager's files now.
+				# links from before, into the store, point at home manager's files now.
 				wallpaper=$(readlink "$state/wallpaper-current" 2> /dev/null || true)
 				case "$wallpaper" in
 					/nix/store/*) ln -sfn "$data/wallpapers/''${wallpaper##*/}" "$state/wallpaper-current" ;;
@@ -214,7 +214,7 @@ let
 		position = at screen.scale x y;
 	};
 
-	# As the login screen's: the clock 160 px tall, 170 above the middle, and the date 72 above it.
+	# as the login screen's: the clock 160 px tall, 170 above the middle, and the date 72 above it.
 	labels = screen:
 	[
 		{

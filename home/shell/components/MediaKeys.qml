@@ -3,7 +3,7 @@ import qs.theme
 import qs.config
 import qs.services
 
-// Previous, play or pause, next: the Dashboard's and the desktop's, the same, and off with nothing
+// previous, play or pause, next: the dashboard's and the desktop's, the same, and off with nothing
 // to play.
 Row {
     property int size: 36

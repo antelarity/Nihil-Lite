@@ -2,19 +2,19 @@
 
 var KEEP_REMOVED = 60 * 24 * 60 * 60 * 1000;
 var AHEAD = 24 * 60 * 60 * 1000;
-// The most the deck takes in one board (deck.py's): past them, a device's sync would fail for good.
+// the most the deck takes in one board (deck.py's): past them, a device's sync would fail for good.
 var CARDS_MAX = 1000;
 var REMOVED_MAX = 10000;
 var ID_MAX = 64;
 
-// A stamp from elsewhere (a device, tasks.json), as the merge can use it: whole milliseconds, at
-// most a day ahead of now, or else the oldest. One past 2^53, or Infinity, would stop the clock
+// a stamp from elsewhere (a device, tasks.json), as the merge can use it: whole milliseconds, at
+// most a day ahead of now, or else the oldest. one past 2^53, or infinity, would stop the clock
 // for good, and every edit made here would lose from then on.
 function stampOf(value, now) {
     return Number.isSafeInteger(value) && value >= 0 && value <= now + AHEAD ? value : 0;
 }
 
-// An id the deck takes, and one a plain object can be keyed by: «__proto__» or «constructor»
+// an id the deck takes, and one a plain object can be keyed by: "__proto__" or "constructor"
 // would reach into what every object shares.
 function usable(id) {
     return typeof id === "string" && id !== "" && id.length <= ID_MAX && !(id in Object.prototype);
@@ -33,21 +33,21 @@ function trusted(board, now) {
     return { cards: cards, removed: removed };
 }
 
-// What a device brings that this computer doesn't know, and that no one has changed since
+// what a device brings that this computer doesn't know, and that no one has changed since
 // before the removals still kept: removed here, too long ago for that to be remembered, so it
-// stays out rather than coming back. One changed since comes back, as after a removal kept.
+// stays out rather than coming back. one changed since comes back, as after a removal kept.
 function recent(mine, theirs, now) {
     const known = new Set((mine.cards || []).map(c => c.id).concat(Object.keys(mine.removed || {})));
     return { cards: (theirs.cards || []).filter(c => known.has(c.id) || now - Math.max(c.textStamp, c.placeStamp) < KEEP_REMOVED),
              removed: theirs.removed || {} };
 }
 
-// A device's board, as this computer takes it in.
+// a device's board, as this computer takes it in.
 function sync(mine, board, now) {
     return merge(mine, recent(mine, trusted(board, now), now), now);
 }
 
-// The newest REMOVED_MAX removals: all a board the deck takes back can hold.
+// the newest removed_max removals: all a board the deck takes back can hold.
 function newest(removed) {
     const ids = Object.keys(removed);
     if (ids.length <= REMOVED_MAX)

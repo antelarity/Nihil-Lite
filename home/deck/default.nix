@@ -3,7 +3,7 @@
 { pkgs, lib, osConfig, profile, iconTheme }:
 let
     nihil = osConfig.nihil;
-    # jeepney speaks D-Bus to BlueZ, to announce the deck over Bluetooth.
+    # jeepney speaks d-bus to bluez, to announce the deck over bluetooth.
     python = pkgs.python3.withPackages (ps: [ ps.jeepney ]);
 
     config = pkgs.writeText "nihil-deck.json" (builtins.toJSON

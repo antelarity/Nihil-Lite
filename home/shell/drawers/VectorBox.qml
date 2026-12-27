@@ -14,7 +14,7 @@ Item {
     readonly property bool has: (root.shown.id ?? "") !== ""
     readonly property real radius: Tokens.radiusCard
     readonly property real pitch: 7
-    // Its keys show under the pointer, and with the focus: Tab, or a touch held.
+    // its keys show under the pointer, and with the focus: tab, or a touch held.
     readonly property bool over: pointer.containsMouse || dropArea.containsDrag || keys.hovered || root.activeFocus
     property real head: -1
     property real flash: 0
@@ -277,7 +277,7 @@ Item {
         Repeater {
             model: root.has ? root.actions : ["paste"]
 
-            // Shown with the box under the pointer or focused, whose Enter does the first: Tab
+            // shown with the box under the pointer or focused, whose enter does the first: tab
             // stays with the box.
             CircleButton {
                 id: key
@@ -302,7 +302,7 @@ Item {
         onExited: Vector.dropping = false
         onDropped: event => {
             Vector.dropping = false;
-            // Vector holds one thing: of several dropped, none goes, and it says why.
+            // vector holds one thing: of several dropped, none goes, and it says why.
             if (event.hasUrls && event.urls.length > 1) {
                 Vector.refuse("many");
                 return;

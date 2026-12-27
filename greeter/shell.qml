@@ -1,7 +1,7 @@
 //@ pragma Env QT_QPA_PLATFORM=wayland
 //@ pragma Env QSG_DISTANCEFIELD_ANTIALIASING=gray
 
-// The faces, one per screen, reach the greeter's own state by id.
+// the faces, one per screen, reach the greeter's own state by id.
 pragma ComponentBehavior: Bound
 
 import QtQuick
@@ -26,16 +26,16 @@ ShellRoot {
     property string note: ""
     property bool wrong: false
     property int attempts: 0
-    // What PAM said went wrong in this try, for when greetd says only that it failed.
+    // what pam said went wrong in this try, for when greetd says only that it failed.
     property string told: ""
     property bool going: false
 
     readonly property string skipFile: (Quickshell.env("XDG_RUNTIME_DIR") ?? "") + "/nihil-greeter-password"
 
-    // Every screen is on (cage -m extend) and the window spans them all: the greeter shows on each,
+    // every screen is on (cage -m extend) and the window spans them all: the greeter shows on each,
     // so it's where one looks, whichever is off or shut (a laptop closed with a screen plugged in
-    // is still a screen to cage). One field takes the keys and every face shows it, each over its
-    // screen's own wallpaper. With one screen, or a layout that doesn't add up, one face fills
+    // is still a screen to cage). one field takes the keys and every face shows it, each over its
+    // screen's own wallpaper. with one screen, or a layout that doesn't add up, one face fills
     // the window.
     readonly property var faces: {
         const screens = Quickshell.screens;
@@ -60,7 +60,7 @@ ShellRoot {
         return out;
     }
 
-    // The faces fade in, and out on the way to the session.
+    // the faces fade in, and out on the way to the session.
     property real shown: 0
 
     Behavior on shown { NumberAnimation { duration: Tokens.animSlow; easing.type: Easing.OutCubic } }
@@ -88,7 +88,7 @@ ShellRoot {
             skip.running = true;
     }
 
-    // If launching fails, the faces come back instead of staying dark with the field off.
+    // if launching fails, the faces come back instead of staying dark with the field off.
     function back(): void {
         leave.stop();
         root.going = false;
@@ -107,8 +107,8 @@ ShellRoot {
         start();
     }
 
-    // What PAM, fprintd and greetd say, in NIHIL's words and the greeter's language: what's known
-    // by what it is, any other failure as a failure, and nothing else (Auth.js).
+    // what pam, fprintd and greetd say, in nihil's words and the greeter's language: what's known
+    // by what it is, any other failure as a failure, and nothing else (auth.js).
     function said(text: string, failed: bool): string {
         return root.words(Auth.kind(text) || (failed ? "authFailed" : ""));
     }
@@ -131,7 +131,7 @@ ShellRoot {
         function onAuthMessage(message: string, error: bool, responseRequired: bool, echoResponse: bool): void {
             if (responseRequired) {
                 root.echo = echoResponse;
-                // A password asked for again keeps what the last try said, a failure most of all.
+                // a password asked for again keeps what the last try said, a failure most of all.
                 root.note = echoResponse ? root.said(message, false) : root.wrong ? root.note : "";
                 if (!echoResponse && root.waiting !== "") {
                     const text = root.waiting;
@@ -222,7 +222,7 @@ ShellRoot {
             input.forceActiveFocus();
         }
 
-        // What's typed, for every face: kept out of sight, the one thing that takes the keys.
+        // what's typed, for every face: kept out of sight, the one thing that takes the keys.
         TextInput {
             id: input
             width: 1
@@ -253,7 +253,7 @@ ShellRoot {
                 height: modelData.rect.height
                 opacity: root.shown
 
-                // The screen's own render, dot for dot as the desktop shows it; for a screen
+                // the screen's own render, dot for dot as the desktop shows it; for a screen
                 // nihil.outputs doesn't have, the primary's.
                 Image {
                     id: wall
@@ -271,7 +271,7 @@ ShellRoot {
                     }
                 }
 
-                // asciispace streams BMP frames through two memfds it prints paths to; the
+                // asciispace streams bmp frames through two memfds it prints paths to; the
                 // slots repeat, so the counter keeps each frame from looking cached.
                 Image {
                     id: live
@@ -311,8 +311,8 @@ ShellRoot {
                     }
                 }
 
-                // Under the column of text, the wallpaper darker: a dot behind a small letter
-                // would take it. The lock screen has it in its pictures (home/lock/plain.py).
+                // under the column of text, the wallpaper darker: a dot behind a small letter
+                // would take it. the lock screen has it in its pictures (home/lock/plain.py).
                 Rectangle {
                     anchors.horizontalCenter: parent.horizontalCenter
                     width: 560
@@ -366,7 +366,7 @@ ShellRoot {
 
                     Behavior on borderTint { ColorAnimation { duration: Tokens.animFast } }
 
-                    // What a prompt that may be seen asks for, as typed.
+                    // what a prompt that may be seen asks for, as typed.
                     Text {
                         anchors.fill: parent
                         anchors.leftMargin: 16
@@ -381,7 +381,7 @@ ShellRoot {
                         font.pixelSize: Tokens.textSmall
                     }
 
-                    // Spaced as hyprlock spaces its dots, 0.71 of one.
+                    // spaced as hyprlock spaces its dots, 0.71 of one.
                     Row {
                         anchors.centerIn: parent
                         spacing: 7
@@ -438,7 +438,7 @@ ShellRoot {
                     }
                 }
 
-                // The words 36 px from the corner, as ever, with room around them for the ring.
+                // the words 36 px from the corner, as ever, with room around them for the ring.
                 Row {
                     anchors.right: parent.right
                     anchors.bottom: parent.bottom
@@ -452,8 +452,8 @@ ShellRoot {
                             { label: Lang.actPowerOff, command: Config.powerOff }
                         ]
 
-                        // A second click within 3 s does it: one by chance doesn't turn the computer
-                        // off. Armed, it's ringed in red; as wide at rest as armed, so arming one
+                        // a second click within 3 s does it: one by chance doesn't turn the computer
+                        // off. armed, it's ringed in red; as wide at rest as armed, so arming one
                         // doesn't move the other.
                         Item {
                             id: action
@@ -500,7 +500,7 @@ ShellRoot {
                                 onTriggered: action.armed = false
                             }
 
-                            // Over the words at rest, and the whole ring armed.
+                            // over the words at rest, and the whole ring armed.
                             MouseArea {
                                 id: area
                                 anchors.top: parent.top

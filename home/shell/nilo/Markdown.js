@@ -1,12 +1,12 @@
 .pragma library
 
-// Quotes too: an address with one in it would end href="…" and add attributes of its own (a second href).
+// quotes too: an address with one in it would end href="..." and add attributes of its own (a second href).
 function escape(text) {
     return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
-// The host a link goes to, shown while the pointer is on it.
+// the host a link goes to, shown while the pointer is on it.
 function host(link) {
     const m = /^https?:\/\/([^\/?#]+)/i.exec(String(link ?? ""));
     return m ? m[1] : "";
@@ -29,7 +29,7 @@ function dedent(line, indent) {
     return line.slice(i);
 }
 
-// An address, with the parentheses it has in pairs: …/wiki/Nix_(package_manager) whole. It stops at
+// an address, with the parentheses it has in pairs: .../wiki/nix_(package_manager) whole. it stops at
 // the marks that stand for code and links set aside, so `code` right after one stays outside its href.
 const ADDRESS = "https?:\\/\\/(?:[^\\s<()\\u0001\\u0002]|\\([^\\s<()\\u0001\\u0002]*\\))+";
 
@@ -40,12 +40,12 @@ function emphasis(text) {
         .replace(/(^|[^\w])_([^_\s][^_\n]*?)_(?!\w)/g, "$1<i>$2</i>");
 }
 
-// A size against the text's, s.size (15 without it), in whole pixels and `least` at the least.
+// a size against the text's, s.size (15 without it), in whole pixels and `least` at the least.
 function sized(s, times, least) {
     return Math.max(least, Math.round((s.size || 15) * times));
 }
 
-// Code and links are set aside before the emphasis, so an address's _ or * stay as they are. The
+// code and links are set aside before the emphasis, so an address's _ or * stay as they are. the
 // marks they leave are taken out of the text first, so none can be typed to bring one back elsewhere.
 function inline(text, s) {
     text = text.replace(/[\u0001\u0002]/g, "");
@@ -66,16 +66,16 @@ function inline(text, s) {
         (m, i) => `<span style="font-family:'${s.mono}'; font-size:${sized(s, 13 / 15, 11)}px; color:${s.code};">${codes[+i]}</span>`);
 }
 
-// A task's mark, open or done: with s.tasks, a link to tick it, task:<its line>.
+// a task's mark, open or done: with s.tasks, a link to tick it, task:<its line>.
 function task(done, line, s) {
     const mark = `<span style="font-family:'${s.icons}'; color:${done ? s.ink : s.dim};">${done ? "&#xF0133;" : "&#xF0130;"}</span>`;
     return s.tasks ? `<a href="task:${line}" style="text-decoration:none;">${mark}</a>` : mark;
 }
 
 // s: the colours and fonts (ink, dim, code, surface, mono, icons); with s.breaks, a line's end
-// is one in what shows too, as in a note, rather than a space. Titles and code go with s.size, as
-// in Nilo; s.line, how tall a line is against its letters, goes in each block, for a TextEdit,
-// which has no lineHeight of its own.
+// is one in what shows too, as in a note, rather than a space. titles and code go with s.size, as
+// in nilo; s.line, how tall a line is against its letters, goes in each block, for a textedit,
+// which has no lineheight of its own.
 function html(text, s) {
     const lines = escape(String(text ?? "")).split("\n");
     const out = [];
@@ -210,7 +210,7 @@ function segments(text) {
     return found;
 }
 
-// The text with the task on a line ticked, or unticked: what a task's mark, task:<line>, does.
+// the text with the task on a line ticked, or unticked: what a task's mark, task:<line>, does.
 function toggled(text, line) {
     const lines = String(text ?? "").split("\n");
     const m = line >= 0 && line < lines.length ? /^(\s*[-*]\s+\[)([ xX])(\].*)$/.exec(lines[line]) : null;

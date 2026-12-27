@@ -66,7 +66,7 @@ Item {
         font.pixelSize: Tokens.textSmall
     }
 
-    // An entry's words under the title: the list reaches out by the 16 its rows keep inside.
+    // an entry's words under the title: the list reaches out by the 16 its rows keep inside.
     ListView {
         id: list
         anchors.fill: parent
@@ -107,7 +107,7 @@ Item {
                 hoverEnabled: true
                 cursorShape: Qt.PointingHandCursor
                 onClicked: Clipboard.pick(row.index)
-                // Held, a touch chooses it without pasting: its forget shows, as under a pointer.
+                // held, a touch chooses it without pasting: its forget shows, as under a pointer.
                 onPressAndHold: Clipboard.index = row.index
             }
 
@@ -189,7 +189,7 @@ Item {
                     font.pixelSize: row.kind === "colour" || row.kind === "image" ? Tokens.textCaption : Tokens.textSmall
                 }
 
-                // Delete forgets the chosen one from the keyboard: Tab stays with the list.
+                // delete forgets the chosen one from the keyboard: tab stays with the list.
                 CircleButton {
                     id: forget
                     activeFocusOnTab: false

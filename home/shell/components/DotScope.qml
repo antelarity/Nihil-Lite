@@ -8,7 +8,7 @@ Item {
     property var secondary: []      // optional second trace (dimmer)
     property int samples: 60
     property real floor: 512        // bytes/s mapped to the baseline
-    // Whether it follows the data: each repaint is a frame of its whole window, so one nobody sees
+    // whether it follows the data: each repaint is a frame of its whole window, so one nobody sees
     // (a closed drawer) waits, and catches up when it's seen again.
     property bool live: visible
 
@@ -26,7 +26,7 @@ Item {
         return Math.min(1, Math.log(v / root.floor) / Math.log(Math.max(peak, root.floor * 4) / root.floor));
     }
 
-    // The empty grid: painted again only when the size changes.
+    // the empty grid: painted again only when the size changes.
     Canvas {
         id: grid
         anchors.fill: parent

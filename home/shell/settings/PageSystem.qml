@@ -10,7 +10,7 @@ Flickable {
 
     readonly property var hostName: /^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/
 
-    // Forgetting the clipboard's history takes a second click within 3 s, as on the task board.
+    // forgetting the clipboard's history takes a second click within 3 s, as on the task board.
     property string armed: ""
 
     function confirmed(what: string): bool {
@@ -50,7 +50,7 @@ Flickable {
                 width: 240
                 value: Machine.get("host.name", "nihil")
                 invalid: !page.hostName.test(text)
-                // Saved as typed: what isn't valid stays red and Apply refuses it.
+                // saved as typed: what isn't valid stays red and apply refuses it.
                 onEdited: text => Machine.set("host.name", text)
             }
         }
@@ -67,7 +67,7 @@ Flickable {
                     onToggled: Machine.set("nilo.enable", !on, false)
                 }
 
-                // Not in the welcome, which stays over everything: Nilo would open beneath it.
+                // not in the welcome, which stays over everything: nilo would open beneath it.
                 KeyButton {
                     anchors.verticalCenter: parent.verticalCenter
                     visible: Config.nilo.enabled && !Machine.welcoming

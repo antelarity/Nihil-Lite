@@ -2,13 +2,13 @@ import QtQuick
 import QtQuick.Layouts
 import qs.config
 
-// The password that sudo asks for, the same wherever it is asked: a field, a button that cancels
-// and one that goes on. Escape cancels as well, and what was typed is wiped on going on, on
+// the password that sudo asks for, the same wherever it is asked: a field, a button that cancels
+// and one that goes on. escape cancels as well, and what was typed is wiped on going on, on
 // cancelling and when it hides.
 RowLayout {
     id: root
 
-    // The button that goes on; empty, and only Enter does.
+    // the button that goes on; empty, and only enter does.
     property string confirm: ""
 
     signal entered(string password)

@@ -5,7 +5,7 @@ Item {
     id: root
 
     property bool on: false
-    // Its name for a screen reader; without one, the title of the row it sits in.
+    // its name for a screen reader; without one, the title of the row it sits in.
     property string label: ""
     readonly property string named: {
         if (label !== "")

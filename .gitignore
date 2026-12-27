@@ -1,25 +1,25 @@
-# Build results
+# build results
 result
 result-*
 
-# Backups
+# backups
 *.swp
 *.swo
 *~
 *.bak
 
-# Home Manager backups
+# home manager backups
 *.backup
 
-# Direnv
+# direnv
 .direnv/
 .envrc
 
-# OS files
+# os files
 .DS_Store
 
-# Logs
+# logs
 *.log
 
-# Python
+# python
 __pycache__/

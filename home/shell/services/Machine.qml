@@ -17,7 +17,7 @@ Singleton {
 
     property bool shown: false
     property string page: "you"
-    // A part of the page to bring into view, for the page to take: "calendars", in Appearance.
+    // a part of the page to bring into view, for the page to take: "calendars", in appearance.
     property string section: ""
     property bool welcoming: false
     property string screen: ""
@@ -45,29 +45,29 @@ Singleton {
     property int wallpaperVersion: 0
 
     property var widgets: Config.widgetDefaults
-    // Where each widget was put on the desktop, by name, inside the frame: [x, y, "left" or
+    // where each widget was put on the desktop, by name, inside the frame: [x, y, "left" or
     // "right", "top" or "bottom"], how far it is from the edges it's nearest to, so it keeps to
-    // them on a screen of another size; or, put there before, [x, y] from the top left. One with
+    // them on a screen of another size; or, put there before, [x, y] from the top left. one with
     // none goes where there's room.
     property var widgetPlaces: ({})
-    // How big each is, by name: how many times its own size, or its width and height for one made
-    // to any shape. One not there is as it comes.
+    // how big each is, by name: how many times its own size, or its width and height for one made
+    // to any shape. one not there is as it comes.
     property var widgetSizes: ({})
-    // What a widget is told, by name and then by key: whose GitHub contributions, a note's text.
+    // what a widget is told, by name and then by key: whose github contributions, a note's text.
     property var widgetOptions: ({})
-    // Moving them about: a long press on one, Arrange in Preferences, nihil-ipc widgets arrange.
-    // Nothing is kept until it ends with Enter; Esc puts back what was there when it began.
+    // moving them about: a long press on one, arrange in preferences, nihil-ipc widgets arrange.
+    // nothing is kept until it ends with enter; esc puts back what was there when it began.
     property bool arranging: false
     property var arrangedFrom: null
-    // While arranging: photos thrown away, whose pictures go once it's kept, and pictures put in,
+    // while arranging: photos thrown away, whose pictures go once it's kept, and pictures put in,
     // beside the ones they'd take the place of until then.
     property var doomed: []
     property var staged: []
-    // Those being moved into place once it's kept, shown from where they were until they're there.
+    // those being moved into place once it's kept, shown from where they were until they're there.
     property var moving: []
     property bool keptLast: false
     property bool widgetsRead: false
-    // All of it, kept as it is: no rebuild for any.
+    // all of it, kept as it is: no rebuild for any.
     readonly property string widgetsFile: stateDir + "/widgets.json"
     property var timeZones: []
 
@@ -158,7 +158,7 @@ Singleton {
             || (value !== null && typeof value === "object" && !Array.isArray(value) && Object.keys(value).length === 0);
     }
 
-    // A key that isn't there and one that holds nothing ({}) are the same to NIHIL.
+    // a key that isn't there and one that holds nothing ({}) are the same to nihil.
     function differences(a: var, b: var): int {
         if (root.empty(a) && root.empty(b))
             return 0;
@@ -171,8 +171,8 @@ Singleton {
         return count;
     }
 
-    // What the draft changed from `base`, over `next`: settings.json changed under a draft (by
-    // nihil settings, say) keeps both, and applying the draft doesn't undo the other change. A
+    // what the draft changed from `base`, over `next`: settings.json changed under a draft (by
+    // nihil settings, say) keeps both, and applying the draft doesn't undo the other change. a
     // value both changed keeps the draft's, the one on screen.
     function rebase(base: var, draft: var, next: var): var {
         if (root.differences(base, draft) === 0)
@@ -200,17 +200,17 @@ Singleton {
     }
 
     function show(name: string, welcome: bool): void {
-        // Opened while widgets are arranged, when nothing is kept until that ends: they're kept as
+        // opened while widgets are arranged, when nothing is kept until that ends: they're kept as
         // they are, as a click away from them does, so what changes here is kept as it's made and
-        // Esc on the desktop can't take it back.
+        // esc on the desktop can't take it back.
         if (root.arranging)
             root.stopArranging(true);
         root.screen = Hyprland.focusedMonitor?.name ?? "";
         root.welcoming = welcome;
-        // What the last password change came to isn't news on the next visit; one under way is.
+        // what the last password change came to isn't news on the next visit; one under way is.
         if (!passwd.running)
             root.passwordState = "";
-        // «phone», as the page was called before it had devices of every kind.
+        // "phone", as the page was called before it had devices of every kind.
         root.page = name === "phone" ? "devices" : name !== "" ? name : (welcome ? "hello" : "you");
         root.shown = true;
         if (root.timeZones.length === 0 && !zones.running)
@@ -237,7 +237,7 @@ Singleton {
         root.shown = false;
     }
 
-    // Written whole, and never as an argument, which anyone on the computer could read in /proc:
+    // written whole, and never as an argument, which anyone on the computer could read in /proc:
     // notes are in it.
     function saveWidgets(): void {
         if (root.arranging || !root.widgetsRead)
@@ -245,7 +245,7 @@ Singleton {
         widgetsKept.setText(JSON.stringify({ on: root.widgets, at: root.widgetPlaces, size: root.widgetSizes, opts: root.widgetOptions }));
     }
 
-    // The widgets there are: one of each kind Config has, and photos and notes as many as wanted.
+    // the widgets there are: one of each kind config has, and photos and notes as many as wanted.
     function known(name: string): bool {
         return Widgets.known(name, Config.widgets);
     }
@@ -266,7 +266,7 @@ Singleton {
         root.saveWidgets();
     }
 
-    // A widget's own settings, over those it has: texts, numbers, yes or no; null takes one away.
+    // a widget's own settings, over those it has: texts, numbers, yes or no; null takes one away.
     function setWidgetOptions(name: string, values: var): void {
         const mine = Object.assign({}, root.widgetOptions[name] ?? {}, values);
         for (const key of Object.keys(mine)) {
@@ -287,13 +287,13 @@ Singleton {
         root.saveWidgets();
     }
 
-    // The same places said another way, as the desktop works them out from those put there before
+    // the same places said another way, as the desktop works them out from those put there before
     // they kept to edges: nothing moves, so they're written with whatever is kept next.
     function restatePlaces(places: var): void {
         root.widgetPlaces = Object.assign({}, root.widgetPlaces, places);
     }
 
-    // How many times its size, or [width, height]; as it comes, it isn't kept.
+    // how many times its size, or [width, height]; as it comes, it isn't kept.
     function sizeWidget(name: string, size: var): void {
         const sizes = Object.assign({}, root.widgetSizes);
         if (Array.isArray(size))
@@ -306,7 +306,7 @@ Singleton {
         root.saveWidgets();
     }
 
-    // Another of a kind there can be several of, where it's put and as big as it's made, or where
+    // another of a kind there can be several of, where it's put and as big as it's made, or where
     // there's room and as it comes.
     function addWidget(kind: string, at: var, size: var): string {
         const name = Widgets.freeName(kind, root.widgets, root.doomed.concat(Object.keys(root.photoTaken)));
@@ -319,7 +319,7 @@ Singleton {
         return name;
     }
 
-    // Dropped on the cross: a photo or a note goes for good, with its picture or its text; any
+    // dropped on the cross: a photo or a note goes for good, with its picture or its text; any
     // other is turned off, keeping its place for when it's back.
     function removeWidget(name: string): void {
         if (!root.several(name)) {
@@ -346,7 +346,7 @@ Singleton {
             root.dropFiles([name, name + ".staged"], []);
     }
 
-    // Files in the state folder, by name: some go, and some put in while arranging take their places.
+    // files in the state folder, by name: some go, and some put in while arranging take their places.
     function dropFiles(gone: var, moved: var): void {
         if (gone.length === 0 && moved.length === 0)
             return;
@@ -365,7 +365,7 @@ Singleton {
 
         property var queue: []
 
-        // Read again from where they now are.
+        // read again from where they now are.
         onExited: {
             const taken = Object.assign({}, root.photoTaken);
             for (const name of root.moving)
@@ -390,7 +390,7 @@ Singleton {
         root.arranging = true;
     }
 
-    // Enter keeps what's there, Esc puts back what was.
+    // enter keeps what's there, esc puts back what was.
     function stopArranging(keep: bool): void {
         if (!root.arranging)
             return;
@@ -413,8 +413,8 @@ Singleton {
             root.saveWidgets();
     }
 
-    // Photos, each with its picture: a copy, so it stays when the one it came from goes, named as
-    // its widget. The name says nothing of what it is; the picture itself does. Each one put in
+    // photos, each with its picture: a copy, so it stays when the one it came from goes, named as
+    // its widget. the name says nothing of what it is; the picture itself does. each one put in
     // counts, so the widget reads the file again; 0 is none yet.
     readonly property var photos: Widgets.instances(root.widgets, "photo")
     readonly property var notes: Widgets.instances(root.widgets, "note")
@@ -430,17 +430,17 @@ Singleton {
         return taken > 0 ? "file://" + file.split("/").map(encodeURIComponent).join("/") + "?" + taken : "";
     }
 
-    // Qt reads PNG, JPEG, GIF and BMP by itself; a WebP one goes in as PNG. Only a file, of 50 MB
+    // qt reads png, jpeg, gif and bmp by itself; a webp one goes in as png. only a file, of 50 mb
     // at most, by what a link points at: a link to /dev/zero or a pipe would never end, filling the
-    // disk meanwhile. The copy stops there too, even if the file grew since it was looked at.
+    // disk meanwhile. the copy stops there too, even if the file grew since it was looked at.
     readonly property string photoScript: 'max=52428800; install -d -m 700 "$(dirname "$2")" && '
         + '[ -f "$1" ] && [ "$(stat -Lc %s -- "$1")" -le $max ] && '
         + 'if [ "$(head -c 12 -- "$1" | tail -c 4)" = WEBP ]; then '
         + '"$3" -v error -y -f webp_pipe -i "file:$1" -frames:v 1 -c:v png -f image2pipe "file:$2.new"; '
         + 'else head -c $max -- "$1" > "$2.new"; fi && mv -f -- "$2.new" "$2"'
 
-    // From a widget, where it shows at once; dropped on the desktop, a new one where it fell, at
-    // `at`; or from Files' Open with, which says it's done: the first one on with none, else a new one.
+    // from a widget, where it shows at once; dropped on the desktop, a new one where it fell, at
+    // `at`; or from files' open with, which says it's done: the first one on with none, else a new one.
     function setPhoto(path: string, told: bool, name: string, at: var): void {
         if (!path.startsWith("/")) {
             root.notify(Lang.widgetPhotoFailed, "");
@@ -477,7 +477,7 @@ Singleton {
             if (code !== 0) {
                 root.notify(Lang.widgetPhotoFailed, "");
             } else if (photoCopy.staging && !root.arranging) {
-                // Arranging ended while it was copied: put back, it goes; kept, it goes in again
+                // arranging ended while it was copied: put back, it goes; kept, it goes in again
                 // as one put in now.
                 root.dropFiles([photoCopy.into + ".staged"], []);
                 if (root.keptLast)
@@ -502,7 +502,7 @@ Singleton {
         }
     }
 
-    // The pictures there are, by the names of their widgets. The folder is the user's alone, as
+    // the pictures there are, by the names of their widgets. the folder is the user's alone, as
     // notes and pictures are in it: made so, or made so again if it was anyone's to read.
     Process {
         command: [Config.cmd.sh, "-c", 'install -d -m 700 "$0" && cd "$0" || exit 0; for name in photo photo-*; do '
@@ -653,7 +653,7 @@ Singleton {
         root.detail = "";
         root.log = "";
         process.mode = root.auth;
-        // The password first, the line sudo reads; what's left is the command's.
+        // the password first, the line sudo reads; what's left is the command's.
         process.input = (root.auth === "password" ? password + "\n" : "") + input;
         process.running = true;
     }
@@ -694,7 +694,7 @@ Singleton {
     function changePassword(current: string, next: string): void {
         if (passwd.running)
             return;
-        // One line each: chpasswd takes lines, and a pasted line break would change the wrong thing.
+        // one line each: chpasswd takes lines, and a pasted line break would change the wrong thing.
         if (/[\r\n]/.test(current + next) || next === "") {
             root.passwordState = "invalid";
             return;
@@ -704,7 +704,7 @@ Singleton {
             return;
         }
         root.passwordState = "busy";
-        // The new one first, into a file of the user's own (sudoAsk), then the current one for
+        // the new one first, into a file of the user's own (sudoask), then the current one for
         // sudo alone: after it on stdin, a mistyped current one made sudo try the new one too.
         passwd.input = next + "\n" + current + "\n";
         passwd.running = true;
@@ -831,7 +831,7 @@ Singleton {
         id: widgetsKept
         path: root.widgetsFile
         printErrors: false
-        // Read once: what's written after is what it already has.
+        // read once: what's written after is what it already has.
         onLoaded: {
             if (root.widgetsRead)
                 return;
@@ -930,7 +930,7 @@ Singleton {
         }
     }
 
-    // Never /tmp: another user could make these files first, and root reads them.
+    // never /tmp: another user could make these files first, and root reads them.
     readonly property string runtimeDir: Quickshell.env("XDG_RUNTIME_DIR") ?? ""
     readonly property string newPassword: runtimeDir + "/nihil-new-password"
     readonly property string sudoAsk: 'umask 077; flag="${XDG_RUNTIME_DIR:?}/nihil-sudo-password"; '
@@ -944,7 +944,7 @@ Singleton {
         property string input: ""
         property string mode: "password"
 
-        // The draft reaches root on stdin, after the password: a file, written before sudo asks
+        // the draft reaches root on stdin, after the password: a file, written before sudo asks
         // and read once it's answered (as long as a finger takes), could be changed in between by
         // anything running as this user, and applied with the authority given for this one.
         command: [Config.cmd.sh, "-c", root.sudoAsk, "sh", mode, "",
@@ -1087,7 +1087,7 @@ Singleton {
         }
     }
 
-    // A unit killed outright (SIGKILL, out of memory) can't say how it ended: running with no
+    // a unit killed outright (sigkill, out of memory) can't say how it ended: running with no
     // unit, for longer than starting one takes, is a failure, or the shell would wait for it.
     readonly property string statusScript: "s=$(cat /run/nihil/apply.status 2>/dev/null); if [ \"$s\" = running ] && ! "
         + Config.cmd.systemctl + " is-active --quiet nihil-apply.service && "
@@ -1109,7 +1109,7 @@ Singleton {
         function done(): void { root.stopArranging(true); }
         function cancel(): void { root.stopArranging(false); }
         function list(): string { return JSON.stringify({ on: root.widgets, at: root.widgetPlaces, size: root.widgetSizes }); }
-        // A whole path, from /, as Files' Open with gives it.
+        // a whole path, from /, as files' open with gives it.
         function photo(path: string): void { root.setPhoto(path, true, "", null); }
     }
 

@@ -16,7 +16,7 @@ Item {
     width: shown ? 380 : 0
     height: shown ? list.contentHeight : 0
 
-    // Its own model, so a new one comes in and the rest make room without being made again.
+    // its own model, so a new one comes in and the rest make room without being made again.
     ListView {
         id: list
         width: 380
@@ -45,7 +45,7 @@ Item {
             NumberAnimation { property: "x"; to: 40; duration: Tokens.animFast; easing.type: Easing.InCubic }
         }
 
-        // One shown halfway when the rest moves still ends whole and in place.
+        // one shown halfway when the rest moves still ends whole and in place.
         displaced: Transition {
             NumberAnimation { property: "y"; duration: Tokens.animNormal; easing.type: Easing.OutCubic }
             NumberAnimation { properties: "opacity"; to: 1; duration: Tokens.animNormal; easing.type: Easing.OutCubic }

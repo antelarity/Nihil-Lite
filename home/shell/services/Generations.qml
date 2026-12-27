@@ -47,7 +47,7 @@ Singleton {
         const found = /^(.+?): (.*)$/.exec(text);
         if (!found)
             return null;
-        // The size it grew or shrank by, as Nix writes it: «12.6 KiB», «-3.2 MiB», «+1.0 GiB».
+        // the size it grew or shrank by, as nix writes it: "12.6 kib", "-3.2 mib", "+1.0 gib".
         const rest = found[2].replace(/(^|, )[+-]?[0-9.]+ [KMGTPE]iB$/, "");
         const sides = rest.split(" → ");
         if (sides.length !== 2)

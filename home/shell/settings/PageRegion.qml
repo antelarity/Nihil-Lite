@@ -8,9 +8,9 @@ import qs.components
 Flickable {
     id: page
 
-    readonly property var layouts: ["es", "us", "gb", "latam", "fr", "de", "it", "pt"]
+    readonly property var layouts: ["us", "gb", "fr", "de", "it", "pt"]
     readonly property string layout: Machine.get("keyboard.layout", "us")
-    // The layouts that exist and their variants; until they're read, the old rule stands in.
+    // the layouts that exist and their variants; until they're read, the old rule stands in.
     property var xkb: ({})
     readonly property bool xkbRead: Object.keys(xkb).length > 0
 
@@ -22,7 +22,7 @@ Flickable {
         return !xkbRead || (xkb[page.layout] ?? []).includes(name);
     }
 
-    // A variant belongs to its layout: a new layout starts without one.
+    // a variant belongs to its layout: a new layout starts without one.
     function pickLayout(name: string): void {
         Machine.set("keyboard.layout", name);
         Machine.set("keyboard.variant", "");
@@ -47,13 +47,6 @@ Flickable {
     clip: true
     boundsBehavior: Flickable.StopAtBounds
 
-    function language(value: string): void {
-        Machine.set("language", value);
-        const locale = Machine.get("locale", "");
-        if (locale === "" || locale === "es_ES.UTF-8" || locale === "en_US.UTF-8")
-            Machine.set("locale", value === "es" ? "es_ES.UTF-8" : "en_US.UTF-8");
-    }
-
     ColumnLayout {
         id: column
         width: page.width
@@ -61,16 +54,6 @@ Flickable {
 
         Heading {
             title: Lang.cfgRegion
-        }
-
-        Setting {
-            title: Lang.cfgLanguage
-
-            Choice {
-                options: [{ value: "es", label: "Español" }, { value: "en", label: "English" }]
-                value: Machine.get("language", "en")
-                onPicked: value => page.language(value)
-            }
         }
 
         Setting {
@@ -93,7 +76,7 @@ Flickable {
                         width: 150
                         placeholder: Lang.cfgOther
                         value: page.layouts.indexOf(page.layout) < 0 ? page.layout : ""
-                        // Saved as typed: what doesn't exist stays red and Apply refuses it, rather than
+                        // saved as typed: what doesn't exist stays red and apply refuses it, rather than
                         // the last piece that did exist going in unseen.
                         invalid: text !== "" && !page.layoutExists(text)
                         onEdited: text => {

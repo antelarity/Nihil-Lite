@@ -20,10 +20,10 @@ Item {
     readonly property bool last: step === steps.length - 1
     readonly property bool applied: Machine.phase === "done" || Machine.phase === "warning"
     readonly property bool asking: last && Machine.changes > 0 && !Machine.busy && !applied
-    // While the finger is awaited, the password can be typed instead, as in Preferences.
+    // while the finger is awaited, the password can be typed instead, as in preferences.
     readonly property bool fingerWait: last && Machine.phase === "auth" && Machine.auth === "finger"
     readonly property string firstName: String(Machine.get("user.fullName", "")).trim().split(" ")[0]
-    // What it says of the touchpad is true of these only, each with three fingers: changed, or off,
+    // what it says of the touchpad is true of these only, each with three fingers: changed, or off,
     // it says nothing of them.
     readonly property bool threeFingers: ["workspaces", "close", "launcher", "maximize"].every(name => (Config.gestures ?? {})[name] === 3)
 
@@ -64,7 +64,7 @@ Item {
             root.step--;
     }
 
-    // What's been changed isn't left half done: Skip goes to the last page then, where it's applied.
+    // what's been changed isn't left half done: skip goes to the last page then, where it's applied.
     function skip(): void {
         if (Machine.changes > 0)
             root.step = root.steps.length - 1;
@@ -72,10 +72,10 @@ Item {
             Machine.endWelcome();
     }
 
-    // Enter goes on and Escape back, as the buttons below. A field keeps its Enter, and a
+    // enter goes on and escape back, as the buttons below. a field keeps its enter, and a
     // button with the focus answers for itself.
     focus: true
-    // A field on the page gone keeps nothing: the keys come back here.
+    // a field on the page gone keeps nothing: the keys come back here.
     onStepChanged: root.forceActiveFocus()
     Keys.onReturnPressed: event => {
         if (root.activeFocus && !event.isAutoRepeat)
@@ -190,8 +190,8 @@ Item {
                 sub: root.threeFingers ? Lang.welBasicsBody : Lang.welBasicsKeys
             }
 
-            // Two columns of short rows: as many keys as there may be fit in the window, which
-            // rows of Preferences' height overflowed.
+            // two columns of short rows: as many keys as there may be fit in the window, which
+            // rows of preferences' height overflowed.
             GridLayout {
                 Layout.fillWidth: true
                 columns: 2
@@ -215,7 +215,7 @@ Item {
 
                         required property var modelData
 
-                        // Both columns as wide.
+                        // both columns as wide.
                         Layout.fillWidth: true
                         Layout.preferredWidth: 1
                         implicitHeight: 40
@@ -314,7 +314,7 @@ Item {
         }
     }
 
-    // Where Preferences has it, under its close button.
+    // where preferences has it, under its close button.
     Scroller {
         target: sheet.item as Flickable
         anchors.right: parent.right

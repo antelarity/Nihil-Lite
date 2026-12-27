@@ -38,7 +38,7 @@ import urllib.parse
 import urllib.request
 import uuid
 
-# BlueZ is reached over D-Bus to announce the computer over Bluetooth; without jeepney, the deck
+# bluez is reached over d-bus to announce the computer over bluetooth; without jeepney, the deck
 # still runs, on the network alone (the tests need neither).
 try:
     import jeepney
@@ -47,15 +47,15 @@ except ImportError:
     jeepney = None
 
 API = 1
-PORT = 64445                    # NIHIL on a phone's keypad
-BLE_PSM = 0x81                  # the LE channel, from the range left to programs (0x80 to 0xFF)
-BLE_RETRY = 30                  # seconds between tries to announce, while Bluetooth is off or gone
-BLE_EPOCH = 900                 # seconds a UUID is announced: as long as BlueZ keeps a private address
+PORT = 64445                    # nihil on a phone's keypad
+BLE_PSM = 0x81                  # the le channel, from the range left to programs (0x80 to 0xff)
+BLE_RETRY = 30                  # seconds between tries to announce, while bluetooth is off or gone
+BLE_EPOCH = 900                 # seconds a uuid is announced: as long as bluez keeps a private address
 BLE_CHECK = 2                   # seconds between looks at what to announce
 CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 CODE_LENGTH = 8
 CODE_LIFETIME = 300             # seconds a code pairs
-CODES_OPEN = 4                  # codes open at once: the QR's, a watch's, a terminal's
+CODES_OPEN = 4                  # codes open at once: the qr's, a watch's, a terminal's
 CODE_TRIES = 30                 # wrong codes a minute, from anyone, before every try waits
 TOKEN_DAYS = 90                 # a device not seen in these many days is forgotten
 MAX_BODY = 4096
@@ -65,7 +65,7 @@ VECTOR_TEXT = 256 * 1024
 VECTOR_WAIT = 50
 VECTOR_LIVE = 120
 VECTOR_SPARE = 1024 ** 3        # free space an upload has to leave on the disk
-NAME_BYTES = 240                # a file's name: Linux takes 255, and « (2)» needs room
+NAME_BYTES = 240                # a file's name: linux takes 255, and " (2)" needs room
 SNIFF = 4096                    # the bytes a file is told by
 CHUNK = 64 * 1024
 COVER_MAX = 4 * 1024 * 1024
@@ -225,7 +225,7 @@ class Devices:
         self.lock = threading.Lock()
         self.items = []
         self.saved = 0
-        self.bluetooth = set()      # the devices whose last request came over Bluetooth, while the deck runs
+        self.bluetooth = set()      # the devices whose last request came over bluetooth, while the deck runs
         self.forgotten = None       # called once a device goes, forgotten or run out
         try:
             with open(path) as file:
@@ -242,7 +242,7 @@ class Devices:
         write_private(self.path, json.dumps({"devices": self.items}, indent=2) + "\n")
         self.saved = now()
 
-    # A device not seen in TOKEN_DAYS is forgotten, as from Devices: one lost in a drawer doesn't
+    # a device not seen in token_days is forgotten, as from devices: one lost in a drawer doesn't
     # keep this computer for good.
     def _sweep(self):
         kept = [item for item in self.items if now() - item["seen"] <= TOKEN_DAYS * 86400]
@@ -255,7 +255,7 @@ class Devices:
         if self.forgotten is not None:
             self.forgotten()
 
-    # ble 2: the device looks for the rotating UUID, and has the key it comes from.
+    # ble 2: the device looks for the rotating uuid, and has the key it comes from.
     def add(self, name, ble=False):
         token = secrets.token_urlsafe(32)
         with self.lock:
@@ -328,7 +328,7 @@ class Devices:
             self._sweep()
             return any(item["id"] == device for item in self.items)
 
-    # A device that unpairs itself keeps no secret from its owner: the key stays.
+    # a device that unpairs itself keeps no secret from its owner: the key stays.
     def forget(self, device, rekey=True):
         with self.lock:
             kept = [item for item in self.items if device != "all" and item["id"] != device]
@@ -364,8 +364,8 @@ class Pairing:
         while self.wrong and self.wrong[0] <= moment - FAIL_WINDOW:
             self.wrong.popleft()
 
-    # Several at once, each its own: the QR in Devices and a watch being installed don't undo
-    # each other. Past CODES_OPEN, the oldest goes.
+    # several at once, each its own: the qr in devices and a watch being installed don't undo
+    # each other. past codes_open, the oldest goes.
     def open(self):
         with self.lock:
             self._sweep()
@@ -391,9 +391,9 @@ class Pairing:
     def open_now(self):
         return bool(self.invites())
 
-    # Wrong, run out or used, a code gets the same answer, so trying says nothing of when this
-    # computer is pairing; and failing doesn't close it, so no one can spoil the code in the QR.
-    # Past CODE_TRIES wrong ones a minute, from anyone, every try waits.
+    # wrong, run out or used, a code gets the same answer, so trying says nothing of when this
+    # computer is pairing; and failing doesn't close it, so no one can spoil the code in the qr.
+    # past code_tries wrong ones a minute, from anyone, every try waits.
     def take(self, code):
         with self.lock:
             self._sweep()
@@ -407,7 +407,7 @@ class Pairing:
             self.wrong.append(now())
             return "wrong"
 
-    # The code alone doesn't pair: whoever saw the QR could have it. The computer is asked first.
+    # the code alone doesn't pair: whoever saw the qr could have it. the computer is asked first.
     def ask(self, name):
         asking = {"id": secrets.token_hex(4), "name": name, "event": threading.Event(), "allowed": False}
         with self.lock:
@@ -473,7 +473,7 @@ def valid_url(url):
 
 
 def clean_name(name, fallback):
-    # Not starting with -, which a command line would take for an option.
+    # not starting with -, which a command line would take for an option.
     text = "".join(char for char in str(name or "") if char.isprintable()).strip().lstrip("-").strip()
     return text[:40] or fallback
 
@@ -593,7 +593,7 @@ class Session:
         if board is None:
             text = self.ipc("tasks", "state")
         else:
-            # A file of this user's rather than an argument: one can't pass 128 KiB, and anyone sees it in /proc.
+            # a file of this user's rather than an argument: one can't pass 128 kib, and anyone sees it in /proc.
             path = os.path.join(os.environ.get("XDG_RUNTIME_DIR") or state_dir(),
                                 f"nihil-deck-tasks-{secrets.token_hex(8)}.json")
             try:
@@ -639,7 +639,7 @@ class Session:
         return self.toggles().get(kind)
 
     def notify(self, title, body):
-        # A body is markup, as the notification spec has it: what it says is shown as written.
+        # a body is markup, as the notification spec has it: what it says is shown as written.
         command = [self.config["notify"], "-a", "NIHIL", "--", title]
         if body:
             command.append(html.escape(body, quote=False))
@@ -747,7 +747,7 @@ def icon_png(path, rsvg, cache):
 
 
 def stamped(stamp):
-    # Milliseconds, up to a day ahead of this clock: one past 2^53 (or 10^400, Infinity to the
+    # milliseconds, up to a day ahead of this clock: one past 2^53 (or 10^400, infinity to the
     # shell) would stop its clock for good, and every edit on the computer would lose from then on.
     return isinstance(stamp, int) and not isinstance(stamp, bool) and 0 <= stamp <= int(now() * 1000) + AHEAD
 
@@ -775,7 +775,7 @@ def clean_board(body):
         if rank is not None:
             if not isinstance(rank, (int, float)) or isinstance(rank, bool):
                 return None
-            # A whole number is checked as one: 10^400 has no float to be, and isfinite would raise.
+            # a whole number is checked as one: 10^400 has no float to be, and isfinite would raise.
             if not (abs(rank) <= 2 ** 53 if isinstance(rank, int) else math.isfinite(rank)):
                 return None
             kept["rank"] = rank
@@ -847,7 +847,7 @@ class Uinput:
         fcntl.ioctl(self.fd, UI_ABS_SETUP, struct.pack("=HH6i", code, 0, 0, 0, top, 0, 0, resolution))
 
     def write(self, events):
-        # Once closed, its number may be another file's: never written to again.
+        # once closed, its number may be another file's: never written to again.
         if self.fd < 0:
             raise OSError(errno.EBADF, "the trackpad is closed")
         os.write(self.fd, b"".join(struct.pack("@llHHi", 0, 0, kind, code, value) for kind, code, value in events))
@@ -965,7 +965,7 @@ class Pace:
         due = phone + self.quickest[0][1] + self.delay
         if self.last is not None and 0 <= phone - self.last[0] < 0.1:
             due = max(due, self.last[1] + self.SQUEEZE * (phone - self.last[0]))
-        # Never long after it came: a phone's clock running ahead would push every frame later.
+        # never long after it came: a phone's clock running ahead would push every frame later.
         due = min(max(due, arrived), arrived + LATEST)
         self.last = (phone, due)
         return due
@@ -974,7 +974,7 @@ class Pace:
 def stream(reader, writer, pad, clock=time.monotonic):
     fingers = Fingers()
     pace = Pace()
-    # Each frame says where every finger is, so the oldest can go when too many wait.
+    # each frame says where every finger is, so the oldest can go when too many wait.
     queue = collections.deque(maxlen=QUEUED)
     ready = threading.Condition()
     finished = []
@@ -988,7 +988,7 @@ def stream(reader, writer, pad, clock=time.monotonic):
                     if not queue:
                         break
                     due, contacts = queue.popleft()
-                    # Each waits for its moment, unless the stream ends: then what's left goes at once.
+                    # each waits for its moment, unless the stream ends: then what's left goes at once.
                     wait = due - clock()
                     if wait > 0 and not finished:
                         ready.wait_for(lambda: finished, timeout=wait)
@@ -1037,7 +1037,7 @@ def stream(reader, writer, pad, clock=time.monotonic):
         with ready:
             finished.append(True)
             ready.notify()
-        # Until it's done: the pad closes after, and a writer left behind would write to whatever
+        # until it's done: the pad closes after, and a writer left behind would write to whatever
         # file got its number next.
         worker.join()
 
@@ -1110,7 +1110,7 @@ class PublicHTTPS(urllib.request.HTTPSHandler):
 def fetch(url, limit, whole=True):
     if not valid_url(url) or not public(urllib.parse.urlsplit(url).hostname):
         raise ValueError("not a public web page")
-    # No proxy: the address checked has to be the one asked.
+    # no proxy: the address checked has to be the one asked.
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), PublicHTTP(), PublicHTTPS(), PublicRedirects())
     request = urllib.request.Request(url, headers={"User-Agent": "NIHIL deck (icons)", "Accept": "*/*"})
     with opener.open(request, timeout=FETCH_TIMEOUT) as response:
@@ -1226,7 +1226,7 @@ def favicon(url, rsvg, cache):
     return found
 
 
-# The icons kept, misses too, go after their week, and past FAVICONS_KEPT the oldest go: a device
+# the icons kept, misses too, go after their week, and past favicons_kept the oldest go: a device
 # can name any number of sites.
 def prune(cache):
     kept = []
@@ -1346,7 +1346,7 @@ def fit(stem, ending, limit=NAME_BYTES):
 
 def file_name(value, mime):
     name = os.path.basename(str(value or "").replace("\\", "/"))
-    # Without control or format characters: «photo», U+202E, «gpj.desktop» would show as a photo.
+    # without control or format characters: "photo", U+202E, "gpj.desktop" would show as a photo.
     name = "".join(char for char in name if unicodedata.category(char) not in ("Cc", "Cf", "Zl", "Zp")).strip()
     stem, extension = os.path.splitext(name)
     if len(extension.encode()) > 16:
@@ -1396,9 +1396,9 @@ def confirmed(mime, path):
     return mime if agrees else "application/octet-stream"
 
 
-# Open hands a file to the program for its type only when it's a picture, a video, a PDF or a
+# open hands a file to the program for its type only when it's a picture, a video, a pdf or a
 # text, by its bytes and by its name, which may be what picks the program: anything else, an
-# SVG or a page with scripts among them, is shown in its folder.
+# svg or a page with scripts among them, is shown in its folder.
 OPENED = (("image/",), ("video/",), ("application/pdf",), ("text/plain", "text/markdown"))
 
 
@@ -1533,8 +1533,8 @@ class Deck:
         self.make_trackpad = lambda width, height, resolution: Uinput(config.get("uinput", "/dev/uinput"), width, height, resolution)
         self.streams = {}
         self.streams_lock = threading.Lock()
-        self.uploading = set()      # devices sending to Vector: one thing at a time each
-        self.ble = None             # {"uuid", "psm"} once listening over Bluetooth: the pin's UUID, as the QR has it
+        self.uploading = set()      # devices sending to vector: one thing at a time each
+        self.ble = None             # {"uuid", "psm"} once listening over bluetooth: the pin's uuid, as the qr has it
         self.ble_path = os.path.join(folder, "ble-key")
         self.ble_lock = threading.Lock()
         self.ble_keys = None        # (the generation announced now, {generation: key})
@@ -1580,7 +1580,7 @@ class Deck:
             except OSError:
                 pass
 
-    # A forgotten device loses its trackpad at once: a stream never authenticates again.
+    # a forgotten device loses its trackpad at once: a stream never authenticates again.
     def cut(self, target):
         with self.streams_lock:
             gone = [connection for device, connection in self.streams.items() if target in ("all", device)]
@@ -1628,7 +1628,7 @@ class Deck:
     def ble_key(self):
         return self.ble_now()[1]
 
-    # A device forgotten keeps the key it had: a new one, so it can't tell the UUIDs to come. The
+    # a device forgotten keeps the key it had: a new one, so it can't tell the uuids to come. the
     # others take it with their next state, and until each has, the one before is announced too.
     def forget_ble_key(self):
         with self.ble_lock:
@@ -1672,7 +1672,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
     server_version = "nihil-deck/" + str(API)
     sys_version = ""
 
-    # A request has REQUEST_SECONDS to arrive, handshake, line, headers and body, however slowly it
+    # a request has request_seconds to arrive, handshake, line, headers and body, however slowly it
     # drips, so a slot isn't held by someone who never gets to authenticate. route() lifts it.
     def setup(self):
         self.deadline = threading.Timer(REQUEST_SECONDS, self.cut)
@@ -1865,7 +1865,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             self.close_connection = True
             self.reply(429, {"error": "wait"})
             return
-        # Whether it is there, not which computer: the phone has the name from the QR.
+        # whether it is there, not which computer: the phone has the name from the qr.
         if method == "GET" and path == "/v1/hello":
             self.reply(200, {"deck": API})
             return
@@ -1882,7 +1882,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             self.close_connection = True        # what it sent is left unread
             self.reply(401, {"error": "unpaired"})
             return
-        # Only a device that's paired has its body read, and may take its time.
+        # only a device that's paired has its body read, and may take its time.
         self.deadline.cancel()
         deck.devices.touch(device, self.client_address[0].startswith(BLUETOOTH_ORIGIN))
         body = {}
@@ -1935,7 +1935,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return
         deck.claim(device["id"], self.connection)
         try:
-            # Forgotten while it was starting: the cut only reaches what was claimed by then.
+            # forgotten while it was starting: the cut only reaches what was claimed by then.
             if not deck.devices.known(device["id"]):
                 self.reply(401, {"error": "unpaired"})
                 return
@@ -2150,19 +2150,19 @@ class DeckServer(http.server.ThreadingHTTPServer):
             print(f"nihil-deck: {client_address[0]}: {error!r}", file=sys.stderr)
 
 
-# Without a network: Bluetooth LE. A phone that reaches none of the computer's addresses looks for
-# its UUID and opens an LE connection-oriented channel (L2CAP) on BLE_PSM: a stream of bytes, and on
-# it the same TLS and HTTP as over TCP, the pin the check as ever. No pairing in the system's
-# Bluetooth settings: the channel is open to devices that aren't bonded, as the port is to the
+# without a network: bluetooth le. a phone that reaches none of the computer's addresses looks for
+# its uuid and opens an le connection-oriented channel (l2cap) on ble_psm: a stream of bytes, and on
+# it the same tls and http as over tcp, the pin the check as ever. no pairing in the system's
+# bluetooth settings: the channel is open to devices that aren't bonded, as the port is to the
 # network, and only one with the pin and a token gets anything (docs/deck.md).
 
 SOL_BLUETOOTH = 274
 BT_SECURITY = 4
-BT_SECURITY_LOW = 1             # no bonding or encryption at the link: TLS is on top
+BT_SECURITY_LOW = 1             # no bonding or encryption at the link: tls is on top
 BT_RCVMTU = 13
 BLE_MTU = 4096                  # the biggest piece the phone may send in one go: fewer, larger pieces
 BDADDR_LE_PUBLIC = 1
-BLUETOOTH_ORIGIN = "bt:"        # before a channel's address, where a connection's IP would be
+BLUETOOTH_ORIGIN = "bt:"        # before a channel's address, where a connection's ip would be
 
 
 class SockaddrL2(ctypes.Structure):
@@ -2234,14 +2234,14 @@ class Advert:
     MANAGER = "org.bluez.LEAdvertisingManager1"
 
     def __init__(self, rotating, legacy, before=lambda epoch: [], bus="SYSTEM", clock=now):
-        self.rotating = rotating     # an epoch's UUID
-        self.legacy = legacy         # the pin's UUID while it's wanted, or None
-        self.before = before         # an epoch's UUIDs from the keys a device may still have
+        self.rotating = rotating     # an epoch's uuid
+        self.legacy = legacy         # the pin's uuid while it's wanted, or none
+        self.before = before         # an epoch's uuids from the keys a device may still have
         self.bus = bus
         self.clock = clock
         self.adapter = None
-        self.said = {}               # what BlueZ has from each object: its path and its UUID
-        self.failed = {}             # when each object's offer last failed, so it waits BLE_RETRY
+        self.said = {}               # what bluez has from each object: its path and its uuid
+        self.failed = {}             # when each object's offer last failed, so it waits ble_retry
         self.logged = None           # the last thing logged, so it isn't said again every retry
 
     @property
@@ -2257,7 +2257,7 @@ class Advert:
     def properties(ble_id):
         return {"Type": ("s", "peripheral"), "ServiceUUIDs": ("as", [ble_id]), "Discoverable": ("b", True)}
 
-    # What BlueZ sends these objects; any other call is answered as unknown, a signal only listened to.
+    # what bluez sends these objects; any other call is answered as unknown, a signal only listened to.
     def handle(self, connection, message):
         fields = message.header.fields
         kind = message.header.message_type
@@ -2281,8 +2281,8 @@ class Advert:
         else:
             connection.send(jeepney.new_error(message, "org.freedesktop.DBus.Error.UnknownMethod"))
 
-    # A call that waits for its answer and meanwhile answers BlueZ, which asks GetAll before it
-    # answers RegisterAdvertisement: jeepney's own send_and_get_reply would drop that and wait.
+    # a call that waits for its answer and meanwhile answers bluez, which asks getall before it
+    # answers registeradvertisement: jeepney's own send_and_get_reply would drop that and wait.
     def call(self, connection, message, timeout=10):
         serial = next(connection.outgoing_serial)
         connection.send(message, serial=serial)
@@ -2441,7 +2441,7 @@ def make_server(config, folder, host="::"):
 
 
 def serve(config):
-    # The deck's folder is inside NIHIL's, which is the user's alone: the deck may be first to make it.
+    # the deck's folder is inside nihil's, which is the user's alone: the deck may be first to make it.
     os.makedirs(os.path.dirname(state_dir()), mode=0o700, exist_ok=True)
     server = make_server(config, state_dir())
     deck = server.deck
@@ -2682,7 +2682,7 @@ def main():
     if options.command == "vector":
         argument = options.argument
         if options.target == "text" and argument == "-":
-            # From stdin: no limit of an argument's 128 KiB, and nothing in /proc for others to read.
+            # from stdin: no limit of an argument's 128 kib, and nothing in /proc for others to read.
             data = sys.stdin.buffer.read(VECTOR_MAX + 1)
             if len(data) > VECTOR_MAX:
                 print(json.dumps({"error": "big"}))

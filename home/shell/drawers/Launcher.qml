@@ -35,8 +35,8 @@ Item {
         { id: "wallpapers", name: Lang.bindWallpapers, hint: Lang.hintWallpaper, keys: "wallpaper choose pick", glyph: Icons.image },
         { id: "dnd", name: Lang.actDnd, hint: Notifs.dnd ? Lang.hintOn : Lang.hintOff, keys: "dnd silent", glyph: Notifs.dnd ? Icons.bellOff : Icons.bell },
         { id: "night", name: Lang.actNight, hint: Toggles.night ? Lang.hintOn : Lang.hintOff, keys: "night light", glyph: Icons.night },
-        { id: "caffeine", name: Lang.actCaffeine, hint: Caffeine.on ? Lang.hintOn : Lang.hintOff, keys: "caffeine cafeina coffee awake screen", glyph: Icons.coffee },
-        { id: "settings", name: Lang.bindSettings, hint: Lang.hintSystem, keys: "settings preferences ajustes preferencias configuracion", glyph: Icons.cog },
+        { id: "caffeine", name: Lang.actCaffeine, hint: Caffeine.on ? Lang.hintOn : Lang.hintOff, keys: "caffeine coffee awake screen", glyph: Icons.coffee },
+        { id: "settings", name: Lang.bindSettings, hint: Lang.hintSystem, keys: "settings preferences", glyph: Icons.cog },
         { id: "terminal", name: Lang.actTerminal, hint: Case.sentence(Config.cmd.terminal.split("/").pop()), glyph: Icons.terminal, command: [Config.cmd.terminal] }
     ]
 
@@ -53,7 +53,7 @@ Item {
             list.currentIndex = 0;
             Qt.callLater(() => { if (root.active) input.forceActiveFocus(); });
         } else {
-            // Nothing armed or typed waits in a closed launcher.
+            // nothing armed or typed waits in a closed launcher.
             armed = "";
             input.text = "";
         }
@@ -86,7 +86,7 @@ Item {
         armed = "";
         grid.currentIndex = 0;
         list.currentIndex = 0;
-        // A result belongs to its sum: none until the new one is worked out.
+        // a result belongs to its sum: none until the new one is worked out.
         result = "";
         if (query.startsWith("=")) calcDelay.restart();
         if (query.startsWith("?") && query.slice(1).trim() !== "") Nilo.warm();
@@ -122,7 +122,7 @@ Item {
         else if (mode === "apps" && apps.length > 0) launch(apps[Math.max(0, grid.currentIndex)]);
         else if (mode === "actions") runAction(actions[list.currentIndex]);
         else if (mode === "calc" && result) {
-            // Other programs read a minus as ASCII's, not qalc's U+2212.
+            // other programs read a minus as ascii's, not qalc's U+2212.
             Quickshell.execDetached([Config.cmd.wlCopy, "--", result.replace(/\u2212/g, "-")]);
             Drawers.close();
         }
@@ -201,7 +201,7 @@ Item {
     Surface {
         id: search
         x: Tokens.drawerPadding
-        // At the top, or with Nilo at the foot, 50 from it.
+        // at the top, or with nilo at the foot, 50 from it.
         y: Tokens.drawerPaddingTop + root.niloP * (root.height - height - 50 - Tokens.drawerPaddingTop)
         width: parent.width - 2 * Tokens.drawerPadding
         height: 48
@@ -285,7 +285,7 @@ Item {
         }
     }
 
-    // Rows whole, as many as fit above the keys, and what doesn't fit said by the line beside.
+    // rows whole, as many as fit above the keys, and what doesn't fit said by the line beside.
     GridView {
         id: grid
         anchors.top: search.bottom
@@ -353,7 +353,7 @@ Item {
         }
     }
 
-    // As the grid: rows of 44, ListRow's, and 2 between them.
+    // as the grid: rows of 44, listrow's, and 2 between them.
     ListView {
         id: list
         anchors.top: search.bottom
@@ -409,7 +409,7 @@ Item {
         anchors.bottom: list.bottom
     }
 
-    // Armed, an action waits a few seconds for its second Enter or click, as the panel's do.
+    // armed, an action waits a few seconds for its second enter or click, as the panel's do.
     Timer {
         id: disarm
         interval: 3000

@@ -1,4 +1,4 @@
-# Render one asciispace scene to a static PNG at build time.
+# render one asciispace scene to a static png at build time.
 import io
 import subprocess
 import sys

@@ -38,8 +38,8 @@ Singleton {
         }
     }
 
-    // Backlights alone: with none, brightnessctl takes a keyboard LED, Caps Lock's or Num Lock's,
-    // and the row would move it. A line each, as there may be more than one: the first is shown.
+    // backlights alone: with none, brightnessctl takes a keyboard led, caps lock's or num lock's,
+    // and the row would move it. a line each, as there may be more than one: the first is shown.
     Process {
         id: reader
         command: [Config.cmd.brightnessctl, "-m", "-c", "backlight"]
@@ -62,7 +62,7 @@ Singleton {
         }
     }
 
-    // Monitors without a backlight use wl-gammarelay's gamma ramp.
+    // monitors without a backlight use wl-gammarelay's gamma ramp.
     Process {
         id: softwareReader
         command: [

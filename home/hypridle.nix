@@ -14,7 +14,7 @@ in
 		{
 			general =
 			{
-				# In a scope of its own: a restart of hypridle (any update) would kill it with its
+				# in a scope of its own: a restart of hypridle (any update) would kill it with its
 				# children and leave the session locked with nothing on it.
 				lock_cmd = "pidof hyprlock || ${pkgs.systemd}/bin/systemd-run --user --scope --collect --quiet ${config.programs.hyprlock.package}/bin/hyprlock";
 				before_sleep_cmd = "loginctl lock-session";

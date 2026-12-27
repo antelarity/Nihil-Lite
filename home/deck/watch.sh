@@ -1,4 +1,4 @@
-# nihil-watch by poligle (home/deck/watch.nix): NIHIL for Wear OS on a watch,
+# nihil-watch by poligle (home/deck/watch.nix): nihil for wear os on a watch,
 
 repo=poligle/Nihil-Wear
 package=com.nihilshell.wear
@@ -6,8 +6,8 @@ face=com.nihilshell.wear.watchface
 provider=content://com.nihilshell.wear.shell
 replaced=""
 
-# The words are theme/i18n.nix's, in the machine's language: t key [value…], each value in for
-# %1, %2…, as they come.
+# the words are theme/i18n.nix's, in the machine's language: t key [value...], each value in for
+# %1, %2..., as they come.
 t() {
     local text i=1 value
     text=$(jq -r --arg k "$1" '.[$k] // $k' "$NIHIL_WATCH_STRINGS")
@@ -76,7 +76,7 @@ pair() {
         t watchFound "$pairing"; echo
     fi
     read -rp "$(t watchAskCode)" code
-    # The code on adb's stdin, as adb asks for it: on no command line, where ps would show it.
+    # the code on adb's stdin, as adb asks for it: on no command line, where ps would show it.
     printf '%s\n' "$code" | adb pair "$pairing" || fail "$(t watchPairFailed)"
     host=${pairing%:*}
     connect=$(wait_for _adb-tls-connect._tcp "$host" 20)
@@ -147,7 +147,7 @@ install_latest() {
     rm -rf "$dir"
 }
 
-# What it hands the watch goes through adb's stdin, not a command line: an invitation, code and
+# what it hands the watch goes through adb's stdin, not a command line: an invitation, code and
 # all, is in no one's ps, here or on the watch, while it waits to be used.
 call() {
     local serial=$1 method=$2 arg=${3:-} out
@@ -174,7 +174,7 @@ invite() {
     t watchInvited "$name"; echo
 }
 
-# The list goes through adb's stdin, so the watch's shell reads a $ in another service's name as
+# the list goes through adb's stdin, so the watch's shell reads a $ in another service's name as
 # itself.
 services() {
     # shellcheck disable=SC2016 # $list is the watch's, from the line it reads
@@ -194,7 +194,7 @@ halo() {
     adb -s "$serial" shell settings put secure accessibility_enabled 1
 }
 
-# Wireless debugging lets whatever paired with the watch install anything on it: off, if wanted.
+# wireless debugging lets whatever paired with the watch install anything on it: off, if wanted.
 unplug() {
     local serial=$1 answer
     case $serial in *:* | *._adb-tls-connect.*) ;; *) return 0 ;; esac

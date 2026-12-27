@@ -7,7 +7,7 @@ Flow {
     property var options: []
     property var value
     property bool mono: false
-    // Its name for a screen reader; without one, the title of the row it sits in.
+    // its name for a screen reader; without one, the title of the row it sits in.
     property string label: ""
     readonly property string named: {
         if (label !== "")
@@ -23,7 +23,7 @@ Flow {
 
     signal picked(var value)
 
-    // The arrows pick the one beside, as in any group of options.
+    // the arrows pick the one beside, as in any group of options.
     function step(by: int): void {
         if (options.length === 0)
             return;
@@ -73,7 +73,7 @@ Flow {
             Txt {
                 id: name
                 anchors.verticalCenter: parent.verticalCenter
-                // Centred by its line, it looks low.
+                // centred by its line, it looks low.
                 anchors.verticalCenterOffset: -1
                 text: option.modelData.label
                 color: option.chosen ? Tokens.ink : area.containsMouse ? Tokens.dim : Tokens.muted

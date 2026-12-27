@@ -42,7 +42,7 @@ Item {
         Accessible.name: Lang.bindPanel
         Accessible.onPressAction: Drawers.toggle("panel", root.output)
         onClicked: Drawers.toggle("panel", root.output)
-        // A notch is 120: a fine wheel or a touchpad sends less, and adds up to one; a sideways
+        // a notch is 120: a fine wheel or a touchpad sends less, and adds up to one; a sideways
         // scroll, or a touchpad's last event, sends none, and changes nothing.
         property real wheeled: 0
         onWheel: wheel => {

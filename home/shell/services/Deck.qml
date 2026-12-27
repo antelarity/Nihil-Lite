@@ -19,9 +19,9 @@ Singleton {
     property real expires: 0
     property var known: []
     property real opened: 0         // when it came out, ms
-    // The code in the QR, by the deck's name for it: a watch's, open at once, is another.
+    // the code in the qr, by the deck's name for it: a watch's, open at once, is another.
     property string invite: ""
-    // Devices that gave the right code and wait, a few seconds, for this computer to allow them.
+    // devices that gave the right code and wait, a few seconds, for this computer to allow them.
     property var asking: []
 
     function refresh(): void {
@@ -113,7 +113,7 @@ Singleton {
                     root.rows = found.qr;
                     root.expires = found.expires;
                     root.opened = Date.now();
-                    // A new code for the QR closes the one it showed.
+                    // a new code for the qr closes the one it showed.
                     const before = root.invite;
                     root.invite = found.invite ?? "";
                     if (before !== root.invite)

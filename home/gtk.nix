@@ -31,7 +31,7 @@ in
             gtk-xft-rgba = "rgb";
         };
 
-        # GTK 4 has no toolbar style or button and menu images: it warns of each key it doesn't know.
+        # gtk 4 has no toolbar style or button and menu images: it warns of each key it doesn't know.
         gtk4.extraConfig = 
         {
             gtk-enable-event-sounds = 1;

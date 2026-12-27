@@ -14,7 +14,7 @@ Singleton {
     property int index: 0
     readonly property bool shown: Drawers.current === "clipboard" || Drawers.waiting?.name === "clipboard"
     readonly property bool enabled: Config.clipboard > 0
-    // Never /tmp, where another user could make the folder first: with no runtime folder, no pictures.
+    // never /tmp, where another user could make the folder first: with no runtime folder, no pictures.
     readonly property string dir: (Quickshell.env("XDG_RUNTIME_DIR") ?? "") !== "" ? Quickshell.env("XDG_RUNTIME_DIR") + "/nihil-clipboard" : ""
 
     readonly property var keyParts: String(Config.binds.clipboard ?? "").split("+").map(part => part.trim()).filter(part => part !== "")
@@ -139,8 +139,8 @@ Singleton {
         settle.restart();
     }
 
-    // Its own key with its modifier and nothing else: open for the keyboard, they close it, as
-    // they close the drawers that toggle. Shift with them still goes back.
+    // its own key with its modifier and nothing else: open for the keyboard, they close it, as
+    // they close the drawers that toggle. shift with them still goes back.
     function isOwn(key: int, modifiers: int): bool {
         const flag = ({ super: Qt.MetaModifier, ctrl: Qt.ControlModifier, alt: Qt.AltModifier, shift: Qt.ShiftModifier })[modifier] ?? 0;
         const held = modifiers & (Qt.ShiftModifier | Qt.ControlModifier | Qt.AltModifier | Qt.MetaModifier);

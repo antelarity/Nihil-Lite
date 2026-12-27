@@ -10,12 +10,12 @@ Singleton {
     id: root
 
     property bool dnd: false
-    // Kept as it was through a restart of the shell (applying settings) and into the next session.
+    // kept as it was through a restart of the shell (applying settings) and into the next session.
     readonly property string dndFile: Machine.stateDir + "/dnd"
     property var popups: []
     readonly property var history: server.trackedNotifications.values.slice().reverse()
 
-    // Kept for the panel, newest first; the oldest go beyond this many.
+    // kept for the panel, newest first; the oldest go beyond this many.
     readonly property int kept: 50
     readonly property int defaultTimeout: 5000
     readonly property int longestTimeout: 30000
@@ -34,7 +34,7 @@ Singleton {
         popups = popups.filter(p => p !== n);
     }
 
-    // A transient notice isn't kept: it goes with its popup, as the specification asks.
+    // a transient notice isn't kept: it goes with its popup, as the specification asks.
     function leave(gone: var): void {
         for (const n of gone)
             if (n.transient) n.expire();
@@ -120,7 +120,7 @@ Singleton {
         return Math.max(1500, Math.min(longestTimeout, Math.round(t < 100 ? t * 1000 : t)));
     }
 
-    // A body can bring bold, italics, underline and line breaks; any other < is shown as it is, so
+    // a body can bring bold, italics, underline and line breaks; any other < is shown as it is, so
     // a picture or a link can't load from anywhere, closed or not.
     function markup(text: string): string {
         return String(text).replace(/<(?!\/?(?:b|i|u)>|br\s*\/?>)/gi, "&lt;");

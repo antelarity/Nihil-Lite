@@ -29,7 +29,7 @@ Item {
         return Array.from({ length: count }, (_, i) => i + 1);
     }
 
-    // The chosen card whole and the rest smaller, the gaps between them and the drawer's sides.
+    // the chosen card whole and the rest smaller, the gaps between them and the drawer's sides.
     implicitWidth: Math.max(0, root.ids.length - 1) * (Math.round(root.cardW * root.small) + root.gap) + root.cardW
         + 2 * Tokens.drawerPadding
     implicitHeight: Tokens.drawerPaddingTop + root.cardH + 30 + 48
@@ -39,7 +39,7 @@ Item {
         return Machine.previewUrl(root.wallpaper, output);
     }
 
-    // A screen's size as windows see it: Hyprland gives its mode's, before scale and turn.
+    // a screen's size as windows see it: hyprland gives its mode's, before scale and turn.
     function logical(m: var): var {
         const scale = m?.scale || 1;
         const turned = ((m?.lastIpcObject?.transform ?? 0) % 2) === 1;
@@ -127,7 +127,7 @@ Item {
         currentIndex: root.index
         highlightMoveDuration: Tokens.animFast
         boundsBehavior: Flickable.StopAtBounds
-        // However many there are, the chosen one in the middle, where it can be.
+        // however many there are, the chosen one in the middle, where it can be.
         highlightRangeMode: ListView.ApplyRange
         preferredHighlightBegin: (width - root.cardW) / 2
         preferredHighlightEnd: (width + root.cardW) / 2
@@ -143,10 +143,10 @@ Item {
             readonly property var area: root.logical(card.mon)
             readonly property bool chosen: card.index === root.index
             readonly property bool current: (Hyprland.focusedWorkspace?.id ?? 0) === card.modelData
-            // The chosen one as it is, the rest smaller: the card itself, not a picture of it, so the
+            // the chosen one as it is, the rest smaller: the card itself, not a picture of it, so the
             // gaps stay as they are and its lines keep their width.
             property real fraction: chosen ? 1 : root.small
-            // Its screen whole in the card, as it is, whatever the card's own shape: what's left over
+            // its screen whole in the card, as it is, whatever the card's own shape: what's left over
             // is black.
             readonly property real fit: card.area.w > 0 && card.area.h > 0
                 ? Math.max(card.area.w / face.width, card.area.h / face.height) : 1
@@ -185,7 +185,7 @@ Item {
                         width: card.area.w > 0 ? card.area.w / card.fit : parent.width
                         height: card.area.h > 0 ? card.area.h / card.fit : parent.height
 
-                        // Its own render, in its own proportion; the primary's, if it has none, cut to fit.
+                        // its own render, in its own proportion; the primary's, if it has none, cut to fit.
                         Image {
                             property bool primary: false
                             anchors.fill: parent
@@ -232,7 +232,7 @@ Item {
                     }
                 }
 
-                // Under the pointer, a line of muted: the chosen one is still the one Enter goes to.
+                // under the pointer, a line of muted: the chosen one is still the one enter goes to.
                 Rectangle {
                     anchors.fill: parent
                     radius: Tokens.radiusCard

@@ -15,7 +15,7 @@ Singleton {
     property string dev: ""
     property real checkedAt: 0
 
-    // Something newer on GitHub, on the branch pinned or on one rewritten since.
+    // something newer on github, on the branch pinned or on one rewritten since.
     readonly property bool newer: state === "behind" || state === "diverged"
     readonly property string summary: state === "behind" ? (behind === 0 ? Lang.updBehindSome : behind === 1 ? Lang.updBehindOne : Lang.updBehind.arg(behind))
         : state === "diverged" ? Lang.updDiverged
@@ -32,7 +32,7 @@ Singleton {
         checker.running = true;
     }
 
-    // The checkout nihil dev builds, read here on its own: Preferences says so where the
+    // the checkout nihil dev builds, read here on its own: preferences says so where the
     // password that builds it as root is asked, and nihil dev may have changed meanwhile.
     function readDev(): void {
         if (!devReader.running)

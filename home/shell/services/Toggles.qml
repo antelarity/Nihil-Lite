@@ -12,7 +12,7 @@ Singleton {
     property real nightLevel: 0.5
 
     readonly property int kelvin: Math.round(6000 - nightLevel * 3400)
-    // Its level, and whether it's on: applying settings restarts the shell, and the night light
+    // its level, and whether it's on: applying settings restarts the shell, and the night light
     // stays as it was through that, and into the next session.
     readonly property string nightFile: Machine.stateDir + "/night"
 
@@ -44,7 +44,7 @@ Singleton {
         function state(): string { return JSON.stringify({ caffeine: Caffeine.on, night: root.night, dnd: Notifs.dnd }); }
     }
 
-    // The level, and «on» on a line of its own; a file from before has only the level.
+    // the level, and "on" on a line of its own; a file from before has only the level.
     FileView {
         path: root.nightFile
         printErrors: false

@@ -113,7 +113,7 @@ Item {
             onClicked: root.showLog = !root.showLog
         }
 
-        // While the finger is awaited, the password can be typed instead.
+        // while the finger is awaited, the password can be typed instead.
         PasswordAsk {
             id: ask
             visible: root.asking && Machine.changes > 0 && (!Machine.busy || root.fingerWait)

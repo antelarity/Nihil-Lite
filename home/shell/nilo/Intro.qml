@@ -15,13 +15,13 @@ Item {
 
     signal finished()
 
-    // A bind's keys as caps, from what the machine sets it to: «SUPER + I» is Super and I.
+    // a bind's keys as caps, from what the machine sets it to: "super + i" is super and i.
     function caps(combo: var): var {
         return String(combo ?? "").split("+").map(part => part.trim()).filter(part => part !== "")
             .map(part => /^space$/i.test(part) ? Lang.keySpace : Case.key(part));
     }
 
-    // Escape takes back what's being asked, or goes back a page, as the welcome does; on the first,
+    // escape takes back what's being asked, or goes back a page, as the welcome does; on the first,
     // it closes.
     function back(): bool {
         if (asking) {

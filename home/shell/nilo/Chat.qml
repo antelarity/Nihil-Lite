@@ -42,9 +42,9 @@ Item {
         try { data = JSON.parse(info || "{}"); } catch (e) {}
         const args = data.args ?? data;
         if (status === "failed") {
-            // Why, in the chat's language: what the agent says is for the model, in English.
+            // why, in the chat's language: what the agent says is for the model, in english.
             if (data.reason === "timeout") return Lang.toolTookTooLong;
-            return Nilo.english && data.error ? Lang.toolFailed.arg(String(data.error).slice(0, 80)) : Lang.toolFailedPlain;
+            return data.error ? Lang.toolFailed.arg(String(data.error).slice(0, 80)) : Lang.toolFailedPlain;
         }
         if (status !== "running" && data.declined) return Lang.toolDeclined;
         const running = status === "running";
@@ -118,7 +118,7 @@ Item {
         case "control": {
             const setting = data.setting ?? args.setting ?? "";
             const label = root.settingName(setting);
-            // Within a sentence in lower case, but for the names of things: Wi-Fi.
+            // within a sentence in lower case, but for the names of things: wi-fi.
             const named = setting === "wifi" ? label : label.toLocaleLowerCase();
             if (running) return setting === "screenshot" ? Lang.toolShooting : Lang.toolControl.arg(named);
             if (setting === "lock") return Lang.actLock;
@@ -387,7 +387,7 @@ Item {
         }
     }
 
-    // Scrolled, what's gone up fades out under the top edge.
+    // scrolled, what's gone up fades out under the top edge.
     ListView {
         id: list
         anchors.fill: parent
@@ -507,7 +507,7 @@ Item {
                                     font.family: Tokens.fontSans
                                     font.pixelSize: Tokens.textLarge
                                     lineHeight: 1.3
-                                    // Only the web: a reply's link can't open a file or another program.
+                                    // only the web: a reply's link can't open a file or another program.
                                     onLinkActivated: link => {
                                         if (!/^https?:\/\//i.test(link))
                                             return;
@@ -520,7 +520,7 @@ Item {
                                         cursorShape: prose.hoveredLink ? Qt.PointingHandCursor : Qt.ArrowCursor
                                     }
 
-                                    // Where a link goes, whatever its words say.
+                                    // where a link goes, whatever its words say.
                                     Surface {
                                         visible: Markdown.host(prose.hoveredLink) !== ""
                                         z: 2
@@ -657,7 +657,7 @@ Item {
                     readonly property bool risky: command && (facts.danger ?? []).length > 0
                         || why.some(code => code !== "private" && code !== "web")
                     readonly property bool open: entry.status === "asking"
-                    // While it's being asked, the card can show all there is; afterwards, what it showed at first.
+                    // while it's being asked, the card can show all there is; afterwards, what it showed at first.
                     readonly property bool all: open && Nilo.confirmAll
                     readonly property bool hiding: open && Nilo.confirmHides
                     readonly property var diff: facts.diff ?? []
@@ -780,7 +780,7 @@ Item {
                                 x: 12
                                 y: 10
                                 width: parent.width - 24
-                                // A diff's lines close together, as in an editor.
+                                // a diff's lines close together, as in an editor.
                                 spacing: 1
 
                                 Repeater {
@@ -881,7 +881,7 @@ Item {
                                 onClicked: Nilo.answer(entry.cid, false)
                             }
 
-                            // With part of it still out of sight, the card first shows the rest.
+                            // with part of it still out of sight, the card first shows the rest.
                             KeyButton {
                                 accent: !card.isArmed
                                 danger: card.isArmed

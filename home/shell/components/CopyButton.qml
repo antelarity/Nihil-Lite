@@ -20,9 +20,9 @@ Row {
         copier.running = true;
     }
 
-    // Through stdin: on its command line the text, a secret in Nilo's code perhaps, could be read
-    // in /proc for as long as it stays the selection, and past 128 KiB it wouldn't start at all.
-    // Copied is said once wl-copy has it.
+    // through stdin: on its command line the text, a secret in nilo's code perhaps, could be read
+    // in /proc for as long as it stays the selection, and past 128 kib it wouldn't start at all.
+    // copied is said once wl-copy has it.
     Process {
         id: copier
 
@@ -45,7 +45,7 @@ Row {
         }
     }
 
-    // As tall as the words beside it: the button reaches past it.
+    // as tall as the words beside it: the button reaches past it.
     Item {
         anchors.verticalCenter: parent.verticalCenter
         width: 16

@@ -20,7 +20,7 @@ Column {
 
     property int current: -1        // highlighted with the keyboard
     property bool manage: false
-    // A model to delete, once clicked: a second click within a few seconds deletes its gigabytes.
+    // a model to delete, once clicked: a second click within a few seconds deletes its gigabytes.
     property string armed: ""
 
     readonly property int count: Nilo.models.length

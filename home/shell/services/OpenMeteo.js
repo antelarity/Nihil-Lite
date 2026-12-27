@@ -1,25 +1,25 @@
 .pragma library
 
-// Open-Meteo's answers, read (open-meteo.com: a forecast and a place's search, with no key).
+// open-meteo's answers, read (open-meteo.com: a forecast and a place's search, with no key).
 
 function round(n) {
     return Math.round(n * 1e4) / 1e4;
 }
 
-// The search for a place by its name, in a language (es, en): the first one found.
-function searchUrl(name, language) {
-    return "https://geocoding-api.open-meteo.com/v1/search?count=1&format=json&language="
-        + encodeURIComponent(String(language)) + "&name=" + encodeURIComponent(String(name));
+// the search for a place by its name in english: the first one found.
+function searchUrl(name) {
+    return "https://geocoding-api.open-meteo.com/v1/search?count=1&format=json&language=en&name="
+        + encodeURIComponent(String(name));
 }
 
-// Now and the next days at a place, in degrees Celsius and on the place's own clock.
+// now and the next days at a place, in degrees celsius and on the place's own clock.
 function forecastUrl(lat, lon) {
     return "https://api.open-meteo.com/v1/forecast?latitude=" + round(lat) + "&longitude=" + round(lon)
         + "&current=temperature_2m,apparent_temperature,weather_code,is_day"
         + "&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=4";
 }
 
-// What curl printed with -w '\n%{http_code}': { status, body }, status "000" when nothing answered.
+// what curl printed with -w '\n%{http_code}': { status, body }, status "000" when nothing answered.
 function answer(text) {
     const all = String(text ?? "");
     const cut = all.lastIndexOf("\n");
@@ -34,7 +34,7 @@ function json(text) {
     }
 }
 
-// The first place found: { name, label, lat, lon }, label being the name with its region and
+// the first place found: { name, label, lat, lon }, label being the name with its region and
 // country when they say more; or null.
 function place(text) {
     const found = json(text)?.results?.[0];
@@ -47,7 +47,7 @@ function place(text) {
 }
 
 // { now: { temp, feels, code, day }, days: [{ date, code, max, min }] from today, offset: the
-// place's from UTC in seconds, or null }, or null.
+// place's from utc in seconds, or null }, or null.
 function forecast(text) {
     const data = json(text);
     const now = data?.current;
@@ -68,7 +68,7 @@ function forecast(text) {
     };
 }
 
-// The date `after` days from `now` (ms) at the place, as the forecast writes its days: by the
+// the date `after` days from `now` (ms) at the place, as the forecast writes its days: by the
 // offset it came with, or by the computer's own clock without one.
 function dateAt(offset, now, after) {
     const shift = Number.isFinite(offset) ? offset * 1000 : -new Date(now).getTimezoneOffset() * 60000;
@@ -77,9 +77,9 @@ function dateAt(offset, now, after) {
     return at.getUTCFullYear() + "-" + two(at.getUTCMonth() + 1) + "-" + two(at.getUTCDate());
 }
 
-// Today at the place and the three days after it, by their dates, not by where they come in the
-// forecast: one read before midnight starts with yesterday. A day it hasn't, or with no forecast,
-// has no sky (-1) and no figures (NaN).
+// today at the place and the three days after it, by their dates, not by where they come in the
+// forecast: one read before midnight starts with yesterday. a day it hasn't, or with no forecast,
+// has no sky (-1) and no figures (nan).
 function days(forecast, now) {
     const out = [];
     for (let i = 0; i < 4; i++) {
@@ -90,7 +90,7 @@ function days(forecast, now) {
     return out;
 }
 
-// A WMO weather code as the sky it says: clear, fewClouds, partly, cloudy, fog, drizzle, rain,
+// a wmo weather code as the sky it says: clear, fewclouds, partly, cloudy, fog, drizzle, rain,
 // showers, snow or storm; "" for one it doesn't.
 function sky(code) {
     if (code === 0) return "clear";

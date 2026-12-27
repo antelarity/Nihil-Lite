@@ -22,7 +22,7 @@ in
         categories = [ "Settings" ];
     };
 
-    # Files' Open with, for the kinds the photo widget shows; out of the launcher, and no
+    # files' open with, for the kinds the photo widget shows; out of the launcher, and no
     # picture's default (viewers.nix keeps imv for each of them).
     xdg.desktopEntries.nihil-photo =
     {

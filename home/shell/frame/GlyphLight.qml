@@ -36,7 +36,7 @@ Item {
         NumberAnimation { duration: 700; easing.type: Easing.OutCubic }
     }
 
-    // A lap every 2.6 s, in steps of a tenth of a second: a download or a rebuild can last an hour,
+    // a lap every 2.6 s, in steps of a tenth of a second: a download or a rebuild can last an hour,
     // and every frame of this window redraws the whole screen.
     Timer {
         interval: 100

@@ -308,7 +308,7 @@ Flickable {
                     Behavior on width { NumberAnimation { duration: Tokens.animNormal; easing.type: Easing.OutCubic } }
                     Behavior on height { NumberAnimation { duration: Tokens.animNormal; easing.type: Easing.OutCubic } }
 
-                    // Two side by side show apart.
+                    // two side by side show apart.
                     Surface {
                         anchors.fill: parent
                         anchors.margins: 2

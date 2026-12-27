@@ -4,7 +4,7 @@ import qs.theme
 import qs.config
 import qs.services
 
-// The Wi-Fi networks around, to join one: the panel's list and the welcome's.
+// the wi-fi networks around, to join one: the panel's list and the welcome's.
 ColumnLayout {
     id: root
 
@@ -12,7 +12,7 @@ ColumnLayout {
     property bool active: true
 
     readonly property var live: active ? Network.networks.slice(0, limit) : []
-    // While a password is asked for, the rows hold still: a scan would make every one anew, and
+    // while a password is asked for, the rows hold still: a scan would make every one anew, and
     // the field with them, losing what was typed and the focus.
     property var rows: []
 

@@ -8,13 +8,13 @@ let
     loader = config.boot.loader.systemd-boot;
     menu = if !loader.enable then 0 else if loader.configurationLimit == null then 100000 else loader.configurationLimit;
 
-    # The values settings.json may give these, as their options declare them.
-    languages = options.nihil.language.type.functor.payload.values or [ "es" "en" ];
+    # the values settings.json may give these, as their options declare them.
+    languages = options.nihil.language.type.functor.payload.values or [ "en" ];
     accelerations = options.nihil.nilo.acceleration.type.functor.payload.values or [ "cpu" "vulkan" "rocm" "cuda" ];
 
-    # What apply and settings take: the account stays the one settings.json names (another
+    # what apply and settings take: the account stays the one settings.json names (another
     # name would leave it out of the system, password and all), host.name is there, and each
-    # key NIHIL reads has its type. It prints why not, or nothing.
+    # key nihil reads has its type. it prints why not, or nothing.
     check = pkgs.writeText "nihil-settings.jq" ''
         def text: type == "string";
         def flag: type == "boolean";
@@ -74,7 +74,7 @@ let
             kept=""
             temporary=()
 
-            # What changes the system runs as root, all of it, so that it holds the lock throughout.
+            # what changes the system runs as root, all of it, so that it holds the lock throughout.
             become_root() {
                 local keep_flake=()
                 if [ "$(id -u)" != 0 ]; then
@@ -85,13 +85,13 @@ let
                 fi
             }
 
-            # One change to the system at a time, whoever makes it: a terminal, Preferences (in
-            # nihil-apply.service) or Nilo. Taken before anything is touched. The commands a change
+            # one change to the system at a time, whoever makes it: a terminal, preferences (in
+            # nihil-apply.service) or nilo. taken before anything is touched. the commands a change
             # runs don't get its descriptor (9>&-): one left running would keep the lock.
             lock() {
                 local mask
                 mkdir -p "$run"
-                # Opened, and made if it isn't there, in one step: two commands starting at once
+                # opened, and made if it isn't there, in one step: two commands starting at once
                 # can't each lock a file of their own.
                 mask=$(umask)
                 umask 077
@@ -103,14 +103,14 @@ let
                 fi
             }
 
-            # In nihil-apply.service, the same lock: what started the unit held it until then.
+            # in nihil-apply.service, the same lock: what started the unit held it until then.
             hold() {
                 exec 9>> "$run/lock"
                 flock 9
             }
 
-            # A change begins. What it replaces is kept (keep), and on any way out, a failure,
-            # Ctrl+C or systemctl stop, goes back if the system is still the one from before.
+            # a change begins. what it replaces is kept (keep), and on any way out, a failure,
+            # ctrl+c or systemctl stop, goes back if the system is still the one from before.
             begin() {
                 before=$(readlink -f /run/current-system)
                 rm -rf "$aside"
@@ -138,7 +138,7 @@ let
 
             finish() {
                 if [ "$1" = 0 ]; then
-                    # Quoted: a bare done is the shell's keyword to shellcheck
+                    # quoted: a bare done is the shell's keyword to shellcheck
                     echo "done" > "$run/apply.status"
                 elif [ "$(readlink -f /run/current-system)" != "$before" ]; then
                     echo warning > "$run/apply.status"
@@ -147,7 +147,7 @@ let
                 fi
             }
 
-            # However it ends: the unit's status never stays at running (Preferences would wait
+            # however it ends: the unit's status never stays at running (preferences would wait
             # for it until a restart), and a failed change leaves no file of the system changed.
             ended() {
                 local status=$?
@@ -169,7 +169,7 @@ let
             }
             trap ended EXIT
 
-            # Starts a change in nihil-apply.service, where Preferences follows it ($run/apply.*).
+            # starts a change in nihil-apply.service, where preferences follows it ($run/apply.*).
             in_unit() {
                 local kind=$1
                 shift
@@ -184,8 +184,8 @@ let
                 fi
             }
 
-            # A terminal follows the change it started, to its end: closed or interrupted halfway, it
-            # stops following, and the unit goes on. It answers as the change ended.
+            # a terminal follows the change it started, to its end: closed or interrupted halfway, it
+            # stops following, and the unit goes on. it answers as the change ended.
             follow() {
                 local pid
                 exec 9>&-
@@ -202,7 +202,7 @@ let
                 [ "$(cat "$run/apply.status" 2> /dev/null)" = "done" ]
             }
 
-            # The change itself, in the unit: its output goes to the log Preferences reads, and it
+            # the change itself, in the unit: its output goes to the log preferences reads, and it
             # takes the lock over.
             unit_start() {
                 unit=1
@@ -220,14 +220,14 @@ let
                 fi
             }
 
-            # Who turned nihil dev on: the checkout is read as them, never as root.
+            # who turned nihil dev on: the checkout is read as them, never as root.
             dev_owner() {
                 local who
                 who=$(sed -n 2p "$dev" 2> /dev/null || true)
                 echo "''${who:-${config.nihil.user.name}}"
             }
 
-            # A copy of the checkout, read as its owner and written as root's: a link in it can't
+            # a copy of the checkout, read as its owner and written as root's: a link in it can't
             # bring root's files into the store, and nobody else edits the copy while it's built.
             snapshot() {
                 rm -rf "$tree.new" &&
@@ -255,7 +255,7 @@ let
                 nixos-rebuild switch --flake "$flake#''${host:-$(hostname)}" "''${override[@]}" "$@" 9>&-
             }
 
-            # FILE as whoever asked through sudo: root doesn't follow their links to its own files.
+            # file as whoever asked through sudo: root doesn't follow their links to its own files.
             usage() {
                 echo "Usage: nihil rebuild | update [--unit] | check [--json] | settings | version | dev [path|off] | apply FILE | welcome | watch"
                 echo "       nihil generations [--json] | changes N | boot N | switch N [--unit] | clean DAYS [--unit]"
@@ -270,7 +270,7 @@ let
                 fi
             }
 
-            # Whether FILE is settings this machine takes; why not, on stderr.
+            # whether file is settings this machine takes; why not, on stderr.
             valid() {
                 local current problem key n=0
                 local -a keys
@@ -308,7 +308,7 @@ let
                 done
             }
 
-            # The latest NIHIL, leaving nihil dev for it. If it fails and the system stays as it
+            # the latest nihil, leaving nihil dev for it. if it fails and the system stays as it
             # was, flake.lock and nihil dev go back: the next apply builds what runs, not this.
             update_nihil() {
                 local old new
@@ -338,7 +338,7 @@ let
                 GIT_TERMINAL_PROMPT=0 timeout 20 git ls-remote "$@" 2> /dev/null
             }
 
-            # GitHub's API, with GH_TOKEN or GITHUB_TOKEN if there's one: its body, then its status.
+            # github's api, with gh_token or github_token if there's one: its body, then its status.
             github() {
                 local token=''${GH_TOKEN:-''${GITHUB_TOKEN:-}}
                 {
@@ -349,8 +349,8 @@ let
                 } | curl -sL --max-time 15 -H @- -w '\n%{http_code}' "$1" 2> /dev/null || true
             }
 
-            # The branch's head from git, which the API's 60 requests an hour for each address don't
-            # count; the API only once it has moved, to say what's new.
+            # the branch's head from git, which the api's 60 requests an hour for each address don't
+            # count; the api only once it has moved, to say what's new.
             check() {
                 local node rev owner repo ref url reached refs head response code body found from
                 node=$(jq -c '.nodes.nihil // {}' "$flake/flake.lock" 2> /dev/null || echo '{}')
@@ -397,8 +397,8 @@ let
                     echo "$found"
                     return
                 fi
-                # No common ancestor: the branch was rewritten. Past the API's limit, or any other answer,
-                # GitHub is there and has something new, how much unknown.
+                # no common ancestor: the branch was rewritten. past the api's limit, or any other answer,
+                # github is there and has something new, how much unknown.
                 found=behind
                 if [ "$code" = 404 ] && jq -e '.message | test("no common ancestor"; "i")' <<< "$body" > /dev/null 2>&1; then
                     found=diverged
@@ -579,7 +579,7 @@ let
                 settings)
                     shift
                     if [ "$#" = 0 ]; then
-                        # Edited in a copy, as whoever runs it: settings.json changes once the copy
+                        # edited in a copy, as whoever runs it: settings.json changes once the copy
                         # is valid, and goes back if the rebuild that applies it fails.
                         draft=$(mktemp --suffix=.json)
                         temporary+=("$draft")
@@ -649,7 +649,7 @@ let
                     begin
                     keep "$dev" dev
                     mkdir -p "$(dirname "$dev")"
-                    # The checkout, and who turned it on: rebuilds read it as them.
+                    # the checkout, and who turned it on: rebuilds read it as them.
                     printf '%s\n%s\n' "$from" "''${SUDO_USER:-root}" > "$dev"
                     chmod 0644 "$dev"
                     rebuild "$@"
@@ -771,7 +771,7 @@ let
                     update_nihil
                     ;;
                 passwd)
-                    # Preferences' own: the password of the user who ran sudo, and of nobody else. The
+                    # preferences' own: the password of the user who ran sudo, and of nobody else. the
                     # new one comes in a file of that user's, which goes once read; on stdin, after
                     # the current one, sudo would take it for a second try.
                     if [ "$(id -u)" != 0 ]; then
@@ -795,7 +795,7 @@ let
                 watch)
                     shift
                     if ! command -v nihil-watch > /dev/null; then
-                        # The way there as Preferences names it, in the system's language.
+                        # the way there as preferences names it, in the system's language.
                         echo ${lib.escapeShellArg "The deck is off: ${config.nihil.strings.cfgTitle}, ${config.nihil.strings.cfgDevices}, ${config.nihil.strings.deckUse} (nihil.deck.enable)."} >&2
                         exit 1
                     fi

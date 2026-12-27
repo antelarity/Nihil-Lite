@@ -15,7 +15,7 @@ Scope {
     required property ShellScreen modelData
 
     readonly property string output: modelData.name
-    // The screens named for it; with none of them connected (a closed laptop on a dock that names
+    // the screens named for it; with none of them connected (a closed laptop on a dock that names
     // its ports another way), the first one, rather than no bar anywhere.
     readonly property bool anyBar: Quickshell.screens.some(s => Config.barOutputs.indexOf(s.name) >= 0)
     readonly property bool hasBar: Config.barOutputs.indexOf(output) >= 0
@@ -23,8 +23,8 @@ Scope {
     readonly property int inset: hasBar ? Tokens.barWidth : Tokens.frameThickness
     readonly property int edge: Tokens.frameThickness
 
-    // A screen unplugged with a drawer open takes it along: left as it was, the other screens'
-    // hot edges, which wait for no drawer to be open, and Nilo's peek would stay shut.
+    // a screen unplugged with a drawer open takes it along: left as it was, the other screens'
+    // hot edges, which wait for no drawer to be open, and nilo's peek would stay shut.
     Component.onDestruction: if (Drawers.screen === root.output) Drawers.close()
 
     Exclusions {
@@ -43,9 +43,9 @@ Scope {
 
         WlrLayershell.layer: WlrLayer.Top
         WlrLayershell.namespace: "nihil-frame"
-        // OnDemand, not Exclusive: Hyprland drops every focus grab when a layer turns exclusive.
-        // A drawer the pointer opened, launcher included, takes no keys: with the pointer left at
-        // an edge, what's typed into a window would go to it. A click on it, or its keys, do.
+        // ondemand, not exclusive: hyprland drops every focus grab when a layer turns exclusive.
+        // a drawer the pointer opened, launcher included, takes no keys: with the pointer left at
+        // an edge, what's typed into a window would go to it. a click on it, or its keys, do.
         WlrLayershell.keyboardFocus: ((launcherOpen || panelOpen || dashOpen) && !Drawers.byHover) || wallOpen || ovOpen || clipKeys
             ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
 
@@ -68,7 +68,7 @@ Scope {
         readonly property bool ovOpen: Drawers.isOpen("overview", root.output)
         readonly property bool clipKeys: clipOpen && Clipboard.keyboard
         readonly property bool osdOpen: Osd.shown && Osd.screen === root.output && !panelOpen
-        // Preferences on this screen: the one it was asked on, or the first if that one has gone.
+        // preferences on this screen: the one it was asked on, or the first if that one has gone.
         readonly property bool prefsOpen: Machine.shown && (Machine.screen === root.output
             || (Quickshell.screens.every(s => s.name !== Machine.screen) && Quickshell.screens[0] === root.modelData))
 
@@ -80,7 +80,7 @@ Scope {
         property real ovP: ovOpen ? 1 : 0
         property real osdP: osdOpen ? 1 : 0
         property real prefsP: prefsOpen ? 1 : 0
-        // How much of the scrim is over what's behind the frame: the launcher's or Preferences'.
+        // how much of the scrim is over what's behind the frame: the launcher's or preferences'.
         readonly property real veil: Math.max(launcherP, prefsP)
 
         Behavior on dashP { NumberAnimation { duration: Tokens.animDrawer; easing.type: Easing.OutCubic } }
@@ -255,7 +255,7 @@ Scope {
                         anchors.bottom: parent.bottom
                         active: win.dashOpen
                         opacity: win.reveal(win.dashP)
-                        // Closed, a drawer is out of Tab's way: what's typed can't land in a field nobody sees.
+                        // closed, a drawer is out of tab's way: what's typed can't land in a field nobody sees.
                         visible: win.dashOpen || win.dashP > 0
                         enabled: win.dashOpen
                     }
@@ -516,7 +516,7 @@ Scope {
                 }
             }
 
-            // In the corner as a window sits there: its gap from the frame, its corners concentric.
+            // in the corner as a window sits there: its gap from the frame, its corners concentric.
             Popups {
                 id: popups
                 anchors.top: parent.top

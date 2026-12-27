@@ -20,7 +20,7 @@ Item {
     ]
     readonly property var current: pages.find(page => page.name === Machine.page) ?? pages[0]
 
-    // Up and down go through the pages, from the list or from nowhere in particular; a control
+    // up and down go through the pages, from the list or from nowhere in particular; a control
     // with the focus keeps its arrows.
     function turn(by: int): void {
         const at = pages.indexOf(current);
@@ -86,7 +86,7 @@ Item {
         }
     }
 
-    // Its middle on the line of the logo's and the title's, 43 from the top.
+    // its middle on the line of the logo's and the title's, 43 from the top.
     CircleButton {
         id: closer
         anchors.top: parent.top
@@ -98,7 +98,7 @@ Item {
         onClicked: Machine.hide()
     }
 
-    // The page and the bar end where the close button's column starts, the rows' lines with the
+    // the page and the bar end where the close button's column starts, the rows' lines with the
     // bar's, so what scrolls never goes under the button; the line beside it is in that column.
     Loader {
         id: sheet

@@ -1,9 +1,9 @@
 .pragma library
 
-// What nmcli -t prints, read. Names and SSIDs are anyone's to choose (an access point's, whoever
+// what nmcli -t prints, read. names and ssids are anyone's to choose (an access point's, whoever
 // set it up), so nothing here takes a separator for granted inside one.
 
-// One line's fields: split at a colon, where \: and \\ are a colon and a backslash.
+// one line's fields: split at a colon, where \: and \\ are a colon and a backslash.
 function fields(line) {
     const out = [];
     let cur = "";
@@ -24,8 +24,8 @@ function fields(line) {
     return out;
 }
 
-// Several commands' output in one, each after a line that says only `mark`: the lines of each,
-// or null if a mark is missing. Only the first count - 1 split it, so the last command's, the
+// several commands' output in one, each after a line that says only `mark`: the lines of each,
+// or null if a mark is missing. only the first count - 1 split it, so the last command's, the
 // one that names things, can hold any line at all.
 function sections(text, mark, count) {
     const out = [[]];
@@ -38,7 +38,7 @@ function sections(text, mark, count) {
     return out.length === count ? out : null;
 }
 
-// `-f WIFI general`, `-f IN-USE,SIGNAL device wifi list` and `-f TYPE,STATE,CON-UUID,CONNECTION
+// `-f WIFI general`, `-f IN-USE,SIGNAL device wifi list` and `-f type,state,con-uuid,connection
 // device`, in that order, the names last.
 function status(text, mark) {
     const parts = sections(text, mark, 3);
@@ -64,7 +64,7 @@ function status(text, mark) {
     return out;
 }
 
-// `-f TYPE,UUID,TIMESTAMP,NAME connection show`: the Wi-Fi profiles, and when each last connected.
+// `-f TYPE,UUID,TIMESTAMP,NAME connection show`: the wi-fi profiles, and when each last connected.
 function profiles(text) {
     const out = [];
     for (const line of String(text).split("\n")) {
@@ -75,8 +75,8 @@ function profiles(text) {
     return out;
 }
 
-// A «UUID:SSID» line for each profile asked about (`-g 802-11-wireless.ssid`, escaped as -t is).
-// Any other line is the rest of an SSID with a line break in it, which stops at the break; a
+// a "uuid:ssid" line for each profile asked about (`-g 802-11-wireless.ssid`, escaped as -t is).
+// any other line is the rest of an ssid with a line break in it, which stops at the break; a
 // profile with no line, gone meanwhile, has none.
 function ssids(text, asked) {
     const out = {};
@@ -94,7 +94,7 @@ function ssids(text, asked) {
     return out;
 }
 
-// Each SSID's profile: the one last used, where there are several (one made again, «Casa 1»).
+// each ssid's profile: the one last used, where there are several (one made again, "home 1").
 function savedBySsid(profiles, ssidOf) {
     const out = Object.create(null);
     for (const profile of profiles) {
@@ -107,7 +107,7 @@ function savedBySsid(profiles, ssidOf) {
     return out;
 }
 
-// `-f IN-USE,SIGNAL,SECURITY,SSID device wifi list`: one network per SSID, the one in use or else
+// `-f IN-USE,SIGNAL,SECURITY,SSID device wifi list`: one network per ssid, the one in use or else
 // the strongest; the connected one first, then the saved ones, then by signal.
 function networks(text, saved) {
     const bySsid = Object.create(null);
@@ -136,9 +136,9 @@ function networks(text, saved) {
         .sort((a, b) => (b.active - a.active) || (b.saved - a.saved) || (b.signal - a.signal));
 }
 
-// The network Nilo was asked to join: the one with that name, spaces, dashes, underscores and
-// case aside, or else the only one that holds it or that it holds. The saved ones first
-// (`saved`: a profile's name or its SSID, to its UUID), then those in range (`seen`: SSID, to
+// the network nilo was asked to join: the one with that name, spaces, dashes, underscores and
+// case aside, or else the only one that holds it or that it holds. the saved ones first
+// (`saved`: a profile's name or its ssid, to its uuid), then those in range (`seen`: ssid, to
 // whether it asks for a password).
 function pick(name, saved, seen) {
     const flat = t => String(t ?? "").toLowerCase().replace(/[\s_-]+/g, "");

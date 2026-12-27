@@ -1,8 +1,8 @@
 # fonts.nix by poligle
 
-# Doto, Space Grotesk and Space Mono, from google/fonts at the revision nixpkgs' google-fonts
-# uses. That package isn't in the binary cache, so building it fetched the whole repository,
-# gigabytes, for 1 MB of fonts: these are the six files, and nothing else.
+# doto, space grotesk and space mono, from google/fonts at the revision nixpkgs' google-fonts
+# uses. that package isn't in the binary cache, so building it fetched the whole repository,
+# gigabytes, for 1 mb of fonts: these are the six files, and nothing else.
 { pkgs }:
 let
     rev = "5174b3333331c966c38f4355d50b03ca1c1df2f9";

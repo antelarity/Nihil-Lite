@@ -25,7 +25,7 @@ def flat(out, cx, cy, hx, hy, r, scale, fill, line):
 
 
 def column(width, scale, wide, ramp, darkness):
-    # How dark the login screen's column makes each x: black at most `darkness` across `wide` px
+    # how dark the login screen's column makes each x: black at most `darkness` across `wide` px
     # in the middle, fading out over a `ramp` of that width at either side, as its gradient does.
     x = (np.arange(width, dtype=np.float32) + 0.5 - width / 2) / scale
     return np.clip((wide / 2 - np.abs(x)) / (wide * ramp), 0, 1) * darkness

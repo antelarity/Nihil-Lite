@@ -4,7 +4,7 @@ import qs.theme
 import qs.config
 import qs.services
 
-// The interface in use, and what comes in and goes out: the Dashboard's and the desktop's. The
+// the interface in use, and what comes in and goes out: the dashboard's and the desktop's. the
 // rates keep their width; the interface's name gives way.
 RowLayout {
     Layout.fillWidth: true

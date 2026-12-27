@@ -137,7 +137,7 @@ Singleton {
         onLoaded: root.parse(text())
     }
 
-    // The deck's boards, read here at once: see syncFile.
+    // the deck's boards, read here at once: see syncfile.
     FileView {
         id: incoming
         blockLoading: true
@@ -168,7 +168,7 @@ Singleton {
             try { board = JSON.parse(json); } catch (e) { return ""; }
             return JSON.stringify(root.sync(board));
         }
-        // The deck's board, from a file of this user's: as an argument it couldn't pass 128 KiB.
+        // the deck's board, from a file of this user's: as an argument it couldn't pass 128 kib.
         function syncFile(path: string): string {
             const runtime = Quickshell.env("XDG_RUNTIME_DIR") ?? "";
             if (runtime === "" || !path.startsWith(runtime + "/nihil-deck-tasks-") || path.includes("/../")) return "";

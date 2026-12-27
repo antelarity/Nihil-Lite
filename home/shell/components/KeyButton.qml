@@ -6,7 +6,7 @@ Surface {
 
     property string text: ""
     property bool accent: false
-    // Armed: a second click does it. Ringed in red then, and never at rest.
+    // armed: a second click does it. ringed in red then, and never at rest.
     property bool danger: false
 
     signal clicked()

@@ -10,23 +10,23 @@ Singleton {
     id: root
 
     property bool wifiEnabled: true
-    property string ssid: ""        // the active Wi-Fi connection's name
+    property string ssid: ""        // the active wi-fi connection's name
     property string wifiUuid: ""    // and its profile's
     property int strength: 0
     property string ethernet: ""    // the active wired connection's name
     property var networks: []
     property bool scanning: false
-    property string pending: ""     // SSID being connected
-    property string askPassword: "" // SSID waiting for a password
+    property string pending: ""     // ssid being connected
+    property string askPassword: "" // ssid waiting for a password
     property string error: ""
-    // What has the networks in view (a panel on each screen, Preferences): while anything does,
-    // they're scanned and the state read more often. Each says so for itself, so one closing
+    // what has the networks in view (a panel on each screen, preferences): while anything does,
+    // they're scanned and the state read more often. each says so for itself, so one closing
     // doesn't stop what another still shows.
     property var watchers: []
     readonly property bool watch: watchers.length > 0
 
-    // The Wi-Fi profiles, and the network each one is for, looked up once a profile: its name
-    // needn't be its network's (nm-connection-editor's are «Wi-Fi connection 1»).
+    // the wi-fi profiles, and the network each one is for, looked up once a profile: its name
+    // needn't be its network's (nm-connection-editor's are "wi-fi connection 1").
     property var profiles: []
     property var ssidOf: ({})
 
@@ -42,9 +42,9 @@ Singleton {
         if (!status.running) status.running = true;
     }
 
-    // A scan asked for while one runs comes after it, once however often it was asked: what
-    // asked may know of something newer (a network just joined, Wi-Fi just turned on for Nilo).
-    // What waits for one is told when it's read.
+    // a scan asked for while one runs comes after it, once however often it was asked: what
+    // asked may know of something newer (a network just joined, wi-fi just turned on for nilo).
+    // what waits for one is told when it's read.
     property var scanWaiting: []
     property var scanNext: []
     property bool scanAgain: false
@@ -79,7 +79,7 @@ Singleton {
         if (!rescanning.running) rescanning.running = true;
     }
 
-    // Shown at once; the last click is the one that counts, and the state read while it's
+    // shown at once; the last click is the one that counts, and the state read while it's
     // being changed doesn't show the old one back.
     function setWifi(on: bool): void {
         root.wifiEnabled = on;
@@ -87,7 +87,7 @@ Singleton {
         if (!radio.running) radio.send();
     }
 
-    // The body is markup, as the notification spec has it: an SSID is shown as written.
+    // the body is markup, as the notification spec has it: an ssid is shown as written.
     function notify(text: string): void {
         Quickshell.execDetached([Config.cmd.notifySend, "-a", "NIHIL", "-u", "low", "--", "Wi-Fi",
             text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")]);
@@ -115,7 +115,7 @@ Singleton {
 
     function connect(net, password: string): void {
         root.error = "";
-        // One saved already (eduroam, set up once in the editor) connects as any other.
+        // one saved already (eduroam, set up once in the editor) connects as any other.
         if (net.enterprise && !net.saved) {
             root.notify(Lang.enterpriseHint.arg(net.ssid));
             root.editor();
@@ -123,9 +123,9 @@ Singleton {
         }
         const nm = Config.cmd.nmcli;
         const done = code => root.finish(net, code);
-        // The key goes through stdin, and from there only through sh's own printf: a command's
+        // the key goes through stdin, and from there only through sh's own printf: a command's
         // arguments are there for any process to read in /proc while nmcli waits for the network.
-        // A saved one is brought up by its profile, the one that's for this network, whatever
+        // a saved one is brought up by its profile, the one that's for this network, whatever
         // it's called.
         if (net.saved && !password) {
             root.run([nm, "connection", "up", "uuid", net.uuid], done, "", net.ssid);
@@ -135,7 +135,7 @@ Singleton {
         } else if (!net.secure) {
             root.run([nm, "device", "wifi", "connect", net.ssid], done, "", net.ssid);
         } else if (password) {
-            // A key that doesn't work leaves the profile it was saved in, made by this attempt;
+            // a key that doesn't work leaves the profile it was saved in, made by this attempt;
             // that one goes, and only that one: another might have this network's name.
             root.run([Config.cmd.sh, "-c", 'IFS= read -r key; before=$("$1" -t -f UUID connection show)\n'
                       + 'printf "%s\\n" "$key" | "$1" --ask device wifi connect "$2" && exit 0\n'
@@ -179,7 +179,7 @@ Singleton {
             return;
         const name = root.joining.name;
         root.wifiEnabled = true;
-        // What Nilo may call a saved one: its profile's name, or its network's.
+        // what nilo may call a saved one: its profile's name, or its network's.
         const saved = Object.create(null);
         for (const profile of root.profiles)
             saved[profile.name] = profile.uuid;
@@ -206,7 +206,7 @@ Singleton {
         }
     }
 
-    // One connection command at a time. One asked for while another runs waits, and only the
+    // one connection command at a time. one asked for while another runs waits, and only the
     // latest: the network clicked last is the one wanted, and the outcome of what it replaces
     // isn't told.
     property var afterAction: null
@@ -282,7 +282,7 @@ Singleton {
         onExited: root.scan()
     }
 
-    // Wi-Fi on, and the card ready for it, before the networks are read for Nilo.
+    // wi-fi on, and the card ready for it, before the networks are read for nilo.
     Process {
         id: looking
         command: [Config.cmd.sh, "-c", `nm=$1
@@ -310,7 +310,7 @@ done`, "sh", Config.cmd.nmcli]
         onTriggered: if (root.joining) root.joined({ ok: false, error: "Wi-Fi did not answer" })
     }
 
-    // Each command on its own, or the names last: an SSID or a profile's name can hold whatever
+    // each command on its own, or the names last: an ssid or a profile's name can hold whatever
     // would separate two outputs.
     Process {
         id: status
@@ -381,8 +381,8 @@ done`, "sh", Config.cmd.nmcli]
         }
     }
 
-    // NetworkManager tells of every change, so the state is read then, and once a minute besides,
-    // not every few seconds whether anything changed or not. Its lines aren't read: they're in
+    // networkmanager tells of every change, so the state is read then, and once a minute besides,
+    // not every few seconds whether anything changed or not. its lines aren't read: they're in
     // the user's language, and any of them means a change.
     Process {
         id: monitor
@@ -408,7 +408,7 @@ done`, "sh", Config.cmd.nmcli]
         onTriggered: monitor.running = true
     }
 
-    // The signal has no event: while the networks are in view, it's read every few seconds.
+    // the signal has no event: while the networks are in view, it's read every few seconds.
     Timer {
         interval: root.watch ? 2500 : 60000
         running: true

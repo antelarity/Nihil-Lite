@@ -11,7 +11,7 @@ Item {
     property bool active: false
     property string before: ""
     property int index: 0
-    // Chosen with Enter or a click: closed any other way (Esc, a click outside, another drawer),
+    // chosen with enter or a click: closed any other way (esc, a click outside, another drawer),
     // the wallpaper goes back to the one it was.
     property bool kept: false
     readonly property var names: Machine.wallpapers
@@ -19,10 +19,10 @@ Item {
     readonly property real small: 0.86
     readonly property real gap: 14
 
-    // The chosen card whole and the rest smaller, the gaps between them and the drawer's sides.
+    // the chosen card whole and the rest smaller, the gaps between them and the drawer's sides.
     implicitWidth: names.length === 0 ? 460 : Math.max(0, names.length - 1) * (Math.round(cardW * small) + gap) + cardW + 2 * Tokens.drawerPadding
 
-    // Shown once the arrows rest a moment: a key held down doesn't start a set for every step.
+    // shown once the arrows rest a moment: a key held down doesn't start a set for every step.
     function show(i: int): void {
         if (names.length === 0)
             return;
@@ -53,7 +53,7 @@ Item {
         }
     }
 
-    // Its key held: each press the next, with Shift the one before; let go, the one reached stays.
+    // its key held: each press the next, with shift the one before; let go, the one reached stays.
     Connections {
         target: Switcher.wallpapers
         function onStepped(delta: int): void {
@@ -124,7 +124,7 @@ Item {
         currentIndex: root.index
         highlightMoveDuration: Tokens.animFast
         boundsBehavior: Flickable.StopAtBounds
-        // However many there are, the chosen one in the middle, where it can be; with too few to
+        // however many there are, the chosen one in the middle, where it can be; with too few to
         // fill the drawer, all of them.
         highlightRangeMode: ListView.ApplyRange
         preferredHighlightBegin: (width - root.cardW) / 2
@@ -138,7 +138,7 @@ Item {
             required property int index
 
             readonly property bool chosen: card.index === root.index
-            // The chosen one as it is, the rest smaller: the card itself, not a picture of it, so
+            // the chosen one as it is, the rest smaller: the card itself, not a picture of it, so
             // the gaps stay as they are and its name and its line keep their size.
             property real fraction: chosen ? 1 : root.small
 
@@ -152,7 +152,7 @@ Item {
             border.width: chosen ? 2 : 1
             border.color: chosen ? Tokens.ink : area.containsMouse ? Tokens.muted : Tokens.line
 
-            // Rounded with the card, inside its line.
+            // rounded with the card, inside its line.
             ClippingRectangle {
                 anchors.fill: parent
                 anchors.margins: 3

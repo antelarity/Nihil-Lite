@@ -5,7 +5,7 @@ import qs.config
 import qs.services
 import qs.components
 
-// Every app, and whether the launcher shows it.
+// every app, and whether the launcher shows it.
 Flickable {
     id: page
 

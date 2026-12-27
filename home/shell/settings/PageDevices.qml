@@ -11,8 +11,8 @@ Flickable {
 
     readonly property bool wanted: Machine.get("deck.enable", false)
 
-    // Forgetting a device takes a second click within 3 s, as on the task board: to come back, it
-    // has to pair again, with the QR.
+    // forgetting a device takes a second click within 3 s, as on the task board: to come back, it
+    // has to pair again, with the qr.
     property string armed: ""
 
     function confirmed(what: string): bool {
@@ -56,7 +56,7 @@ Flickable {
             }
         }
 
-        // Away from any network: the computer announces itself over Bluetooth LE while the deck runs.
+        // away from any network: the computer announces itself over bluetooth le while the deck runs.
         Setting {
             visible: page.wanted
             title: Lang.deckBluetooth
@@ -178,7 +178,7 @@ Flickable {
                     text: device.modelData.name
                 }
 
-                // It came last over Bluetooth, with no network in common.
+                // it came last over bluetooth, with no network in common.
                 Ico {
                     id: air
                     visible: device.modelData.bluetooth === true
@@ -190,7 +190,7 @@ Flickable {
                     color: Tokens.muted
                 }
 
-                // When it was last seen; in its last month unused, the day the deck forgets it.
+                // when it was last seen; in its last month unused, the day the deck forgets it.
                 Label {
                     id: seen
                     readonly property real expires: device.modelData.expires ?? 0

@@ -19,12 +19,12 @@ Singleton {
     signal lit(string what)
     signal sent(var item)
 
-    // Each takes an optional done(result), called with what the deck answered ({ ok, … } or { error }).
+    // each takes an optional done(result), called with what the deck answered ({ ok, ... } or { error }).
     function send(source: string, done: var): void {
         root.run(["send"].concat(source !== "" ? [source] : []), done);
     }
 
-    // Through stdin: an argument can't pass 128 KiB, and anyone could read it in /proc.
+    // through stdin: an argument can't pass 128 kib, and anyone could read it in /proc.
     function sendText(value: string, done: var): void {
         if (value !== "")
             root.run(["text", "-"], done, value);
@@ -61,7 +61,7 @@ Singleton {
         return mine !== "" && path.startsWith(mine + "/") ? "~" + path.slice(mine.length) : path;
     }
 
-    // A body is markup, as the notification spec has it: a name a device chose is shown as written.
+    // a body is markup, as the notification spec has it: a name a device chose is shown as written.
     function notify(title: string, body: string, picture: string): void {
         const shown = body.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
         Quickshell.execDetached([Config.cmd.notifySend, "-a", "NIHIL"].concat(

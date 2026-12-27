@@ -21,7 +21,7 @@ Item {
         return Quickshell.iconPath(name, true) || Quickshell.iconPath("application-x-executable", true);
     }
 
-    // In grey through an effect; in colour as it is, with no layer, but while it turns.
+    // in grey through an effect; in colour as it is, with no layer, but while it turns.
     property real saturation: root.colored ? 0 : -1
 
     Behavior on saturation { NumberAnimation { id: fade; duration: Tokens.animNormal } }

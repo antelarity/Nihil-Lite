@@ -8,8 +8,8 @@ import qs.config
 Singleton {
     id: root
 
-    // Every app, and those the launcher shows: one hidden in Preferences is hidden from the deck,
-    // and from Nilo, too. Kept as ids in apps.json, with no rebuild.
+    // every app, and those the launcher shows: one hidden in preferences is hidden from the deck,
+    // and from nilo, too. kept as ids in apps.json, with no rebuild.
     readonly property var every: DesktopEntries.applications.values
         .filter(e => !e.noDisplay)
         .sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()))
@@ -49,7 +49,7 @@ Singleton {
             .map(x => x.e);
     }
 
-    // Apps start in a scope of their own (uwsm app), not inside the shell's service: they live on
+    // apps start in a scope of their own (uwsm app), not inside the shell's service: they live on
     // when the shell restarts, and the session closes them properly when it ends.
     function run(command: var): void {
         Quickshell.execDetached([Config.cmd.uwsm, "app", "--"].concat(command));
@@ -61,7 +61,7 @@ Singleton {
 
     function launch(e): void {
         if (e.runInTerminal) {
-            // In the folder the entry names (Path=), as uwsm does for any other from its .desktop.
+            // in the folder the entry names (path=), as uwsm does for any other from its .desktop.
             const command = e.command && e.command.length ? e.command : [Config.cmd.sh, "-c", e.execString];
             const line = [Config.cmd.uwsm, "app", "--", Config.cmd.terminal, "-e"].concat(command);
             Quickshell.execDetached(e.workingDirectory ? { command: line, workingDirectory: e.workingDirectory } : line);

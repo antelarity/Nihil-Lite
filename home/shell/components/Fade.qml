@@ -1,16 +1,16 @@
 import QtQuick
 import QtQuick.Effects
 
-// A layer's effect: what's in the layer thins out to nothing over its last pixels at the top or
+// a layer's effect: what's in the layer thins out to nothing over its last pixels at the top or
 // at the bottom, and what's behind it shows through there.
 MultiEffect {
     id: root
 
-    // How far in from each edge it fades: 0, not at all.
+    // how far in from each edge it fades: 0, not at all.
     property real atTop: 0
     property real atBottom: 0
 
-    // The mask's alpha, from 0 to 1, is how much shows, eased at both ends.
+    // the mask's alpha, from 0 to 1, is how much shows, eased at both ends.
     maskEnabled: true
     maskSource: mask
     maskThresholdMin: 0.5

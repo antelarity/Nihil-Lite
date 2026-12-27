@@ -1,10 +1,10 @@
 .pragma library
 
-// The page GitHub draws a profile's contribution calendar from (github.com/users/NAME/contributions):
-// a table with a cell a day, each with data-date="YYYY-MM-DD" and data-level from 0 to 4. Nothing else
+// the page github draws a profile's contribution calendar from (github.com/users/name/contributions):
+// a table with a cell a day, each with data-date="yyyy-mm-dd" and data-level from 0 to 4. nothing else
 // in it is counted on but the year's total, and a page without one still gives its days.
 
-// A GitHub login: letters, digits and single hyphens between them, up to 39.
+// a github login: letters, digits and single hyphens between them, up to 39.
 function valid(user) {
     return /^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$/.test(String(user ?? ""));
 }
@@ -27,7 +27,7 @@ function parse(html) {
     return { days: days, total: sum !== null ? Number(sum[1].replace(/\D/g, "")) : none ? 0 : -1 };
 }
 
-// Days as kept or read, only the well-formed ones, one a date, from the oldest.
+// days as kept or read, only the well-formed ones, one a date, from the oldest.
 function clean(days) {
     const byDate = {};
     for (const day of Array.isArray(days) ? days : []) {
@@ -46,9 +46,9 @@ function dateOf(n) {
     return new Date(n * 86400000).toISOString().slice(0, 10);
 }
 
-// The last `weeks` weeks to `today` (YYYY-MM-DD), a column a week beginning on `first` (0 Sunday,
-// 1 Monday…): weeks × 7 levels, column after column; 0 for a day not read, -1 for one after today.
-// Today is the later of the one given and the last read: GitHub's day can be ahead of this one.
+// the last `weeks` weeks to `today` (yyyy-mm-dd), a column a week beginning on `first` (0 sunday,
+// 1 monday...): weeks x 7 levels, column after column; 0 for a day not read, -1 for one after today.
+// today is the later of the one given and the last read: github's day can be ahead of this one.
 function grid(days, weeks, first, today) {
     const level = {};
     let last = dayNumber(today);
@@ -56,7 +56,7 @@ function grid(days, weeks, first, today) {
         level[day.date] = day.level;
         last = Math.max(last, dayNumber(day.date));
     }
-    const weekday = (last + 4) % 7;   // 1 January 1970 was a Thursday
+    const weekday = (last + 4) % 7;   // 1 january 1970 was a thursday
     const start = last - (weekday - first + 7) % 7 - (weeks - 1) * 7;
     const out = [];
     for (let n = start; n < start + weeks * 7; n++)

@@ -23,7 +23,7 @@ let
 		fi
 		dir="$pictures/${strings.screenshotsDir}"
 		mkdir -p "$dir"
-		# Two in the same second keep both: the second gets a number.
+		# two in the same second keep both: the second gets a number.
 		file="$dir/NIHIL_$(date '+%Y-%m-%d_%H.%M.%S')"
 		name="$file.png"
 		n=1
@@ -73,12 +73,12 @@ let
 		set -uo pipefail
 		run="''${XDG_RUNTIME_DIR:?}/nihil-record"
 		mkdir -p "$run"
-		# One at a time: two starts at once would leave two recorders on one file.
-		# What outlives this script (the recorder, wl-copy) closes 9, or the lock would outlive it too.
+		# one at a time: two starts at once would leave two recorders on one file.
+		# what outlives this script (the recorder, wl-copy) closes 9, or the lock would outlive it too.
 		exec 9> "$run/lock"
 		${pkgs.util-linux}/bin/flock 9
 
-		# Still the recorder: a PID that died and came back as another process isn't stopped.
+		# still the recorder: a pid that died and came back as another process isn't stopped.
 		recording() {
 			[ -f "$run/pid" ] && kill -0 "$(cat "$run/pid")" 2>/dev/null \
 				&& [ "$(cat "/proc/$(cat "$run/pid")/comm" 2>/dev/null)" = wf-recorder ]
@@ -121,7 +121,7 @@ let
 			fi
 		}
 
-		# What wf-recorder said stays in its log, in its own words; the notice says where.
+		# what wf-recorder said stays in its log, in its own words; the notice says where.
 		failed() {
 			local where="${strings.recordLog}"
 			${notify} -a NIHIL -- "${strings.recordFailed}" "''${where//%1/$run/log}" || true
@@ -180,7 +180,7 @@ let
 				${brightnessctl} -c backlight set "$step"- >/dev/null
 				;;
 		esac
-		# Without a backlight, nothing changed and there's nothing to show.
+		# without a backlight, nothing changed and there's nothing to show.
 		br="$(${brightnessctl} -m -c backlight 2>/dev/null | ${awk} -F, 'NR == 1 {gsub("%","",$4); print $4}')"
 		[ -n "$br" ] || exit 0
 		exec ${ipc} osd brightness "$br" >/dev/null 2>&1

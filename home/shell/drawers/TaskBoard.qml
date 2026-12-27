@@ -36,10 +36,10 @@ Item {
     property point dragAt: Qt.point(0, 0)
     property string editingId: ""
     property Item editor: null
-    // Deleting a card, or clearing the done, takes a second click within a few seconds: it goes
-    // to every device. «card:» and its id, or «clear».
+    // deleting a card, or clearing the done, takes a second click within a few seconds: it goes
+    // to every device. "card:" and its id, or "clear".
     property string armed: ""
-    // The card the keyboard was on, to go back to once it has moved or changed.
+    // the card the keyboard was on, to go back to once it has moved or changed.
     property string focusId: ""
 
     onActiveChanged: if (!active) {
@@ -68,7 +68,7 @@ Item {
         root.forceActiveFocus();
     }
 
-    // Moved by keyboard, the card keeps the focus in its new column.
+    // moved by keyboard, the card keeps the focus in its new column.
     function go(id: string, column: int): void {
         focusId = id;
         Tasks.move(id, column);
@@ -315,8 +315,8 @@ Item {
                             activeFocusOnTab: true
                             Accessible.role: Accessible.ListItem
                             Accessible.name: card.modelData.text
-                            // Space moves it on, as a click; Enter or F2 edits it; Delete, twice,
-                            // deletes it; Shift and an arrow take it to the column beside.
+                            // space moves it on, as a click; enter or f2 edits it; delete, twice,
+                            // deletes it; shift and an arrow take it to the column beside.
                             Keys.onPressed: event => {
                                 if (card.editing)
                                     return;
@@ -353,7 +353,7 @@ Item {
                                 enabled: !card.editing
                                 cursorShape: Qt.PointingHandCursor
                                 onClicked: Tasks.move(card.modelData.id, card.done ? 0 : card.modelData.column + 1)
-                                // Held, a touch takes it without moving it: its tools show, as under a pointer.
+                                // held, a touch takes it without moving it: its tools show, as under a pointer.
                                 onPressAndHold: card.forceActiveFocus()
                             }
 
@@ -452,8 +452,8 @@ Item {
                                     cursorPosition = length;
                                 }
 
-                                // Emptied, the card keeps its text and its Delete waits, armed, for
-                                // a second click or Delete: a card isn't deleted by clearing it.
+                                // emptied, the card keeps its text and its delete waits, armed, for
+                                // a second click or delete: a card isn't deleted by clearing it.
                                 function finish(): void {
                                     if (!card.editing) return;
                                     const id = card.modelData.id, typed = text;
@@ -469,8 +469,8 @@ Item {
                                     }
                                 }
 
-                                // Done by keyboard, the focus goes back to the card, so Escape and
-                                // Ctrl+V reach the Dashboard again instead of a hidden editor.
+                                // done by keyboard, the focus goes back to the card, so escape and
+                                // ctrl+v reach the dashboard again instead of a hidden editor.
                                 function leave(): void {
                                     root.focusId = card.modelData.id;
                                     finish();
@@ -483,7 +483,7 @@ Item {
                                 onActiveFocusChanged: if (!activeFocus) finish()
                             }
 
-                            // In the card's corner, 2 in from its edge and as much less round.
+                            // in the card's corner, 2 in from its edge and as much less round.
                             Rectangle {
                                 anchors.right: parent.right
                                 anchors.rightMargin: 2
@@ -514,7 +514,7 @@ Item {
 
                                             required property var modelData
 
-                                            // The card's own keys do what these do: Tab stays on the cards.
+                                            // the card's own keys do what these do: tab stays on the cards.
                                             activeFocusOnTab: false
                                             size: 28
                                             bare: true

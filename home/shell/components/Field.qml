@@ -20,11 +20,11 @@ Surface {
     function grab(): void { input.forceActiveFocus(); }
     function clear(): void { input.text = ""; }
 
-    // A password doesn't stay in a field nobody sees.
+    // a password doesn't stay in a field nobody sees.
     onVisibleChanged: if (!visible && root.password) clear()
 
-    // What it last sent, typed: its value coming back as that leaves the field as it is, cursor and
-    // all; any other value shows, the focus still in it or not (Discard, a choice beside it).
+    // what it last sent, typed: its value coming back as that leaves the field as it is, cursor and
+    // all; any other value shows, the focus still in it or not (discard, a choice beside it).
     property string typed: ""
     onValueChanged: {
         if (input.activeFocus && value === root.typed)
@@ -66,8 +66,8 @@ Surface {
         }
         onAccepted: root.accepted()
         onEditingFinished: root.finished()
-        // A window's Escape, as Preferences' that closes it, comes before the field's own keys:
-        // a field that catches Escape claims it first, and its cancel is what Escape does.
+        // a window's escape, as preferences' that closes it, comes before the field's own keys:
+        // a field that catches escape claims it first, and its cancel is what escape does.
         Keys.onShortcutOverride: event => event.accepted = root.catchEscape && event.key === Qt.Key_Escape
         Keys.onEscapePressed: event => {
             root.escaped();

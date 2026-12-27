@@ -1,7 +1,7 @@
 import QtQuick
 import qs.theme
 
-// Where the keyboard is: a line just outside the control that has the focus.
+// where the keyboard is: a line just outside the control that has the focus.
 Rectangle {
     property bool shown: parent ? parent.activeFocus : false
     property real round: 8

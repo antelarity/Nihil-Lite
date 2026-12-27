@@ -136,7 +136,7 @@ Flickable {
             onClicked: page.open(row.gen.number)
         }
 
-        // Made only while open: every generation has a row, and each its changes, its keys
+        // made only while open: every generation has a row, and each its changes, its keys
         // and two asks for a password, each a field of its own.
         Loader {
             id: details

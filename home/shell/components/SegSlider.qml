@@ -9,12 +9,12 @@ Item {
     property int segments: 24
     property color litColor: Tokens.ink
     property bool muted: false
-    // Its name for a screen reader.
+    // its name for a screen reader.
     property string label: ""
 
     signal moved(real value)
 
-    // A wheel's notch is 120; a touchpad or a fine wheel sends it in small parts, which add up
+    // a wheel's notch is 120; a touchpad or a fine wheel sends it in small parts, which add up
     // to the 5 % a notch moves.
     property real wheeled: 0
 
@@ -52,7 +52,7 @@ Item {
     readonly property real segWidth: (width - (segments - 1) * 3) / segments
     readonly property int lit: Math.round(Math.max(0, Math.min(1, value)) * segments)
 
-    // Plain segments, not shaders: each would be a shader of its own, 96 in the panel's
+    // plain segments, not shaders: each would be a shader of its own, 96 in the panel's
     // four sliders, for marks a few pixels wide.
     Repeater {
         model: root.segments

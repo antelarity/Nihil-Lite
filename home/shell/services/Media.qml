@@ -37,7 +37,7 @@ Singleton {
         }
     }
 
-    // A time of what plays, or dashes with nothing playing.
+    // a time of what plays, or dashes with nothing playing.
     function shown(seconds: real): string {
         return active ? clock(seconds) : "--:--";
     }

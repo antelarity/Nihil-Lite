@@ -10,14 +10,14 @@ Singleton {
     id: root
 
     readonly property bool active: Drawers.current === "dashboard"
-    // The processor, memory and temperature, for the Dashboard and the desktop's system card.
+    // the processor, memory and temperature, for the dashboard and the desktop's system card.
     readonly property bool measuring: active || Machine.widgets.indexOf("system") >= 0
-    // Read only while shown, by those or the desktop's network card.
+    // read only while shown, by those or the desktop's network card.
     readonly property bool shown: measuring || Machine.widgets.indexOf("network") >= 0
     property real cpu: 0            // 0..1
     property real mem: 0            // 0..1
-    property real temp: 0           // degrees C
-    // Whether temp is a reading: with no sensor found, or while another is looked for, it isn't.
+    property real temp: 0           // degrees c
+    // whether temp is a reading: with no sensor found, or while another is looked for, it isn't.
     readonly property bool tempKnown: root.tempPath !== "" && root.temp > 0
     property real disk: 0           // 0..1, of the system's filesystem, for the system card
     property string iface: ""
@@ -33,7 +33,7 @@ Singleton {
     property string tempSkip: ""
     property int tempMisses: 0
 
-    // As every size in NIHIL is written: powers of 1000, and the language's decimal mark.
+    // as every size in nihil is written: powers of 1000, and the language's decimal mark.
     function human(bytes: real): string {
         return Dates.bytes(bytes) + "/s";
     }
@@ -83,12 +83,12 @@ Singleton {
     onMeasuringChanged: {
         if (measuring && !tempPath && !findTemp.running)
             findTemp.running = true;
-        // Counted afresh on opening: from the last time, it would be the use over all the time between.
+        // counted afresh on opening: from the last time, it would be the use over all the time between.
         if (!measuring)
             lastCpu = null;
     }
 
-    // Hidden, nothing is read; shown again, the rates start over rather than spread what came in
+    // hidden, nothing is read; shown again, the rates start over rather than spread what came in
     // meanwhile over one second.
     onShownChanged: {
         if (shown)
@@ -101,7 +101,7 @@ Singleton {
         txHistory = [];
     }
 
-    // The way out can change with the network: read again then, rather than every few seconds.
+    // the way out can change with the network: read again then, rather than every few seconds.
     Connections {
         target: Network
         enabled: root.shown
@@ -180,7 +180,7 @@ Singleton {
         onTriggered: route.running = true
     }
 
-    // A disk fills slowly: once a minute.
+    // a disk fills slowly: once a minute.
     Process {
         id: diskUse
         command: [Config.cmd.df, "-kP", "/"]

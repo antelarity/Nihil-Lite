@@ -10,7 +10,7 @@ Singleton {
 
     property bool on: false
     property date since: new Date()
-    // Through a restart of the shell (applying settings restarts it), the screen stays on until
+    // through a restart of the shell (applying settings restarts it), the screen stays on until
     // it's turned off here; the next session starts without it.
     readonly property string file: Machine.runtimeDir !== "" ? Machine.runtimeDir + "/nihil-caffeine" : ""
 

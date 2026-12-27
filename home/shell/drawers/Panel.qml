@@ -17,7 +17,7 @@ Item {
     focus: active
     Keys.onEscapePressed: Drawers.close()
 
-    // A field that hides keeps the focus in Qt, and Escape with it: it goes back to the panel.
+    // a field that hides keeps the focus in qt, and escape with it: it goes back to the panel.
     onExpandedChanged: if (active && expanded !== "update") forceActiveFocus()
 
     Connections {
@@ -62,7 +62,7 @@ Item {
         updatePassword.clear();
     }
 
-    // Leaving the session, and clearing the notifications, take a second click within 3 s.
+    // leaving the session, and clearing the notifications, take a second click within 3 s.
     function confirmed(what: string): bool {
         if (armed === what) {
             armed = "";
@@ -93,7 +93,7 @@ Item {
         property real value: 0
         property bool muted: false
         property string label: ""
-        // What the glyph does when clicked; none, and it does nothing.
+        // what the glyph does when clicked; none, and it does nothing.
         property string glyphLabel: ""
 
         signal moved(real value)
@@ -133,7 +133,7 @@ Item {
         }
     }
 
-    // The session row stays out of it, at the foot, where notifications can't push it out of sight.
+    // the session row stays out of it, at the foot, where notifications can't push it out of sight.
     Flickable {
         id: flick
         anchors.top: parent.top
@@ -148,7 +148,7 @@ Item {
         clip: true
         boundsBehavior: Flickable.StopAtBounds
 
-        // The update section is the last thing in it, over the button that opens it: it comes into
+        // the update section is the last thing in it, over the button that opens it: it comes into
         // view as it opens and as its list comes in, until it's scrolled by hand.
         property bool following: false
         function toEnd(): void { contentY = Math.max(0, contentHeight + bottomMargin - height); }

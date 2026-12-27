@@ -13,7 +13,7 @@ Item {
     signal toggled()
     signal expand()
 
-    // Enter or Space switches it; Shift+Enter or the menu key opens what it holds, as the right
+    // enter or space switches it; shift+enter or the menu key opens what it holds, as the right
     // button does.
     function press(event: var): void {
         if (event.isAutoRepeat)

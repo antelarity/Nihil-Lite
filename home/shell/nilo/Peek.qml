@@ -72,7 +72,7 @@ Item {
 
             readonly property bool cut: answer.implicitHeight > root.maxAnswer
 
-            // Cut, it fades out over its last 48 pixels.
+            // cut, it fades out over its last 48 pixels.
             layer.enabled: answerBox.cut
             layer.effect: Fade {
                 atBottom: 48

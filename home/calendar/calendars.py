@@ -224,8 +224,8 @@ def occurrences(calendar, cal_id, first_day, last_day):
     """Each event between two days (the second left out), repeats unfolded, as the shell reads them,
     and those called off too, marked, for merged to take their older copies away."""
     calendar = tamed(calendar)
-    # A repeat is told from the others of its series by the start it was given, its RECURRENCE-ID;
-    # an event on its own is the same wherever a newer copy moves it, so its UID alone tells it.
+    # a repeat is told from the others of its series by the start it was given, its recurrence-id;
+    # an event on its own is the same wherever a newer copy moves it, so its uid alone tells it.
     repeating = {str(event.get("UID")) for event in calendar.walk("VEVENT")
                  if any(name in event for name in ("RRULE", "RDATE", "RECURRENCE-ID"))}
     out = []
@@ -251,7 +251,7 @@ def occurrences(calendar, cal_id, first_day, last_day):
             "allDay": all_day,
             "start": start,
             "end": max(start, end),
-            # Only to tell copies apart, and not kept.
+            # only to tell copies apart, and not kept.
             "_uid": uid,
             "_rid": (stamp(given.dt) if given is not None else start) if uid in repeating else None,
             "_seq": sequence(event),
@@ -327,9 +327,9 @@ def sync(today=None, reader=None):
         try:
             calendar = parse(reader(cal["url"]))
             read.append((cal, name_of(calendar, cal["url"]), occurrences(calendar, cal["id"], first_day, last_day)))
-        except Exception:  # noqa: BLE001 — a calendar that can't be read shows what it showed
+        except Exception:  # noqa: BLE001 - a calendar that can't be read shows what it showed
             read.append((cal, None, None))
-    # Kept with the list as it is now: one taken away while they were read leaves nothing behind.
+    # kept with the list as it is now: one taken away while they were read leaves nothing behind.
     with locked():
         still = {cal["id"] for cal in kept_calendars()}
         before = read_json(cache_path(), {})
@@ -364,10 +364,10 @@ def add(given, reader=None):
         return {"error": "fetch"}
     try:
         calendar = parse(data)
-    except Exception:  # noqa: BLE001 — anything that isn't a calendar
+    except Exception:  # noqa: BLE001 - anything that isn't a calendar
         return {"error": "calendar"}
     name = name_of(calendar, url)
-    # The list again, as it is once it's read: another add or a remove may have changed it meanwhile.
+    # the list again, as it is once it's read: another add or a remove may have changed it meanwhile.
     with locked():
         kept = kept_calendars()
         for cal in kept:

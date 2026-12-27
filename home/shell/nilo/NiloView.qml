@@ -95,7 +95,7 @@ Item {
         onTriggered: root.greeting = false
     }
 
-    // With a conversation going, a new one takes a second Ctrl+N or click within 3 s, as on the
+    // with a conversation going, a new one takes a second ctrl+n or click within 3 s, as on the
     // task board: the one going is gone with it.
     function renew(): void {
         if (Nilo.messages.count === 0 || armed === "new") {
@@ -133,7 +133,7 @@ Item {
                 Nilo.confirmAll = true;
                 return;
             }
-            // Armed with the card in view: it's what the second Enter approves.
+            // armed with the card in view: it's what the second enter approves.
             if (armed === Nilo.confirm.id) Nilo.answer(Nilo.confirm.id, true);
             else {
                 armed = Nilo.confirm.id;

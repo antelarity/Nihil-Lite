@@ -3,12 +3,12 @@ import QtQuick.Controls as QQC
 import qs.theme
 import qs.config
 
-// What a right click on a text field offers, in the shell's look rather than Qt's light one:
+// what a right click on a text field offers, in the shell's look rather than qt's light one:
 // undo, redo, cut, copy, paste and select all, those that can be done there and then.
 QQC.Menu {
     id: root
 
-    // The field it's for: a TextField or a TextArea.
+    // the field it's for: a textfield or a textarea.
     required property Item target
     readonly property bool hidden: (root.target.echoMode ?? TextInput.Normal) !== TextInput.Normal
     readonly property bool chosen: root.target.selectedText !== ""

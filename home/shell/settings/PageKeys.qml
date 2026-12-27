@@ -13,7 +13,7 @@ Flickable {
     readonly property var actions: order.filter(name => name in Config.bindDefaults && (name !== "nilo" || Config.nilo.enabled))
     readonly property var programs: Machine.get("programs", Config.programs)
     readonly property var modifiers: ["SUPER", "SHIFT", "CTRL", "ALT"]
-    // The keys a bind takes, a laptop's own among them: XF86SelectiveScreenshot, the snipping key, is
+    // the keys a bind takes, a laptop's own among them: xf86selectivescreenshot, the snipping key, is
     // the snip's by default.
     readonly property var keyName: /^([A-Za-z0-9]|F([1-9]|1[0-9]|2[0-4])|Return|Space|Tab|Escape|BackSpace|Delete|Insert|Home|End|Prior|Next|Page_Up|Page_Down|Left|Right|Up|Down|Menu|Pause|PRINT|Print|comma|period|slash|minus|equal|semicolon|apostrophe|grave|backslash|bracketleft|bracketright|Super_L|Super_R|XF86[A-Za-z0-9]+|KP_[A-Za-z0-9]+)$/
 
@@ -53,7 +53,7 @@ Flickable {
 
     function owner(combo: string): string {
         const wanted = normal(combo);
-        // Shift with the screenshot's key, or the snip's, records: Hyprland has those already.
+        // shift with the screenshot's key, or the snip's, records: hyprland has those already.
         for (const name of ["screenshot", "snip"]) {
             const taken = keyOf(name);
             if ("action:" + name !== page.editing && taken && normal(taken).split("+").indexOf("SHIFT") < 0
@@ -114,7 +114,7 @@ Flickable {
             page.error = Lang.cfgKeyTaken.arg(other);
             return undefined;
         }
-        // The screenshot's key, and the snip's, record with Shift: that one has to be free too.
+        // the screenshot's key, and the snip's, record with shift: that one has to be free too.
         if ((page.editing === "action:screenshot" || page.editing === "action:snip") && page.mods.indexOf("SHIFT") < 0) {
             const shifted = owner("SHIFT + " + combo);
             if (shifted !== "") {
@@ -188,7 +188,7 @@ Flickable {
                 color: Tokens.muted
             }
 
-            // Wide enough for its examples: comma and Space are what's written, not , or a space.
+            // wide enough for its examples: comma and space are what's written, not , or a space.
             Field {
                 width: 310
                 placeholder: Lang.cfgKeyName
@@ -213,7 +213,7 @@ Flickable {
         property string entry: ""
         property string title: ""
         property var combo: null
-        // Made only while open: the page has a row for every action and program, and each editor
+        // made only while open: the page has a row for every action and program, and each editor
         // is fields and keys of their own.
         property Component editor: null
         readonly property bool open: page.editing === entry

@@ -40,14 +40,14 @@ Scope {
             onCleared: Machine.hide()
         }
 
-        // The welcome has its own way back (WelcomeView), and can't be hidden.
+        // the welcome has its own way back (welcomeview), and can't be hidden.
         Shortcut {
             sequence: "Escape"
             enabled: !Machine.welcoming
             onActivated: Machine.hide()
         }
 
-        // What it's over goes under the frame's scrim, as under the launcher's; a click there closes it.
+        // what it's over goes under the frame's scrim, as under the launcher's; a click there closes it.
         MouseArea {
             anchors.fill: parent
             onClicked: Machine.hide()
@@ -70,7 +70,7 @@ Scope {
                     anchors.fill: parent
                 }
 
-                // Hidden, Preferences keeps nothing: a password typed and left, or a pairing still
+                // hidden, preferences keeps nothing: a password typed and left, or a pairing still
                 // open, goes with it.
                 Loader {
                     anchors.fill: parent

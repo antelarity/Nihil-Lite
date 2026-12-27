@@ -19,8 +19,8 @@ let
         maximize = "SUPER + F";
         fullscreen = "SUPER + SHIFT + F";
         special = "SUPER + Escape";
-        # Not a modifier as the key: SUPER + Control_L fired as CTRL went down, before any
-        # SUPER + CTRL + key, and took the window along.
+        # not a modifier as the key: super + control_l fired as ctrl went down, before any
+        # super + ctrl + key, and took the window along.
         toSpecial = "SUPER + SHIFT + Escape";
         nextWorkspace = "SUPER + Tab";
         overview = "SUPER + A";
@@ -36,7 +36,7 @@ let
 
     former = [ "terminal" "files" "browser" "notes" "code" "music" "pixels" ];
 
-    # The directions each gesture takes.
+    # the directions each gesture takes.
     ways = { workspaces = [ "left" "right" ]; close = [ "down" ]; launcher = [ "up" ]; maximize = [ "pinchin" "pinchout" ]; special = [ "up" "down" ]; };
 
     trim = text: let m = builtins.match "[[:space:]]*(.*[^[:space:]])[[:space:]]*" text; in if m == null then "" else lib.head m;
@@ -44,9 +44,9 @@ let
     heldKeys = [ "control_l" "control_r" "shift_l" "shift_r" "alt_l" "alt_r" ];
     split = combo: lib.filter (part: part != "") (map trim (lib.splitString "+" combo));
     valid = combo: let p = split combo; in p != [ ] && lib.all (part: lib.elem (lib.toUpper part) modifiers) (lib.init p);
-    # A modifier as the key fires as it goes down, ahead of every combination with it.
+    # a modifier as the key fires as it goes down, ahead of every combination with it.
     held = combo: let p = split combo; in p != [ ] && lib.elem (lib.toLower (lib.last p)) heldKeys;
-    # An action's text in theme/i18n.nix: launcher's is bindLauncher.
+    # an action's text in theme/i18n.nix: launcher's is bindlauncher.
     label = name: "bind" + lib.toUpper (lib.substring 0 1 name) + lib.substring 1 (lib.stringLength name) name;
     unlabelled = lib.filter (name: !(config.nihil.strings ? ${label name})) (builtins.attrNames keys);
 
@@ -134,7 +134,7 @@ in
             assertion = lib.all (name: gestures ? ${name}) (builtins.attrNames config.nihil.gestures);
             message = "nihil.gestures: unknown gesture; the gestures are ${lib.concatStringsSep ", " (builtins.attrNames gestures)}.";
         }
-        # Preferences shows each action by its text; one without would show its name.
+        # preferences shows each action by its text; one without would show its name.
         {
             assertion = unlabelled == [ ];
             message = "theme/i18n.nix: every action in modules/binds.nix needs its text; ${lib.concatStringsSep ", " (map label unlabelled)} isn't there.";

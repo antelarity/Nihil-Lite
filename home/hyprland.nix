@@ -16,7 +16,7 @@ let
 
 	bind = key: action: { _args = [ key (lua action) ]; };
 	bindWith = key: action: options: { _args = [ key (lua action) options ]; };
-	# JSON's string is Lua's too, for what binds.nix lets through: no control characters.
+	# json's string is lua's too, for what binds.nix lets through: no control characters.
 	exec = command: "hl.dsp.exec_cmd(${builtins.toJSON command})";
 	withSound = file: action: ''function() hl.exec_cmd("${playSound file}") hl.dispatch(${action}) end'';
 	focusWorkspace = workspace: ''hl.dsp.focus({ workspace = "${workspace}" })'';
@@ -57,7 +57,7 @@ let
 		(lib.filterAttrs (name: _: keys.${name} or null != null) actions)
 		++ lib.optional (keys.screenshot != null)
 			(bindWith (canonical keys.screenshot) (exec "nihil-shot screen") { locked = true; })
-		# Not while locked: the lock screen covers the area to choose, and it would wait until
+		# not while locked: the lock screen covers the area to choose, and it would wait until
 		# unlocked, to show up then.
 		++ lib.optional (keys.snip or null != null)
 			(bind (canonical keys.snip) (exec "nihil-shot region"))
@@ -69,13 +69,13 @@ let
 	parts = combo: lib.filter (part: part != "") (map trim (lib.splitString "+" combo));
 	modifier = part: let up = lib.toUpper part; in modifierAlias.${up} or up;
 	hasShift = combo: lib.elem "SHIFT" (map modifier (lib.init (parts combo)));
-	# Hyprland reads modifiers in capitals, before the key: as it takes them, whatever was written.
+	# hyprland reads modifiers in capitals, before the key: as it takes them, whatever was written.
 	canonical = combo: let p = parts combo; in lib.concatStringsSep " + " (map modifier (lib.init p) ++ [ (lib.last p) ]);
 	normal = combo: let p = parts combo; in
 		lib.concatStringsSep "+" (lib.sort (a: b: a < b) (map modifier (lib.init p)) ++ [ (lib.toUpper (lib.last p)) ]);
 	recordScreen = if keys.screenshot != null && !(hasShift keys.screenshot) then canonical "SHIFT + ${keys.screenshot}" else null;
 	recordRegion = if keys.snip or null != null && !(hasShift keys.snip) then canonical "SHIFT + ${keys.snip}" else null;
-	# Everything a key does, Nilo only when it is on: two on one key would both fire.
+	# everything a key does, nilo only when it is on: two on one key would both fire.
 	bound = lib.mapAttrsToList (name: combo: { inherit name combo; })
 			(lib.filterAttrs (name: combo: combo != null && (name != "nilo" || osConfig.nihil.nilo.enable)) keys)
 		++ lib.optional (recordScreen != null) { name = "recording the screen"; combo = recordScreen; }
@@ -122,7 +122,7 @@ let
 		++ map (key: { combo = withMods pasteMods key; name = "forget"; leave = false; }) [ "Delete" "BackSpace" ]
 		++ map (key: { combo = withMods pasteMods key; name = "paste"; leave = true; }) [ "Return" "KP_Enter" ]
 		++ [ { combo = withMods pasteMods "Escape"; name = "cancel"; leave = true; } ];
-	# Drawers gone through with their own key while its modifier is held, Shift going back, and
+	# drawers gone through with their own key while its modifier is held, shift going back, and
 	# chosen when it's let go: the workspaces and the wallpapers.
 	heldDrawer = name: let
 		combo = keys.${name} or null;
@@ -238,7 +238,7 @@ let
 	onEvent = event: handler: { _args = [ event (lua handler) ]; };
 	soundOn = event: file: onEvent event ''function() hl.exec_cmd("${playSound file}") end'';
 
-	# How far tiled windows are from a screen's top, right and bottom edges: the frame and the gap.
+	# how far tiled windows are from a screen's top, right and bottom edges: the frame and the gap.
 	inside = t.frame.thickness + t.windows.gapsOut;
 
 	floatingPanel = name: class:
@@ -247,11 +247,11 @@ let
 		match.class = class;
 		float = true;
 		size = "640 400";
-		# In the top right corner of any screen, inside the frame.
+		# in the top right corner of any screen, inside the frame.
 		move = "monitor_w-window_w-${toString inside} ${toString inside}";
 	};
 
-	# Hyprland's speed is in tenths of a second.
+	# hyprland's speed is in tenths of a second.
 	tenths = ms: ms / 100.0;
 
 	lidClose = ''
@@ -303,8 +303,8 @@ in
 {
 	stylix.targets.hyprland.enable = false;
 
-	# Units of the session, as the shell is: one that falls is started again. nm-applet answers
-	# NetworkManager when a network asks for what the shell doesn't (802.1X, a VPN).
+	# units of the session, as the shell is: one that falls is started again. nm-applet answers
+	# networkmanager when a network asks for what the shell doesn't (802.1x, a vpn).
 	systemd.user.services = lib.mapAttrs (name: command:
 	{
 		Unit =
@@ -342,7 +342,7 @@ in
 		package = null;
 		portalPackage = null;
 		configType = "lua";
-		# UWSM starts the session's targets and exports its environment: Home Manager's own would
+		# uwsm starts the session's targets and exports its environment: home manager's own would
 		# run alongside it.
 		systemd.enable = false;
 		extraConfig = lib.optionalString (clipboardOn || heldDrawers != [ ]) holdLua;
@@ -372,7 +372,7 @@ in
 				output = name;
 			} // lib.optionalAttrs (name == internalPanel)
 			{
-				# Decided as the rule is read: a reload, which applies the screens before it says it
+				# decided as the rule is read: a reload, which applies the screens before it says it
 				# reloaded, would otherwise turn the panel on under a closed lid and off again.
 				disabled = lua ''lidIsClosed() and (function() for _, m in ipairs(hl.get_monitors()) do if m.name ~= "${internalPanel}" then return true end end return false end)()'';
 			}) outputs;
@@ -417,7 +417,7 @@ in
 					disable_hyprland_logo = true;
 					disable_splash_rendering = true;
 					background_color = rgb t.palette.void;
-					# If the lock screen ever dies, the lock key brings a new one instead of a dead end.
+					# if the lock screen ever dies, the lock key brings a new one instead of a dead end.
 					allow_session_lock_restore = true;
 				};
 
@@ -442,7 +442,7 @@ in
 			curve =
 			[
 				(bezier "linear" [ [ 0 0 ] [ 1 1 ] ])
-				# The shell's Easing.OutCubic, exactly.
+				# the shell's easing.outcubic, exactly.
 				(bezier "nihilOut" [ [ (1.0 / 3) 1 ] [ (2.0 / 3) 1 ] ])
 			];
 
@@ -478,7 +478,7 @@ in
 				(floatingPanel "wifi-float" "nm-connection-editor")
 				(floatingPanel "bluetooth-float" ".*blueman-manager.*")
 				(floatingPanel "vol-float" "org.pulseaudio.pavucontrol")
-				{ name = "polkit-float"; match.title = "^(Authentication Required|Autenticación requerida)$"; float = true; center = true; }
+				{ name = "polkit-float"; match.title = "^Authentication Required$"; float = true; center = true; }
 			];
 
 			layer_rule =

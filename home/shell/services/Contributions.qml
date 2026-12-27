@@ -6,7 +6,7 @@ import Quickshell.Io
 import qs.config
 import "GithubPage.js" as GithubPage
 
-// A year of contributions on a GitHub profile, for the desktop widget: read from the page GitHub
+// a year of contributions on a github profile, for the desktop widget: read from the page github
 // draws its own calendar from, while the widget is on, every hour, and kept between sessions; a
 // try that didn't read is tried again when the network comes back, or in ten minutes.
 Singleton {
@@ -14,16 +14,16 @@ Singleton {
 
     readonly property string user: String(Machine.widgetOptions.github?.user ?? "")
     readonly property bool wanted: Machine.widgets.indexOf("github") >= 0 && GithubPage.valid(root.user)
-    // What was last read and whose: each day from the oldest as { date, level }, level 0 to 4, and
+    // what was last read and whose: each day from the oldest as { date, level }, level 0 to 4, and
     // the year's total, -1 when the page didn't say.
     property var days: []
     property int total: -1
     property string of: ""
     property real readAt: 0
-    // The last try didn't read: what shows, if anything, is from before.
+    // the last try didn't read: what shows, if anything, is from before.
     property bool failed: false
     readonly property bool current: root.of !== "" && root.of.toLowerCase() === root.user.toLowerCase()
-    // What was kept is read first: no page asked for at login when the one kept is new enough.
+    // what was kept is read first: no page asked for at login when the one kept is new enough.
     property bool loaded: false
     readonly property string keptFile: Machine.stateDir + "/github.json"
     readonly property real hour: 60 * 60 * 1000
@@ -32,7 +32,7 @@ Singleton {
         return GithubPage.valid(user);
     }
 
-    // weeks × 7 levels to today (YYYY-MM-DD), a column a week from `first`: 0 not read, -1 to come.
+    // weeks x 7 levels to today (yyyy-mm-dd), a column a week from `first`: 0 not read, -1 to come.
     function cells(weeks: int, first: int, today: string): var {
         return GithubPage.grid(root.current ? root.days : [], weeks, first, today);
     }
@@ -66,14 +66,14 @@ Singleton {
         onTriggered: root.read(true)
     }
 
-    // Offline at login, say: sooner than the hour.
+    // offline at login, say: sooner than the hour.
     Timer {
         id: retry
         interval: 10 * 60 * 1000
         onTriggered: root.read(true)
     }
 
-    // Once the one before has gone: a name changed while it read is read next.
+    // once the one before has gone: a name changed while it read is read next.
     Timer {
         id: again
         interval: 50

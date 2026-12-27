@@ -164,9 +164,9 @@ in
 
         language = lib.mkOption
         {
-            type = lib.types.enum [ "es" "en" ];
+            type = lib.types.enum [ "en" ];
             default = "en";
-            description = "Language of the shell, the lock screen, the greeter, the boot and the notices scripts send (theme/i18n.nix); the commands answer in English.";
+            description = "Language of the shell, the lock screen, the greeter, the boot and the notices scripts send (theme/i18n.nix).";
         };
 
         strings = lib.mkOption
@@ -244,7 +244,7 @@ in
             }
         ];
 
-        # The lock screen's date is in the language's own locale, which the machine's may not be.
+        # the lock screen's date is in the language's own locale, which the machine's may not be.
         i18n.extraLocales = lib.optional (cfg.strings.lockLocale != "C.UTF-8") "${cfg.strings.lockLocale}/UTF-8";
 
         nihil.wallpapers = import ../theme/wallpapers.nix
