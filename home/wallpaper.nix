@@ -241,8 +241,8 @@ let
 			copy_greeter "$store/$name"
 			copy_greeter_ascii scene
 			awww clear 000000ff > /dev/null 2>&1 || true
-			if ! ${systemctl} --user start nihil-ascii; then
-				echo "nihil-wallpaper: failed to start nihil-ascii" >&2
+			if ! ${systemctl} --user restart nihil-ascii; then
+				echo "nihil-wallpaper: failed to restart nihil-ascii" >&2
 				return 1
 			fi
 		}
