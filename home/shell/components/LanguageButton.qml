@@ -13,17 +13,14 @@ Item {
     Label {
         anchors.centerIn: parent
         text: KeyboardLayout.label
-        color: area.containsMouse ? Tokens.muted : Tokens.ink
+        color: Tokens.ink
         font.pixelSize: Tokens.textCaption
-
-        Behavior on color { ColorAnimation { duration: Tokens.animFast } }
     }
 
     MouseArea {
         id: area
         anchors.fill: parent
         anchors.margins: -6
-        hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
         Accessible.role: Accessible.Button
         Accessible.name: KeyboardLayout.label

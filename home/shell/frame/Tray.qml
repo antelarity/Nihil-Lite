@@ -36,6 +36,7 @@ Column {
     Item {
         id: reveal
 
+        anchors.horizontalCenter: parent.horizontalCenter
         width: 18
         height: root.expanded ? icons.implicitHeight + root.gap : 0
         clip: true
@@ -96,12 +97,13 @@ Column {
 
     CircleButton {
         anchors.horizontalCenter: parent.horizontalCenter
-        size: 18
-        glyphSize: 14
-        bare: true
+        size: 27
+        glyphSize: 21
+        ghost: true
         glyph: Icons.chevron
         glyphRotation: root.expanded ? 90 : -90
         label: root.expanded ? Lang.trayHide : Lang.trayShow
+        tooltip: false
         lit: root.expanded
         onClicked: root.expanded = !root.expanded
     }

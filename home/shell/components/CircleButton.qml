@@ -19,6 +19,10 @@ Surface {
     property bool lit: false
     // no ring at rest, only under the pointer: a close, a card's tools, the bar's.
     property bool bare: false
+    // no fill or ring, even under the pointer: the bar's tray chevron.
+    property bool ghost: false
+    // false keeps the label for screen readers without a visible tooltip.
+    property bool tooltip: true
     readonly property alias hovered: area.containsMouse
     property bool lingered: false
 
@@ -33,8 +37,8 @@ Surface {
     implicitHeight: size
     activeFocusOnTab: true
     radius: size / 2
-    color: filled ? Tokens.ink : (area.containsMouse ? Tokens.raised : "transparent")
-    border.width: filled || (bare && !danger && !area.containsMouse) ? 0 : 1
+    color: filled ? Tokens.ink : (area.containsMouse && !root.ghost ? Tokens.raised : "transparent")
+    border.width: filled || root.ghost || (bare && !danger && !area.containsMouse) ? 0 : 1
     border.color: danger ? Tokens.interrupt : Tokens.line
 
     Accessible.role: Accessible.Button
@@ -71,7 +75,7 @@ Surface {
 
     Timer {
         interval: 600
-        running: area.containsMouse && !root.lingered
+        running: root.tooltip && area.containsMouse && !root.lingered
         onTriggered: root.lingered = true
     }
 
@@ -95,7 +99,7 @@ Surface {
             tip.along = left < 4 ? 4 - left : Math.min(0, area.width - 4 - left - tip.width);
         }
 
-        visible: root.label !== "" && (root.lingered || root.activeFocus)
+        visible: root.tooltip && root.label !== "" && (root.lingered || root.activeFocus)
         onVisibleChanged: {
             if (visible)
                 tip.place();
