@@ -11,9 +11,9 @@ Column {
     property bool expanded: false
 
     readonly property int gap: 10
-    // steam fills its canvas; smaller sizes match the visible body of padded symbolic icons.
+    // steam's glyph occupies 39/48 of its canvas; scale it to match padded symbolic icons.
     readonly property var opticalSizes: ({
-        steam: 12,
+        steam: 16,
     })
 
     spacing: 0
@@ -95,16 +95,22 @@ Column {
         }
     }
 
-    CircleButton {
+    Item {
         anchors.horizontalCenter: parent.horizontalCenter
-        size: 27
-        glyphSize: 21
-        ghost: true
-        glyph: Icons.chevron
-        glyphRotation: root.expanded ? 90 : -90
-        label: root.expanded ? Lang.trayHide : Lang.trayShow
-        tooltip: false
-        lit: root.expanded
-        onClicked: root.expanded = !root.expanded
+        width: 27
+        height: 18
+
+        CircleButton {
+            anchors.centerIn: parent
+            size: 27
+            glyphSize: 21
+            ghost: true
+            glyph: Icons.chevron
+            glyphRotation: root.expanded ? 90 : -90
+            label: root.expanded ? Lang.trayHide : Lang.trayShow
+            tooltip: false
+            lit: root.expanded
+            onClicked: root.expanded = !root.expanded
+        }
     }
 }
