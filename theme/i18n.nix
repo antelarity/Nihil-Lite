@@ -118,6 +118,8 @@
 		mediaPause = "Pause";
 		mediaNext = "Next";
 		caffeine = "Caffeine";
+		trayShow = "Show tray";
+		trayHide = "Hide tray";
 		tasks = "Tasks";
 		tasksCount = "Tasks (%1)";
 		tasksLane = "%1 (%2)";

@@ -94,16 +94,22 @@ Item {
             anchors.horizontalCenter: parent.horizontalCenter
         }
 
-        CircleButton {
+        Item {
             anchors.horizontalCenter: parent.horizontalCenter
+            width: 18
+            height: 18
             visible: Caffeine.on
-            size: 28
-            bare: true
-            glyphSize: 16
-            glyph: Icons.coffee
-            label: Lang.caffeine
-            lit: true
-            onClicked: Caffeine.set(false)
+
+            CircleButton {
+                anchors.centerIn: parent
+                size: 28
+                bare: true
+                glyphSize: 16
+                glyph: Icons.coffee
+                label: Lang.caffeine
+                lit: true
+                onClicked: Caffeine.set(false)
+            }
         }
 
         Status {

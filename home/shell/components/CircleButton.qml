@@ -11,6 +11,7 @@ Surface {
     // 36, or 28 beside a list's title, in a row or on a card.
     property int size: 36
     property int glyphSize: Math.round(size * 0.45)
+    property real glyphRotation: 0
     // armed: a second click does it. ringed in red then, and never at rest.
     property bool danger: false
     property bool filled: false
@@ -50,6 +51,9 @@ Surface {
         glyph: root.glyph
         font.pixelSize: root.glyphSize
         color: root.filled ? Tokens.black : root.danger || root.lit || area.containsMouse ? Tokens.ink : Tokens.dim
+        rotation: root.glyphRotation
+
+        Behavior on rotation { NumberAnimation { duration: Tokens.animFast; easing.type: Easing.OutCubic } }
     }
 
     FocusRing {

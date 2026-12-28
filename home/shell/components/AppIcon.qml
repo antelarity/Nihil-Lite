@@ -30,6 +30,7 @@ Item {
         anchors.fill: parent
         source: root.resolve(root.icon)
         asynchronous: true
+        mipmap: true
 
         layer.enabled: !root.colored || fade.running
         layer.effect: MultiEffect {

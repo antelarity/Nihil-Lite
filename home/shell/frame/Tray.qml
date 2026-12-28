@@ -8,7 +8,15 @@ import qs.components
 Column {
     id: root
 
-    spacing: 10
+    property bool expanded: false
+
+    readonly property int gap: 10
+    // steam fills its canvas; smaller sizes match the visible body of padded symbolic icons.
+    readonly property var opticalSizes: ({
+        steam: 12,
+    })
+
+    spacing: 0
     visible: items.count > 0
 
     function hidden(item): bool {
@@ -16,44 +24,85 @@ Column {
         return Config.trayHidden.some(pattern => name.indexOf(pattern.toLowerCase()) >= 0);
     }
 
-    Repeater {
-        id: items
+    function iconSize(item): int {
+        const name = `${item.id} ${item.title} ${item.icon}`.toLowerCase();
+        for (const pattern in root.opticalSizes) {
+            if (name.indexOf(pattern) >= 0)
+                return root.opticalSizes[pattern];
+        }
+        return 14;
+    }
 
-        model: SystemTray.items.values.filter(item => !root.hidden(item))
+    Item {
+        id: reveal
 
-        Item {
-            id: entry
+        width: 18
+        height: root.expanded ? icons.implicitHeight + root.gap : 0
+        clip: true
+        enabled: root.expanded
 
-            required property SystemTrayItem modelData
+        Behavior on height { NumberAnimation { duration: Tokens.animFast; easing.type: Easing.OutCubic } }
 
-            width: 18
-            height: 18
+        Column {
+            id: icons
 
-            AppIcon {
-                anchors.centerIn: parent
-                size: 14
-                icon: entry.modelData.icon
-                colored: area.containsMouse
-            }
+            anchors.bottom: parent.bottom
+            anchors.bottomMargin: root.gap
+            width: parent.width
+            spacing: root.gap
 
-            MouseArea {
-                id: area
-                anchors.fill: parent
-                hoverEnabled: true
-                acceptedButtons: Qt.LeftButton | Qt.RightButton
-                cursorShape: Qt.PointingHandCursor
-                Accessible.role: Accessible.Button
-                Accessible.name: entry.modelData.tooltipTitle || entry.modelData.title || entry.modelData.id
-                Accessible.onPressAction: entry.modelData.activate()
-                onClicked: mouse => {
-                    if (mouse.button === Qt.LeftButton && !entry.modelData.onlyMenu) {
-                        entry.modelData.activate();
-                    } else if (entry.modelData.hasMenu) {
-                        const p = entry.mapToItem(null, entry.width + 10, 0);
-                        entry.modelData.display(QsWindow.window, p.x, p.y);
+            Repeater {
+                id: items
+
+                model: SystemTray.items.values.filter(item => !root.hidden(item))
+
+                Item {
+                    id: entry
+
+                    required property SystemTrayItem modelData
+
+                    width: 18
+                    height: 18
+
+                    AppIcon {
+                        anchors.centerIn: parent
+                        size: root.iconSize(entry.modelData)
+                        icon: entry.modelData.icon
+                        colored: area.containsMouse
+                    }
+
+                    MouseArea {
+                        id: area
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        acceptedButtons: Qt.LeftButton | Qt.RightButton
+                        cursorShape: Qt.PointingHandCursor
+                        Accessible.role: Accessible.Button
+                        Accessible.name: entry.modelData.tooltipTitle || entry.modelData.title || entry.modelData.id
+                        Accessible.onPressAction: entry.modelData.activate()
+                        onClicked: mouse => {
+                            if (mouse.button === Qt.LeftButton && !entry.modelData.onlyMenu) {
+                                entry.modelData.activate();
+                            } else if (entry.modelData.hasMenu) {
+                                const p = entry.mapToItem(null, entry.width + 10, 0);
+                                entry.modelData.display(QsWindow.window, p.x, p.y);
+                            }
+                        }
                     }
                 }
             }
         }
+    }
+
+    CircleButton {
+        anchors.horizontalCenter: parent.horizontalCenter
+        size: 18
+        glyphSize: 14
+        bare: true
+        glyph: Icons.chevron
+        glyphRotation: root.expanded ? 90 : -90
+        label: root.expanded ? Lang.trayHide : Lang.trayShow
+        lit: root.expanded
+        onClicked: root.expanded = !root.expanded
     }
 }
