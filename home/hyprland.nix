@@ -479,6 +479,9 @@ in
 				(floatingPanel "bluetooth-float" ".*blueman-manager.*")
 				(floatingPanel "vol-float" "org.pulseaudio.pavucontrol")
 				{ name = "polkit-float"; match.title = "^Authentication Required$"; float = true; center = true; }
+				# steam popups share the steam class; the later main rule overrides the popup size.
+				{ name = "steam-popup"; match.class = "^steam$"; float = true; center = true; size = "monitor_w*0.5 monitor_h*0.55"; }
+				{ name = "steam-main"; match.class = "^steam$"; match.title = "^Steam$"; float = true; center = true; size = "monitor_w*0.9 monitor_h*0.85"; }
 			];
 
 			layer_rule =
