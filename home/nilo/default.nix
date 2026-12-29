@@ -12,7 +12,7 @@ let
     config = pkgs.writeText "nilo.json" (builtins.toJSON
     {
         ollama = "http://${address}:${toString ollama.port}";
-        inherit (nihil) language;
+        language = "en";
         inherit (nihil.nilo) models contextLength searxng coauthor;
         ddgr = "${pkgs.ddgr}/bin/ddgr";
         git = "${pkgs.git}/bin/git";
@@ -25,7 +25,6 @@ let
         wlrctl = "${pkgs.wlrctl}/bin/wlrctl";
         inherit terminal;
         host = osConfig.networking.hostName;
-        flake = osConfig.nihil.flake;
         context = "${./nilo.md}";
         systemctl = "${osConfig.systemd.package}/bin/systemctl";
         journalctl = "${osConfig.systemd.package}/bin/journalctl";

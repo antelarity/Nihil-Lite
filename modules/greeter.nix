@@ -3,7 +3,10 @@
 { config, lib, pkgs, ... }:
 let
 	nihil = config.nihil;
-	qml = import ../theme/qml.nix { inherit pkgs lib nihil; };
+	qml = import ../theme/qml.nix {
+		inherit pkgs lib nihil;
+		locale = lib.removeSuffix ".UTF-8" (config.i18n.extraLocaleSettings.LC_TIME or config.i18n.defaultLocale);
+	};
 	greeterUser = config.services.greetd.settings.default_session.user;
 	scale = nihil.outputs.${nihil.primaryOutput}.scale or 1;
 	asciiEngine = if nihil.ascii.enable then "${nihil.ascii.package}/bin/asciispace" else "";

@@ -68,13 +68,6 @@ in
 
     options.nihil =
     {
-        flake = lib.mkOption
-        {
-            type = lib.types.str;
-            default = "/etc/nixos";
-            description = "Where the machine's flake is.";
-        };
-
         user =
         {
             name = lib.mkOption
@@ -84,18 +77,14 @@ in
                 description = "The account of the person using this machine.";
             };
 
-            fullName = lib.mkOption
-            {
-                type = lib.types.str;
-                default = "";
-                description = "Their name, as the greeter and the welcome say it.";
-            };
-
             greeting = lib.mkOption
             {
                 type = lib.types.str;
-                default = if config.nihil.user.fullName != "" then firstWord config.nihil.user.fullName else "";
-                description = "The name the greeter uses (the first word of fullName).";
+                default =
+                    let description = config.users.users.${config.nihil.user.name}.description or "";
+                    in if description != "" then firstWord description else "";
+                readOnly = true;
+                description = "The name the greeter uses (the first word of the account's description).";
             };
         };
 
@@ -162,20 +151,12 @@ in
             description = "Store directory of the default wallpaper's renders.";
         };
 
-        language = lib.mkOption
-        {
-            type = lib.types.enum [ "en" ];
-            default = "en";
-            description = "Language of the shell, the lock screen, the greeter, the boot and the notices scripts send (theme/i18n.nix).";
-        };
-
         strings = lib.mkOption
         {
             type = lib.types.attrsOf lib.types.str;
-            default = (import ../theme/i18n.nix).${cfg.language};
-            defaultText = lib.literalExpression "(import ../theme/i18n.nix).\${config.nihil.language}";
+            default = (import ../theme/i18n.nix).en;
             readOnly = true;
-            description = "Strings of the selected language.";
+            description = "Strings of the shell, the lock screen, the greeter, the boot and the notices scripts send.";
         };
 
         clipboard = lib.mkOption
@@ -243,9 +224,6 @@ in
                 message = "theme/i18n.nix: every language needs the same keys.";
             }
         ];
-
-        # the lock screen's date is in the language's own locale, which the machine's may not be.
-        i18n.extraLocales = lib.optional (cfg.strings.lockLocale != "C.UTF-8") "${cfg.strings.lockLocale}/UTF-8";
 
         nihil.wallpapers = import ../theme/wallpapers.nix
         {

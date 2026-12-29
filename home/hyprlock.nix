@@ -5,6 +5,7 @@ let
 	nihil = osConfig.nihil;
 	t = nihil.tokens;
 	s = nihil.strings;
+	systemLocale = osConfig.i18n.extraLocaleSettings.LC_TIME or osConfig.i18n.defaultLocale;
 	rgb = hex: "rgb(${hex})";
 
 	state = "${config.xdg.stateHome}/nihil";
@@ -229,7 +230,7 @@ let
 		}
 		{
 			inherit (screen) monitor;
-			text = ''cmd[update:60000] LC_TIME=${s.lockLocale} ${pkgs.coreutils}/bin/date +'${s.lockDate}' | ${pkgs.gawk}/bin/awk '{ print toupper(substr($0, 1, 1)) substr($0, 2) }' '';
+			text = ''cmd[update:60000] LC_TIME=${systemLocale} ${pkgs.coreutils}/bin/date +'${s.lockDate}' | ${pkgs.gawk}/bin/awk '{ print toupper(substr($0, 1, 1)) substr($0, 2) }' '';
 			font_family = t.fonts.mono;
 			font_size = points screen.scale 16;
 			color = rgb t.palette.dim;

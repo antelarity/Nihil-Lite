@@ -329,12 +329,12 @@ in
 	};
 
 	warnings = lib.mapAttrsToList (combo: same:
-			"NIHIL: ${(lib.head same).combo} does ${lib.concatMapStringsSep " and " (entry: entry.name) same} at once: give one of them another key in Preferences, Shortcuts.")
+			"NIHIL: ${(lib.head same).combo} does ${lib.concatMapStringsSep " and " (entry: entry.name) same} at once: give one of them another key in nihil.binds or nihil.programs.")
 			(lib.filterAttrs (_: same: !(lib.any (entry: entry.name == "clipboard" || entry.name == "copy") same)) clashes)
 		++ lib.optional clipboardTaken
-		"NIHIL: ${clipboardKey}, the paste and clipboard history key, is taken by another action or program: give it another in Preferences, Shortcuts."
+		"NIHIL: ${clipboardKey}, the paste and clipboard history key, is taken by another action or program: give it another in nihil.binds or nihil.programs."
 		++ lib.optional copyTaken
-		"NIHIL: ${copyKey}, the copy key, is taken by another action or program: give it another in Preferences, Shortcuts.";
+		"NIHIL: ${copyKey}, the copy key, is taken by another action or program: give it another in nihil.binds or nihil.programs.";
 
 	wayland.windowManager.hyprland =
 	{

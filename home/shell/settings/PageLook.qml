@@ -150,9 +150,8 @@ Flickable {
             title: Lang.cfgWidgets
         }
 
-        // not in the welcome, which can't step aside for the desktop.
         Setting {
-            visible: Machine.widgets.length > 0 && !Machine.welcoming
+            visible: Machine.widgets.length > 0
             title: Lang.cfgWidgetsArrange
 
             KeyButton {
@@ -254,7 +253,7 @@ Flickable {
         }
 
         // a new one by its address, which nihil-calendar keeps where only the user reads it, and
-        // never in settings.json: whoever has the address reads the calendar.
+        // never in the nix store: whoever has the address reads the calendar.
         Setting {
             visible: Calendar.shown
             title: Lang.cfgCalendarAdd

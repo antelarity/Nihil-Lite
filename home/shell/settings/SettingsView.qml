@@ -8,14 +8,8 @@ Item {
     id: root
 
     readonly property var pages: [
-        { name: "you", title: Lang.cfgYou, file: "PageYou.qml" },
-        { name: "region", title: Lang.cfgRegion, file: "PageRegion.qml" },
         { name: "look", title: Lang.cfgLook, file: "PageLook.qml" },
         { name: "apps", title: Lang.cfgApps, file: "PageApps.qml" },
-        { name: "screens", title: Lang.cfgScreens, file: "PageScreens.qml" },
-        { name: "keys", title: Lang.cfgKeys, file: "PageKeys.qml" },
-        { name: "system", title: Lang.cfgSystem, file: "PageSystem.qml" },
-        { name: "generations", title: Lang.cfgGenerations, file: "PageGenerations.qml" },
         { name: "devices", title: Lang.cfgDevices, file: "PageDevices.qml" }
     ]
     readonly property var current: pages.find(page => page.name === Machine.page) ?? pages[0]
@@ -98,8 +92,8 @@ Item {
         onClicked: Machine.hide()
     }
 
-    // the page and the bar end where the close button's column starts, the rows' lines with the
-    // bar's, so what scrolls never goes under the button; the line beside it is in that column.
+    // the page ends where the close button's column starts, so what scrolls never goes under the
+    // button; the line beside it is in that column.
     Loader {
         id: sheet
         anchors.left: side.right
@@ -108,8 +102,8 @@ Item {
         anchors.rightMargin: 64
         anchors.top: parent.top
         anchors.topMargin: 30
-        anchors.bottom: bar.top
-        anchors.bottomMargin: 14
+        anchors.bottom: parent.bottom
+        anchors.bottomMargin: 18
         source: Qt.resolvedUrl(root.current.file)
     }
 
@@ -119,15 +113,5 @@ Item {
         anchors.top: closer.bottom
         anchors.topMargin: 12
         anchors.bottom: sheet.bottom
-    }
-
-    ApplyBar {
-        id: bar
-        anchors.left: side.right
-        anchors.leftMargin: 36
-        anchors.right: parent.right
-        anchors.rightMargin: 64
-        anchors.bottom: parent.bottom
-        anchors.bottomMargin: 18
     }
 }

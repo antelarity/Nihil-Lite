@@ -112,7 +112,7 @@ Item {
         if (action.id === "dnd") Notifs.dnd = !Notifs.dnd;
         else if (action.id === "night") Toggles.night = !Toggles.night;
         else if (action.id === "caffeine") Caffeine.toggle();
-        else if (action.id === "settings") Machine.show("", false);
+        else if (action.id === "settings") Machine.show("");
         else if (action.id === "terminal") Apps.run(action.command);
         else Quickshell.execDetached(action.command);
     }

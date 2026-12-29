@@ -225,7 +225,7 @@ Item {
                     text: Lang.setOpenPreferences
                     onClicked: {
                         Drawers.close();
-                        Machine.show("system", false);
+                        Machine.show("look");
                     }
                 }
             }

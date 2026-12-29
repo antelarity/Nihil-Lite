@@ -3,11 +3,9 @@
 {
 	en =
 	{
-		locale = "en_GB";
 		dateLong = "dddd d MMMM";
 		dateShort = "d MMMM";
 		lockDate = "%a %d %b";
-		lockLocale = "C.UTF-8";
 
 		password = "Password";
 		authFailed = "Failed ($ATTEMPTS)";

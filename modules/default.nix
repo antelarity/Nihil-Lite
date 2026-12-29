@@ -6,12 +6,9 @@
 		./deck.nix
 		./greeter.nix
 		./hyprland.nix
-		./nihil-cli.nix
 		./nihil.nix
-		./nix.nix
 		./packages.nix
 		./regreet.nix
 		./stylix.nix
-		./users.nix
 	];
 }

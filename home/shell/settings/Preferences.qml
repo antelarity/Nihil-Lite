@@ -40,10 +40,8 @@ Scope {
             onCleared: Machine.hide()
         }
 
-        // the welcome has its own way back (welcomeview), and can't be hidden.
         Shortcut {
             sequence: "Escape"
-            enabled: !Machine.welcoming
             onActivated: Machine.hide()
         }
 
@@ -70,13 +68,12 @@ Scope {
                     anchors.fill: parent
                 }
 
-                // hidden, preferences keeps nothing: a password typed and left, or a pairing still
-                // open, goes with it.
+                // hidden, preferences keeps nothing: a pairing still open goes with it.
                 Loader {
                     anchors.fill: parent
                     active: win.visible
                     focus: true
-                    sourceComponent: Machine.welcoming ? welcome : preferences
+                    sourceComponent: preferences
                 }
             }
         }
@@ -85,12 +82,6 @@ Scope {
             id: preferences
 
             SettingsView {}
-        }
-
-        Component {
-            id: welcome
-
-            WelcomeView {}
         }
     }
 }

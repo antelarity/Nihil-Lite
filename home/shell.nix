@@ -9,6 +9,7 @@ let
 	iconTheme = config.gtk.iconTheme.name;
 	# the calendars subscribed to in preferences, read into what the shell shows (home/calendar).
 	calendar = import ./calendar { inherit pkgs; };
+	systemLocale = osConfig.i18n.extraLocaleSettings.LC_TIME or osConfig.i18n.defaultLocale;
 
 	nilo =
 	{
@@ -30,7 +31,10 @@ let
 	unlabelled = lib.filter (name: !(nihil.strings ? ${"cfgWidget" + lib.toUpper (lib.substring 0 1 name) + lib.substring 1 (lib.stringLength name) name}))
 		widgets;
 
-	qml = import ../theme/qml.nix { inherit pkgs lib nihil; };
+	qml = import ../theme/qml.nix {
+		inherit pkgs lib nihil;
+		locale = lib.removeSuffix ".UTF-8" systemLocale;
+	};
 	tokensQml = qml.tokens;
 
 	cavaConfig = pkgs.writeText "nihil-cava.conf" (lib.generators.toINI { }
@@ -85,9 +89,6 @@ let
 		shot = "${profile}/nihil-shot";
 		xdgUserDir = "${pkgs.xdg-user-dirs}/bin/xdg-user-dir";
 		hyprctl = "${osConfig.programs.hyprland.package}/bin/hyprctl";
-		sudo = "/run/wrappers/bin/sudo";
-		nihil = "/run/current-system/sw/bin/nihil";
-		timedatectl = "${pkgs.systemd}/bin/timedatectl";
 	};
 
 	sounds =
@@ -97,17 +98,6 @@ let
 		critical = "${nihil.sounds.critical}";
 		charge = "${nihil.sounds.charge}";
 	};
-
-	# every keyboard layout and its variants, from the xkb data the system uses: region offers and
-	# checks only what exists.
-	xkbLayouts = pkgs.runCommand "xkb-layouts.json" { } ''
-		${pkgs.gawk}/bin/awk '
-			/^! / { section = $2; next }
-			section == "layout" && NF { layouts[$1] = 1 }
-			section == "variant" && NF { l = $2; sub(":", "", l); v[l] = v[l] (v[l] == "" ? "" : ",") "\"" $1 "\"" }
-			END { printf "{"; n = 0; for (l in layouts) printf "%s\"%s\":[%s]", (n++ ? "," : ""), l, v[l]; print "}" }
-		' ${osConfig.services.xserver.xkb.dir}/rules/base.lst > $out
-	'';
 
 	configQml = pkgs.writeText "Config.qml" ''
 		pragma Singleton
@@ -124,20 +114,17 @@ let
 		    readonly property var trayHidden: ${builtins.toJSON nihil.trayHidden}
 		    readonly property int clipboard: ${toString nihil.clipboard}
 		    readonly property string cavaConfig: "${cavaConfig}"
-		    readonly property string xkbLayouts: "${xkbLayouts}"
 		    readonly property var sounds: (${builtins.toJSON sounds})
 		    readonly property var cmd: (${builtins.toJSON commands})
 		    readonly property var nilo: (${builtins.toJSON nilo})
 		    readonly property var deck: (${builtins.toJSON deck})
 
-		    readonly property string settingsFile: "${nihil.flake}/settings.json"
 		    readonly property string wallpaperDir: "${nihil.wallpapers}"
 		    readonly property string wallpaperCacheDir: "${config.xdg.cacheHome}/nihil/wallpapers"
 		    readonly property string customWallpaperDir: "${config.home.homeDirectory}/Images/Wallpapers"
 		    readonly property string defaultWallpaperSource: "${nihil.wallpaperSource}"
 		    readonly property string defaultWallpaperMode: "${nihil.wallpaperMode}"
 		    readonly property string defaultWallpaper: "${nihil.wallpaper}"
-		    readonly property string user: "${nihil.user.name}"
 		    readonly property string greeting: ${builtins.toJSON nihil.user.greeting}
 		    readonly property var binds: (${builtins.toJSON nihil.binds})
 		    readonly property var bindDefaults: (${builtins.toJSON nihil.bindDefaults.keys})

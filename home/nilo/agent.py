@@ -2554,9 +2554,8 @@ PROMPT = {
         "shotWindow": "Screenshot of the focused window, the one you asked for with look_at_screen.",
         "shotScreen": "Screenshot of the whole screen, the one you asked for with look_at_screen.",
         "about": "NIHIL: SUPER+Space opens the launcher (> actions, = calculator, ? you); SUPER+D the dashboard; "
-                 "SUPER+P the settings; {summon} open you. This machine's configuration is in {flake} "
-                 "(settings.json, local.nix, home.nix) and is applied with `nihil rebuild`; `nihil update` brings "
-                 "the latest NIHIL.",
+                 "SUPER+P the settings; {summon} open you. This machine's configuration is Rime, "
+                 "managed with Colmena.",
         "summon": "SUPER+I and the Copilot key",
     },
 }
@@ -2625,7 +2624,7 @@ REPO_NOTES = {
 
 def build_context(config, settings, user):
     settings = dict(settings, **capabilities(settings))
-    values = {"user": user, "host": config.get("host", ""), "flake": config.get("flake", "~/nixos-config"),
+    values = {"user": user, "host": config.get("host", ""), "flake": "Rime",
               "repo": settings.get("repo", "")}
     parts = [read_text(config.get("context")), read_text(notes_path())]
     pointer = ""
@@ -2677,7 +2676,7 @@ def build_prompt(config, settings, now=None, vision=False):
     rules.append(text[limits].format(repo=settings["repo"]))
     lines += [f"- {rule}" for rule in rules]
     lines += ["", text["about"].format(summon=config.get("summon") or text["summon"],
-                                       flake=config.get("flake", "~/nixos-config"), host=config.get("host", ""))]
+                                       host=config.get("host", ""))]
     context = build_context(config, settings, user)
     if context:
         lines += ["", context]

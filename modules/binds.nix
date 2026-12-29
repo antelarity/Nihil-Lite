@@ -79,7 +79,7 @@ in
             type = lib.types.attrs;
             default = { inherit keys gestures programs; };
             readOnly = true;
-            description = "NIHIL's own keys and fingers, before a machine changes them (Preferences shows both).";
+            description = "NIHIL's own keys and fingers, before the configuration changes them.";
         };
 
         programs = lib.mkOption
@@ -94,7 +94,7 @@ in
                 };
             });
             default = programs;
-            description = "Programs with a key: a name, the command that opens it and its keys (Preferences, Shortcuts).";
+            description = "Programs with a key: a name, the command that opens it and its keys.";
         };
 
         gestures = lib.mkOption
@@ -134,7 +134,7 @@ in
             assertion = lib.all (name: gestures ? ${name}) (builtins.attrNames config.nihil.gestures);
             message = "nihil.gestures: unknown gesture; the gestures are ${lib.concatStringsSep ", " (builtins.attrNames gestures)}.";
         }
-        # preferences shows each action by its text; one without would show its name.
+        # every action needs its text in theme/i18n.nix.
         {
             assertion = unlabelled == [ ];
             message = "theme/i18n.nix: every action in modules/binds.nix needs its text; ${lib.concatStringsSep ", " (map label unlabelled)} isn't there.";

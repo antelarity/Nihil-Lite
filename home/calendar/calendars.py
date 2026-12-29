@@ -4,7 +4,7 @@
 """nihil-calendar: the calendars NIHIL shows, read from their iCalendar addresses.
 
 An address is a secret: whoever has it reads the calendar. They live in a file only the user can
-read, $XDG_CONFIG_HOME/nihil/calendars.json, never in settings.json, which ends in the Nix store
+read, $XDG_CONFIG_HOME/nihil/calendars.json, never in the Nix store
 for every user to read. What they hold, from a month back to two ahead, is kept for the shell in
 $XDG_CACHE_HOME/nihil/calendar.json, the user's alone as well.
 

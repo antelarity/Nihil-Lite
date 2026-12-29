@@ -18,7 +18,7 @@ Item {
     Keys.onEscapePressed: Drawers.close()
 
     // a field that hides keeps the focus in qt, and escape with it: it goes back to the panel.
-    onExpandedChanged: if (active && expanded !== "update") forceActiveFocus()
+    onExpandedChanged: if (active) forceActiveFocus()
 
     Connections {
         target: Network
@@ -46,20 +46,6 @@ Item {
     function toggleSection(name: string): void {
         expanded = expanded === name ? "" : name;
         if (expanded === "wifi") Network.scan();
-        if (expanded === "update") {
-            flick.following = true;
-            Updates.maybeCheck();
-            Qt.callLater(() => { flick.toEnd(); updatePassword.grab(); });
-        }
-    }
-
-    function update(): void {
-        if (updatePassword.text === "" && !Machine.fingerprint) {
-            updatePassword.grab();
-            return;
-        }
-        Machine.update(updatePassword.text);
-        updatePassword.clear();
     }
 
     // leaving the session, and clearing the notifications, take a second click within 3 s.
@@ -147,13 +133,6 @@ Item {
         bottomMargin: 18
         clip: true
         boundsBehavior: Flickable.StopAtBounds
-
-        // the update section is the last thing in it, over the button that opens it: it comes into
-        // view as it opens and as its list comes in, until it's scrolled by hand.
-        property bool following: false
-        function toEnd(): void { contentY = Math.max(0, contentHeight + bottomMargin - height); }
-        onMovementStarted: following = false
-        onContentHeightChanged: if (following && root.expanded === "update") toEnd()
 
         ColumnLayout {
             id: column
@@ -380,74 +359,6 @@ Item {
                 }
             }
 
-            ColumnLayout {
-                Layout.fillWidth: true
-                visible: root.expanded === "update" || Machine.updating
-                spacing: 6
-
-                Repeater {
-                    model: Updates.newer ? Updates.commits.slice(0, 6) : []
-
-                    RowLayout {
-                        id: commit
-
-                        required property var modelData
-
-                        Layout.fillWidth: true
-                        spacing: 10
-
-                        Label { text: commit.modelData.sha }
-
-                        Txt {
-                            Layout.fillWidth: true
-                            text: commit.modelData.subject
-                            color: Tokens.dim
-                            font.pixelSize: Tokens.textCaption
-                        }
-                    }
-                }
-
-                Label {
-                    visible: Updates.newer && Updates.behind > 6
-                    text: Lang.updMore.arg(Updates.behind - 6)
-                }
-
-                Alert {
-                    Layout.fillWidth: true
-                    visible: Machine.kind === "update" && Machine.phase !== ""
-                    text: Machine.statusTitle
-                    wrong: Machine.phase === "failed"
-                    color: Tokens.ink
-                }
-
-                Label {
-                    Layout.fillWidth: true
-                    visible: Machine.kind === "update" && Machine.phase !== "" && text !== ""
-                    text: Machine.statusSub
-                }
-
-                RowLayout {
-                    Layout.fillWidth: true
-                    visible: !Machine.busy || (Machine.kind === "update" && Machine.phase === "auth" && Machine.auth === "finger")
-                    spacing: 8
-
-                    Field {
-                        id: updatePassword
-                        Layout.fillWidth: true
-                        password: true
-                        catchEscape: true
-                        placeholder: Lang.cfgApplyPassword
-                        onAccepted: root.update()
-                        onEscaped: root.expanded = ""
-                    }
-
-                    KeyButton {
-                        accent: true
-                        text: Lang.updUpdate
-                        onClicked: root.update()
-                    }
-                }
-            }
         }
     }
 
@@ -480,40 +391,20 @@ Item {
             Item { Layout.fillWidth: true }
 
             CircleButton {
-                id: updateButton
-                glyph: Icons.download
-                label: Lang.updUpdate
-                filled: root.expanded === "update"
-                onClicked: root.toggleSection("update")
-
-                Rectangle {
-                    visible: Updates.newer && !updateButton.filled
-                    anchors.top: parent.top
-                    anchors.right: parent.right
-                    width: 9
-                    height: 9
-                    radius: 4.5
-                    color: Tokens.ink
-                    border.width: 2
-                    border.color: Tokens.black
-                }
-            }
-
-            CircleButton {
                 glyph: Icons.cog
                 label: Lang.bindSettings
                 onClicked: {
                     Drawers.close();
-                    Machine.show("", false);
+                    Machine.show("");
                 }
             }
         }
 
         Label {
             Layout.fillWidth: true
-            text: root.armedName !== "" ? Lang.confirmTo.arg(root.armedName.toLowerCase()) : Updates.summary
-            color: root.armedName !== "" ? Tokens.ink : Tokens.muted
-            opacity: root.armedName !== "" || updateButton.hovered ? 1 : 0
+            text: root.armedName !== "" ? Lang.confirmTo.arg(root.armedName.toLowerCase()) : ""
+            color: Tokens.ink
+            opacity: root.armedName !== "" ? 1 : 0
         }
     }
 }

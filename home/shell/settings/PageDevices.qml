@@ -9,8 +9,6 @@ import qs.components
 Flickable {
     id: page
 
-    readonly property bool wanted: Machine.get("deck.enable", false)
-
     // forgetting a device takes a second click within 3 s, as on the task board: to come back, it
     // has to pair again, with the qr.
     property string armed: ""
@@ -47,24 +45,10 @@ Flickable {
             title: Lang.cfgDevices
         }
 
-        Setting {
-            title: Lang.deckUse
-
-            Toggle {
-                on: page.wanted
-                onToggled: Machine.set("deck.enable", !on, false)
-            }
-        }
-
-        // away from any network: the computer announces itself over bluetooth le while the deck runs.
-        Setting {
-            visible: page.wanted
-            title: Lang.deckBluetooth
-
-            Toggle {
-                on: Machine.get("deck.bluetooth", true)
-                onToggled: Machine.set("deck.bluetooth", !on, false)
-            }
+        Alert {
+            Layout.fillWidth: true
+            visible: !Deck.enabled
+            text: Lang.deckUse
         }
 
         Alert {
