@@ -244,6 +244,8 @@ ShellRoot {
                 required property var modelData
                 property bool liveReady: false
                 property int frame: 0
+                property int live: -1
+                property int liveTag: -1
                 readonly property var paperSize: Config.asciiOutputs[modelData.name]
                     ?? Config.asciiOutputs[Config.primaryOutput] ?? { width: 1920, height: 1080 }
 
@@ -271,23 +273,43 @@ ShellRoot {
                     }
                 }
 
-                // asciispace streams bmp frames through two memfds it prints paths to; the
-                // slots repeat, so the counter keeps each frame from looking cached.
+                // two images alternate so the visible frame never reloads while the next
+                // loads; a single changing source flashes the wallpaper empty every frame.
                 Image {
-                    id: live
+                    id: liveA
+                    property int tag: -1
                     anchors.fill: parent
                     source: ""
                     fillMode: Image.PreserveAspectCrop
                     asynchronous: true
                     cache: false
                     mipmap: true
-                    opacity: 0.55
-                    visible: face.liveReady
+                    opacity: face.liveReady && face.live === 0 ? 0.55 : 0
                     onStatusChanged: {
-                        if (status === Image.Ready)
+                        if (status === Image.Ready && tag > face.liveTag) {
+                            face.liveTag = tag;
+                            face.live = 0;
                             face.liveReady = true;
-                        else if (status === Image.Error)
-                            face.liveReady = false;
+                        }
+                    }
+                }
+
+                Image {
+                    id: liveB
+                    property int tag: -1
+                    anchors.fill: parent
+                    source: ""
+                    fillMode: Image.PreserveAspectCrop
+                    asynchronous: true
+                    cache: false
+                    mipmap: true
+                    opacity: face.liveReady && face.live === 1 ? 0.55 : 0
+                    onStatusChanged: {
+                        if (status === Image.Ready && tag > face.liveTag) {
+                            face.liveTag = tag;
+                            face.live = 1;
+                            face.liveReady = true;
+                        }
                     }
                 }
 
@@ -301,12 +323,18 @@ ShellRoot {
                     stdout: SplitParser {
                         onRead: data => {
                             const path = String(data).trim().split(" ")[0];
-                            if (path.startsWith("/proc/"))
-                                live.source = "file://" + path + "?frame=" + (face.frame++);
+                            if (!path.startsWith("/proc/"))
+                                return;
+                            const target = face.live === 0 ? liveB : liveA;
+                            target.tag = face.frame++;
+                            target.source = "file://" + path + "?frame=" + target.tag;
                         }
                     }
                     onExited: {
-                        live.source = "";
+                        liveA.source = "";
+                        liveB.source = "";
+                        face.live = -1;
+                        face.liveTag = -1;
                         face.liveReady = false;
                     }
                 }
