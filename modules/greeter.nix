@@ -65,15 +65,6 @@ let
 		export NIHIL_GREETER_READY="$run/nihil-greeter-ready"
 		rm -f "$NIHIL_GREETER_READY" "$run/nihil-greeter-password"
 
-		# greetd starts the same greeter after it falls, and again: after two falls in a row,
-		# regreet. a login ends it with a signal, which doesn't count.
-		falls="$run/nihil-greeter-falls"
-		if [ "$(cat "$falls" 2> /dev/null || echo 0)" -ge 2 ]; then
-			rm -f "$falls"
-			echo "nihil-greeter: it fell twice, ReGreet instead" >&2
-			exec ${lib.getExe config.services.displayManager.regreet.package}
-		fi
-
 		${quickshell}/bin/quickshell -p ${greeter} &
 		pid=$!
 		for _ in $(seq 100); do
@@ -84,16 +75,12 @@ let
 		if [ -e "$NIHIL_GREETER_READY" ]; then
 			status=0
 			wait "$pid" || status=$?
-			case $status in
-				0 | 130 | 143) rm -f "$falls" ;;
-				*) echo $(( $(cat "$falls" 2> /dev/null || echo 0) + 1 )) > "$falls" ;;
-			esac
 			exit "$status"
 		fi
-		echo "nihil-greeter: Quickshell didn't come up, ReGreet instead" >&2
+		echo "nihil-greeter: Quickshell didn't come up" >&2
 		kill "$pid" 2> /dev/null
 		wait "$pid" 2> /dev/null
-		exec ${lib.getExe config.services.displayManager.regreet.package}
+		exit 1
 	'';
 in
 {
@@ -102,13 +89,15 @@ in
 		type = lib.types.enum [ "nihil" "regreet" ];
 		default = "nihil";
 		description = ''
-			The login screen: NIHIL's own (greeter/shell.qml, in Quickshell), with
-			ReGreet in its place should it not start, or ReGreet alone.
+			The login screen: NIHIL's own (greeter/shell.qml, in Quickshell), or
+			ReGreet alone.
 		'';
 	};
 
 	config = lib.mkIf (nihil.greeter == "nihil")
 	{
+		services.greetd.enable = true;
+
 		# every screen on, not only the last one connected (regreet's -m last): the greeter puts
 		# itself on the main one, the one qt_scale_factor is for.
 		services.greetd.settings.default_session.command = lib.mkForce
