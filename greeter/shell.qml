@@ -245,7 +245,7 @@ ShellRoot {
                 property bool liveReady: false
                 property int frame: 0
                 readonly property var paperSize: Config.asciiOutputs[modelData.name]
-                    ?? Config.asciiOutputs[Config.primaryOutput] ?? { width: 1920; height: 1080 }
+                    ?? Config.asciiOutputs[Config.primaryOutput] ?? { width: 1920, height: 1080 }
 
                 x: modelData.rect.x
                 y: modelData.rect.y
