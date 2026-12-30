@@ -180,10 +180,10 @@ Singleton {
         onTriggered: route.running = true
     }
 
-    // a disk fills slowly: once a minute.
+    // a disk fills slowly: once a minute; /nix is on the persistent filesystem even when / is tmpfs.
     Process {
         id: diskUse
-        command: [Config.cmd.df, "-kP", "/"]
+        command: [Config.cmd.df, "-kP", "/nix"]
         stdout: StdioCollector {
             onStreamFinished: {
                 const fields = text.trim().split("\n").pop().trim().split(/\s+/);
