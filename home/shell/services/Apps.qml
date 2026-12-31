@@ -8,8 +8,8 @@ import qs.config
 Singleton {
     id: root
 
-    // every app, and those the launcher shows: one hidden in preferences is hidden from the deck,
-    // and from nilo, too. kept as ids in apps.json, with no rebuild.
+    // every app, and those the launcher shows: one hidden in preferences is hidden from nilo,
+    // too. kept as ids in apps.json, with no rebuild.
     readonly property var every: DesktopEntries.applications.values
         .filter(e => !e.noDisplay)
         .sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()))

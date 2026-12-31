@@ -68,7 +68,6 @@ Scope {
                     anchors.fill: parent
                 }
 
-                // hidden, preferences keeps nothing: a pairing still open goes with it.
                 Loader {
                     anchors.fill: parent
                     active: win.visible

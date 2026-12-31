@@ -14,14 +14,6 @@ Item {
     focus: active
     onActiveChanged: if (active) Qt.callLater(() => { if (root.active) root.forceActiveFocus(); })
     Keys.onEscapePressed: Drawers.close()
-    Keys.onPressed: event => {
-        const paste = (event.key === Qt.Key_V && event.modifiers & Qt.ControlModifier)
-            || (event.key === Qt.Key_Insert && event.modifiers & Qt.ShiftModifier);
-        if (paste && Vector.enabled) {
-            Vector.send("");
-            event.accepted = true;
-        }
-    }
 
     implicitHeight: layout.implicitHeight + 22 + 24
 
@@ -65,18 +57,6 @@ Item {
                     text: Case.sentence(clock.date.toLocaleString(Qt.locale(Lang.locale), Lang.dateLong))
                     color: Tokens.dim
                     font.pixelSize: Tokens.textLarge
-                }
-
-                Item {
-                    Layout.fillHeight: true
-                    visible: !Vector.enabled
-                }
-
-                VectorBox {
-                    Layout.topMargin: 6
-                    Layout.fillWidth: true
-                    Layout.fillHeight: true
-                    visible: Vector.enabled
                 }
             }
 

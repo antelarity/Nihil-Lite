@@ -11,7 +11,7 @@ import qs.background
 import qs.settings
 
 ShellRoot {
-    readonly property var services: [Drawers, Osd, Glyph, Notifs, Battery, Audio, Network, Nilo, Machine, Clipboard, Apps, Media, Recorder, Downloads, Switcher, Vector, KeyboardLayout]
+    readonly property var services: [Drawers, Osd, Glyph, Notifs, Battery, Audio, Network, Nilo, Machine, Clipboard, Apps, Media, Recorder, Downloads, Switcher, KeyboardLayout]
 
     Variants {
         model: Quickshell.screens

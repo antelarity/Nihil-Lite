@@ -17,13 +17,6 @@ let
 		agent = lib.optionalString nihil.nilo.enable "${import ./nilo { inherit pkgs lib osConfig; inherit (commands) terminal; }}/bin/nilo-agent";
 	};
 
-	deck =
-	{
-		enabled = nihil.deck.enable;
-		command = "${profile}/nihil-deck";
-		inherit (nihil.deck) port;
-	};
-
 	# the desktop's widgets; preferences shows each by its text, cfgwidgetclock for clock. only
 	# the first ones are on until preferences says otherwise.
 	widgets = [ "clock" "calendar" "network" "system" "media" "weather" "photo" "note" "github" ];
@@ -78,7 +71,6 @@ let
 		pavucontrol = "${pkgs.pavucontrol}/bin/pavucontrol";
 		blueman = "${pkgs.blueman}/bin/blueman-manager";
 		terminal = "${profile}/kitty";
-		watch = "${profile}/nihil-watch";
 		editor = "${profile}/nvim";
 		lock = "${profile}/lock-screen";
 		powerOff = "${profile}/power-off";
@@ -117,7 +109,6 @@ let
 		    readonly property var sounds: (${builtins.toJSON sounds})
 		    readonly property var cmd: (${builtins.toJSON commands})
 		    readonly property var nilo: (${builtins.toJSON nilo})
-		    readonly property var deck: (${builtins.toJSON deck})
 
 		    readonly property string wallpaperDir: "${nihil.wallpapers}"
 		    readonly property string wallpaperCacheDir: "${config.xdg.cacheHome}/nihil/wallpapers"

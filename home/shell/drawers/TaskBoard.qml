@@ -36,8 +36,8 @@ Item {
     property point dragAt: Qt.point(0, 0)
     property string editingId: ""
     property Item editor: null
-    // deleting a card, or clearing the done, takes a second click within a few seconds: it goes
-    // to every device. "card:" and its id, or "clear".
+    // deleting a card, or clearing the done, takes a second click within a few seconds:
+    // "card:" and its id, or "clear".
     property string armed: ""
     // the card the keyboard was on, to go back to once it has moved or changed.
     property string focusId: ""

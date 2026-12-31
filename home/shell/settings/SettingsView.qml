@@ -9,8 +9,7 @@ Item {
 
     readonly property var pages: [
         { name: "look", title: Lang.cfgLook, file: "PageLook.qml" },
-        { name: "apps", title: Lang.cfgApps, file: "PageApps.qml" },
-        { name: "devices", title: Lang.cfgDevices, file: "PageDevices.qml" }
+        { name: "apps", title: Lang.cfgApps, file: "PageApps.qml" }
     ]
     readonly property var current: pages.find(page => page.name === Machine.page) ?? pages[0]
 

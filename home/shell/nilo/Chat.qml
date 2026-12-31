@@ -129,9 +129,6 @@ Item {
                 : (setting === "volume" || setting === "brightness" || setting === "night") ? Lang.percent.arg(data.value) : String(data.value ?? "");
             return Lang.toolControlled.arg(label).arg(value);
         }
-        case "send_to_phone":
-            if (running) return Lang.toolSending;
-            return data.declined ? Lang.toolDeclined : Lang.toolSent;
         }
         return name;
     }
@@ -149,7 +146,6 @@ Item {
         switch (facts.what) {
         case "type": return Lang.confirmType.arg(facts.app ?? "");
         case "keys": return Lang.confirmKeys.arg(facts.app ?? "");
-        case "send": return Lang.confirmSend;
         case "search": return Lang.confirmSearch;
         case "fetch": return Lang.confirmFetch;
         case "open": return Lang.confirmOpenUrl;

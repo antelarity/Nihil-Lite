@@ -617,11 +617,6 @@ SCHEMAS = {
         {"setting": {"type": "string", "enum": list(CONTROLS)},
          "value": {"type": "string", "description": "A number, +10 or -10, on, off, toggle, next, prev or a name"}},
         ["setting"])),
-    "send_to_phone": ("desktop", schema(
-        "send_to_phone",
-        "Send a text, or a file of this computer by its path, to the user's devices (a phone, a watch) with Vector.",
-        {"text": {"type": "string", "description": "A text to send"},
-         "path": {"type": "string", "description": "Or a file to send, by its path (~/…)"}})),
 }
 
 HOME_FILES = {
@@ -662,13 +657,13 @@ SECRETS = (
     "~/.ssh", "~/.gnupg", "~/.password-store", "~/.local/share/keyrings", "~/.local/share/kwalletd", "~/.pki",
     "~/.mozilla", "~/.zen", "~/.librewolf", "~/.floorp", "~/.config/chromium", "~/.config/google-chrome",
     "~/.config/BraveSoftware", "~/.config/vivaldi", "~/.config/microsoft-edge", "~/.thunderbird",
-    "~/.aws", "~/.azure", "~/.kube", "~/.docker", "~/.config/gh", "~/.config/hub", "~/.local/state/nihil/deck",
+    "~/.aws", "~/.azure", "~/.kube", "~/.docker", "~/.config/gh", "~/.config/hub",
     "~/.netrc", "~/.git-credentials", "~/.pgpass", "~/.npmrc", "~/.pypirc", "~/.config/rclone",
     "~/.config/sops", "~/.config/nix/nix.conf", "~/.cargo/credentials", "~/.cargo/credentials.toml",
     "~/.config/containers/auth.json", "~/.terraform.d", "~/.config/Signal", "~/.local/share/TelegramDesktop",
     "~/.config/discord", "~/.config/vesktop", "~/.config/Bitwarden", "~/.config/keepassxc",
     "~/.local/share/evolution", "~/.config/evolution", "~/.var/app",
-    "/etc/ssh", "/etc/nix/netrc", "/run/secrets", "/run/agenix", "/run/agenix.d", "/var/lib/nihil/deck",
+    "/etc/ssh", "/etc/nix/netrc", "/run/secrets", "/run/agenix", "/run/agenix.d",
 )
 # folders that hold keys or profiles wherever they are: a copy of ~/.gnupg in a backup is as secret.
 SECRET_DIRS = {".ssh", ".gnupg", ".password-store", "keyrings", "kwalletd", ".pki", ".mozilla", ".thunderbird",
@@ -731,16 +726,6 @@ def in_git(path, stop):
             return True
         folder = os.path.dirname(folder)
     return os.path.lexists(os.path.join(stop, ".git"))
-
-
-VECTOR_ERRORS = {
-    "big": "it is too big for Vector",
-    "secret": "Vector does not send keys or passwords",
-    "empty": "there is nothing in it to send",
-    "folder": "it is a folder: Vector sends files",
-    "busy": "Vector is sending something else: try again in a moment",
-    "off": "Vector is off: a device has to be paired in Preferences, Devices first",
-}
 
 
 RUNS = {".desktop", ".exe", ".msi", ".bat", ".cmd", ".com", ".appimage", ".sh", ".bash", ".zsh", ".fish", ".py",
@@ -1346,9 +1331,6 @@ class Tools:
             for key in ("setting", "value"):
                 if key in result:
                     facts[key] = result[key]
-        elif name == "send_to_phone":
-            facts["declined"] = bool(result.get("declined"))
-            facts["sent"] = result.get("sent", "")
         elif name == "run_command":
             facts["declined"] = bool(result.get("declined"))
             facts["terminal"] = bool(result.get("terminal"))
@@ -2295,41 +2277,6 @@ class Tools:
             return {"error": str(answer.get("error") or f"{setting} did not change")}
         return {"ok": True, "setting": setting, "value": str(answer.get("value", value))}
 
-    def send_to_phone(self, text="", path="", cancel=None):
-        text, path = str(text or ""), str(path or "").strip()
-        if not text.strip() and not path:
-            return {"error": "say what to send: a text or a file's path"}
-        full = ""
-        why = []
-        if path:
-            _, full, rel = self.resolve(path)
-            if not os.path.isfile(full):
-                return {"error": f"{rel} is not a file"}
-            home = os.path.realpath(os.path.expanduser("~"))
-            if os.path.commonpath([home, full]) != home:
-                why.append("outside")
-            detail = {"path": rel}
-        else:
-            detail = {"text": visible(text)}
-        why += (["sensitive"] if sensitive(text) else []) + self.outside()
-        if why and not self.ask_desktop("send", None, why, cancel, **detail):
-            return {"declined": True, "note": "The user did not confirm. Nothing was sent."}
-        answer = self.agent.call_shell("vector", {"path": full} if full else {"text": text[:100000]}, cancel,
-                                       seconds=30)
-        if not isinstance(answer, dict):
-            return {"error": "the desktop did not answer"}
-        if not answer.get("ok"):
-            error = str(answer.get("error") or "")
-            return {"error": VECTOR_ERRORS.get(error, error or "Vector did not take it")}
-        result = {"ok": True, "sent": os.path.basename(full) if full else "text"}
-        devices = [str(name) for name in answer.get("devices") or []][:8]
-        if devices:
-            result["devices"] = devices
-        else:
-            result["note"] = "No device is connected: it waits in Vector until one is."
-        return result
-
-
     def folder(self, cwd):
         home = os.path.expanduser("~")
         default = os.path.expanduser(str(self.agent.settings.get("repo") or ""))
@@ -2540,7 +2487,7 @@ PROMPT = {
                    "controls what plays and puts on a song by its name; control changes the volume, the microphone, "
                    "the brightness, do not disturb, caffeine, the night light and its strength, Wi-Fi, Bluetooth, "
                    "the wallpaper and the workspace shown, takes screenshots and records "
-                   "the screen; send_to_phone sends something to the user's devices. To look for a video, open its search "
+                   "the screen. To look for a video, open its search "
                    "(https://www.youtube.com/results?search_query=…) with open_app. Do it straight away when asked, "
                    "without asking first: whatever carries a risk, the user confirms already.",
         "look": ", and look_at_screen lets you see the screen",

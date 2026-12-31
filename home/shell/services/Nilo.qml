@@ -163,7 +163,6 @@ Singleton {
         switch (c.what) {
         case "type": return Lang.confirmType.arg(c.app ?? "") + ": " + plain(c.text ?? "");
         case "keys": return Lang.confirmKeys.arg(c.app ?? "") + ": " + (c.keys ?? "");
-        case "send": return Lang.confirmSend + ": " + (c.path ?? plain(c.text ?? ""));
         case "search": return Lang.confirmSearch + ": " + plain(c.text ?? "");
         case "fetch": return Lang.confirmFetch + ": " + (c.text ?? "");
         case "open": return Lang.confirmOpenUrl + ": " + (c.text ?? "");
@@ -270,15 +269,6 @@ Singleton {
         }
         asides = asides.concat([id]);
         asideLater.restart();
-    }
-
-    // the answer goes back once the deck has said what it did: sent, waiting for a device, or why not.
-    function toPhone(e: var): void {
-        const done = result => send(Object.assign({ op: "answer", id: e.id }, result.ok
-            ? { ok: true, devices: result.devices ?? [] } : { ok: false, error: String(result.error ?? "vector") }));
-        if (!Vector.enabled) done({ error: "off" });
-        else if (e.path) Vector.send(e.path, done);
-        else Vector.sendText(String(e.text ?? ""), done);
     }
 
     function tell(kind: string): void {
@@ -581,9 +571,6 @@ Singleton {
             if (answer) send(Object.assign({ op: "answer", id: e.id }, answer));
             break;
         }
-        case "vector":
-            toPhone(e);
-            break;
         case "confirm":
             confirmAll = false;
             confirm = e;

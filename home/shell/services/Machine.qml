@@ -57,8 +57,7 @@ Singleton {
         if (root.arranging)
             root.stopArranging(true);
         root.screen = Hyprland.focusedMonitor?.name ?? "";
-        // "phone", as the page was called before it had devices of every kind.
-        root.page = name === "phone" ? "devices" : name !== "" ? name : "look";
+        root.page = name !== "" ? name : "look";
         root.shown = true;
     }
 

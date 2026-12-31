@@ -2,19 +2,19 @@
 
 var KEEP_REMOVED = 60 * 24 * 60 * 60 * 1000;
 var AHEAD = 24 * 60 * 60 * 1000;
-// the most the deck takes in one board (deck.py's): past them, a device's sync would fail for good.
+// the most a board holds: past them, sync would fail for good.
 var CARDS_MAX = 1000;
 var REMOVED_MAX = 10000;
 var ID_MAX = 64;
 
-// a stamp from elsewhere (a device, tasks.json), as the merge can use it: whole milliseconds, at
+// a stamp from elsewhere (tasks.json), as the merge can use it: whole milliseconds, at
 // most a day ahead of now, or else the oldest. one past 2^53, or infinity, would stop the clock
 // for good, and every edit made here would lose from then on.
 function stampOf(value, now) {
     return Number.isSafeInteger(value) && value >= 0 && value <= now + AHEAD ? value : 0;
 }
 
-// an id the deck takes, and one a plain object can be keyed by: "__proto__" or "constructor"
+// an id a board takes, and one a plain object can be keyed by: "__proto__" or "constructor"
 // would reach into what every object shares.
 function usable(id) {
     return typeof id === "string" && id !== "" && id.length <= ID_MAX && !(id in Object.prototype);
@@ -42,12 +42,12 @@ function recent(mine, theirs, now) {
              removed: theirs.removed || {} };
 }
 
-// a device's board, as this computer takes it in.
+// another board, as this computer takes it in.
 function sync(mine, board, now) {
     return merge(mine, recent(mine, trusted(board, now), now), now);
 }
 
-// the newest removed_max removals: all a board the deck takes back can hold.
+// the newest removed_max removals: all a board takes back can hold.
 function newest(removed) {
     const ids = Object.keys(removed);
     if (ids.length <= REMOVED_MAX)
