@@ -1,7 +1,7 @@
 import QtQuick
 import qs.theme
 
-// plain text unless a use asks for more: titles, names, networks and what nilo shows come from
+// plain text unless a use asks for more: titles, names and networks come from
 // outside, and as markup they could hide words or load a picture from anywhere.
 Text {
     textFormat: Text.PlainText

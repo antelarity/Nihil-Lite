@@ -7,7 +7,7 @@ import qs.config
 import qs.services
 import qs.components
 import "Desk.js" as Desk
-import "../nilo/Markdown.js" as Markdown
+import "../components/Markdown.js" as Markdown
 
 Scope {
     id: root

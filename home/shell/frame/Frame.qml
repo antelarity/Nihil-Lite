@@ -7,7 +7,6 @@ import qs.config
 import qs.services
 import qs.components
 import qs.drawers
-import qs.nilo
 
 Scope {
     id: root
@@ -24,7 +23,7 @@ Scope {
     readonly property int edge: Tokens.frameThickness
 
     // a screen unplugged with a drawer open takes it along: left as it was, the other screens'
-    // hot edges, which wait for no drawer to be open, and nilo's peek would stay shut.
+    // hot edges, which wait for no drawer to be open, would stay shut.
     Component.onDestruction: if (Drawers.screen === root.output) Drawers.close()
 
     Exclusions {
@@ -103,8 +102,7 @@ Scope {
         readonly property real panelL: Math.min(height - 2 * root.edge - 96, 860)
         readonly property real panelD: 400
         readonly property real launcherW: Math.min(860, innerW - 120)
-        property real launcherD: launcher.niloMode ? Math.min(680, height - 2 * root.edge - 140) : 470
-        Behavior on launcherD { NumberAnimation { duration: Tokens.animDrawer; easing.type: Easing.OutCubic } }
+        readonly property real launcherD: 470
         readonly property real wallW: Math.min(innerW - 120, Math.max(460, wallPicker.implicitWidth))
         readonly property real wallD: 214
         readonly property real clipW: Math.min(680, innerW - 120)
@@ -115,15 +113,6 @@ Scope {
         readonly property real osdL: 300
         readonly property real osdD: 64
 
-        readonly property bool peekOpen: root.hasBar && Nilo.peeking && Nilo.peekScreen === root.output
-            && Drawers.current === ""
-        property real peekP: peekOpen ? 1 : 0
-        Behavior on peekP { NumberAnimation { duration: Tokens.animDrawer; easing.type: Easing.OutCubic } }
-        readonly property real peekD: 400
-        readonly property real peekL: Math.min(peek.implicitHeight, height - 2 * root.edge - 2 * (Tokens.frameRadius + Tokens.fillet))
-        readonly property real peekA: Math.max(root.edge + Tokens.frameRadius + Tokens.fillet,
-            Math.min(barHit.eyesY - peekL / 2, height - root.edge - Tokens.frameRadius - Tokens.fillet - peekL))
-
         readonly property var bumps: [
             { edge: 0, a: centerX - dashW / 2, b: centerX + dashW / 2, d: dashD * dashP },
             { edge: 0, a: centerX - clipW / 2, b: centerX + clipW / 2, d: clipD * clipP },
@@ -131,8 +120,7 @@ Scope {
             { edge: 1, a: root.edge, b: root.edge + panelL, d: panelD * panelP },
             { edge: 1, a: height / 2 - osdL / 2, b: height / 2 + osdL / 2, d: panelP > 0 ? 0 : osdD * osdP },
             { edge: 2, a: centerX - launcherW / 2, b: centerX + launcherW / 2, d: launcherD * launcherP },
-            { edge: 2, a: centerX - wallW / 2, b: centerX + wallW / 2, d: wallD * wallP },
-            { edge: 3, a: peekA, b: peekA + peekL, d: peekD * peekP }
+            { edge: 2, a: centerX - wallW / 2, b: centerX + wallW / 2, d: wallD * wallP }
         ]
 
         mask: Region {
@@ -147,8 +135,6 @@ Scope {
                 Region { item: wallHit },
                 Region { item: clipHit },
                 Region { item: ovHit },
-                Region { item: peekHit },
-                Region { item: wander.hit },
                 Region { item: popups }
             ]
         }
@@ -464,24 +450,6 @@ Scope {
                 }
             }
 
-            Item {
-                id: peekHit
-                x: root.inset
-                y: win.peekA
-                width: win.peekP > 0 ? win.peekD * win.peekP : 0
-                height: win.peekL
-                clip: true
-
-                Peek {
-                    id: peek
-                    shown: win.peekOpen
-                    anchors.right: parent.right
-                    width: win.peekD
-                    height: win.peekL
-                    opacity: win.reveal(win.peekP)
-                }
-            }
-
             // in the corner as a window sits there: its gap from the frame, its corners concentric.
             Popups {
                 id: popups
@@ -491,15 +459,6 @@ Scope {
                 anchors.rightMargin: root.edge + Tokens.windowGap
                 output: root.output
                 suppressed: win.panelP > 0
-            }
-
-            Wander {
-                id: wander
-                output: root.output
-                inset: root.inset
-                edge: root.edge
-                homeX: root.hasBar ? root.inset / 2 : root.edge + 40
-                homeY: root.hasBar ? barHit.eyesY : root.edge + 40
             }
         }
     }

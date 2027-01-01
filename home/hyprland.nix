@@ -22,11 +22,6 @@ let
 	focusWorkspace = workspace: ''hl.dsp.focus({ workspace = "${workspace}" })'';
 	moveToWorkspace = workspace: ''hl.dsp.window.move({ workspace = "${workspace}" })'';
 
-	niloBinds = lib.optionals osConfig.nihil.nilo.enable
-	[
-		(bind "SUPER + SHIFT + code:201" (exec "nihil-ipc nilo toggle"))
-	];
-
 	keys = osConfig.nihil.binds;
 	actions =
 	{
@@ -45,9 +40,6 @@ let
 		special = withSound sound.special "hl.dsp.workspace.toggle_special()";
 		toSpecial = ''hl.dsp.window.move({ workspace = "special" })'';
 		nextWorkspace = ''hl.dsp.focus({ workspace = "e+1" })'';
-	} // lib.optionalAttrs osConfig.nihil.nilo.enable
-	{
-		nilo = exec "nihil-ipc nilo toggle";
 	};
 	programBinds = map (program: bind (canonical program.keys) (exec program.exec))
 		(builtins.filter (program: program.keys != null) osConfig.nihil.programs);
@@ -75,9 +67,9 @@ let
 		lib.concatStringsSep "+" (lib.sort (a: b: a < b) (map modifier (lib.init p)) ++ [ (lib.toUpper (lib.last p)) ]);
 	recordScreen = if keys.screenshot != null && !(hasShift keys.screenshot) then canonical "SHIFT + ${keys.screenshot}" else null;
 	recordRegion = if keys.snip or null != null && !(hasShift keys.snip) then canonical "SHIFT + ${keys.snip}" else null;
-	# everything a key does, nilo only when it is on: two on one key would both fire.
+	# everything a key does.
 	bound = lib.mapAttrsToList (name: combo: { inherit name combo; })
-			(lib.filterAttrs (name: combo: combo != null && (name != "nilo" || osConfig.nihil.nilo.enable)) keys)
+			(lib.filterAttrs (_: combo: combo != null) keys)
 		++ lib.optional (recordScreen != null) { name = "recording the screen"; combo = recordScreen; }
 		++ lib.optional (recordRegion != null) { name = "recording an area"; combo = recordRegion; }
 		++ map (program: { name = program.name; combo = program.keys; })
@@ -519,7 +511,6 @@ in
 			++ actionBinds
 			++ clipboardBinds
 			++ programBinds
-			++ niloBinds
 			++ workspaceBinds;
 
 			on =

@@ -6,7 +6,6 @@ import qs.theme
 import qs.config
 import qs.services
 import qs.components
-import qs.nilo
 
 Item {
     id: root
@@ -16,13 +15,8 @@ Item {
     property string armed: ""
     property string result: ""
 
-    readonly property string mode: query.startsWith("?") ? "nilo" : query.startsWith(">") ? "actions"
-        : query.startsWith("=") ? "calc" : "apps"
+    readonly property string mode: query.startsWith(">") ? "actions" : query.startsWith("=") ? "calc" : "apps"
     readonly property string term: mode === "apps" ? query : query.slice(1).trim()
-    readonly property bool niloMode: mode === "nilo"
-
-    property real niloP: niloMode ? 1 : 0
-    Behavior on niloP { NumberAnimation { duration: Tokens.animDrawer; easing.type: Easing.OutCubic } }
 
     readonly property var apps: mode === "apps" ? Apps.search(term) : []
 
@@ -45,8 +39,7 @@ Item {
 
     onActiveChanged: {
         if (active) {
-            input.text = Nilo.summon ? "?" : "";
-            Nilo.summon = false;
+            input.text = "";
             armed = "";
             result = "";
             grid.currentIndex = 0;
@@ -57,29 +50,11 @@ Item {
             armed = "";
             input.text = "";
         }
-        syncNilo();
     }
 
     function modifierOnly(key: int): bool {
         return [Qt.Key_Shift, Qt.Key_Control, Qt.Key_Meta, Qt.Key_Alt, Qt.Key_AltGr, Qt.Key_Super_L, Qt.Key_Super_R,
                 Qt.Key_Hyper_L, Qt.Key_Hyper_R, Qt.Key_CapsLock, Qt.Key_NumLock].indexOf(key) >= 0;
-    }
-
-    function syncNilo(): void {
-        if (active || Nilo.shown) Nilo.shown = active && niloMode;
-        if (active && niloMode) Nilo.start();
-    }
-
-    onNiloModeChanged: syncNilo()
-
-    Connections {
-        target: Nilo
-        function onSummoned() {
-            if (!root.active) return;
-            root.syncNilo();
-            if (!root.niloMode) input.text = "?";
-            input.forceActiveFocus();
-        }
     }
 
     onQueryChanged: {
@@ -89,7 +64,6 @@ Item {
         // a result belongs to its sum: none until the new one is worked out.
         result = "";
         if (query.startsWith("=")) calcDelay.restart();
-        if (query.startsWith("?") && query.slice(1).trim() !== "") Nilo.warm();
     }
 
     function launch(entry): void {
@@ -118,8 +92,7 @@ Item {
     }
 
     function accept(): void {
-        if (mode === "nilo") niloView.accept(term);
-        else if (mode === "apps" && apps.length > 0) launch(apps[Math.max(0, grid.currentIndex)]);
+        if (mode === "apps" && apps.length > 0) launch(apps[Math.max(0, grid.currentIndex)]);
         else if (mode === "actions") runAction(actions[list.currentIndex]);
         else if (mode === "calc" && result) {
             // other programs read a minus as ascii's, not qalc's U+2212.
@@ -183,26 +156,10 @@ Item {
         }
     }
 
-    NiloView {
-        id: niloView
-        x: Tokens.drawerPadding
-        y: 14
-        width: parent.width - 2 * Tokens.drawerPadding
-        height: Math.max(0, search.y - y - 16)
-        visible: root.niloP > 0 && root.opacity > 0
-        opacity: root.niloP
-        active: root.active && root.niloMode
-        question: root.niloMode ? root.term : ""
-        caret: input.cursorRectangle.x / Math.max(1, input.width)
-        onCleared: input.text = "?"
-        onRefocus: input.forceActiveFocus()
-    }
-
     Surface {
         id: search
         x: Tokens.drawerPadding
-        // at the top, or with nilo at the foot, 50 from it.
-        y: Tokens.drawerPaddingTop + root.niloP * (root.height - height - 50 - Tokens.drawerPaddingTop)
+        y: Tokens.drawerPaddingTop
         width: parent.width - 2 * Tokens.drawerPadding
         height: 48
         radius: Tokens.radiusCard
@@ -217,18 +174,6 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             glyph: root.mode === "calc" ? Icons.calculator : root.mode === "actions" ? Icons.chevron : Icons.search
             color: Tokens.muted
-            opacity: 1 - root.niloP
-        }
-
-        Eyes {
-            anchors.centerIn: searchIcon
-            eyeWidth: 4
-            eyeHeight: 11
-            gap: 5
-            mood: niloView.mood
-            pulse: Nilo.pulse
-            opacity: root.niloP
-            visible: opacity > 0 && root.opacity > 0
         }
 
         QQC.TextField {
@@ -252,26 +197,10 @@ Item {
             font.pixelSize: Tokens.textSmall
             onTextChanged: root.query = text
             onAccepted: root.accept()
-            Keys.onEscapePressed: if (!(root.niloMode && niloView.back())) Drawers.close()
+            Keys.onEscapePressed: Drawers.close()
             Keys.onPressed: event => {
                 if (Drawers.byHover && !root.modifierOnly(event.key)) Drawers.byHover = false;
-                if (root.niloMode ? niloView.key(event) : root.move(event.key)) event.accepted = true;
-            }
-
-            Txt {
-                x: input.leftPadding + mark.advanceWidth + 10
-                anchors.verticalCenter: parent.verticalCenter
-                visible: input.text === "?" && niloView.view === "chat"
-                text: Lang.niloAsk
-                color: Tokens.muted
-                font.family: Tokens.fontMono
-                font.pixelSize: Tokens.textSmall
-            }
-
-            TextMetrics {
-                id: mark
-                font: input.font
-                text: "?"
+                if (root.move(event.key)) event.accepted = true;
             }
         }
 
@@ -280,8 +209,7 @@ Item {
             anchors.right: parent.right
             anchors.rightMargin: 20
             anchors.verticalCenter: parent.verticalCenter
-            text: root.mode === "apps" ? Case.count(root.apps.length, Lang.appsCountOne, Lang.appsCount) : root.mode === "actions" ? Lang.actions
-                : root.mode === "nilo" ? Lang.nilo : Lang.calculator
+            text: root.mode === "apps" ? Case.count(root.apps.length, Lang.appsCountOne, Lang.appsCount) : root.mode === "actions" ? Lang.actions : Lang.calculator
         }
     }
 
@@ -448,7 +376,6 @@ Item {
         anchors.bottom: parent.bottom
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottomMargin: 16
-        text: root.mode === "nilo" ? niloView.hint : root.mode === "calc" ? Lang.hintCalc
-            : Config.nilo.enabled ? Lang.hintAppsNilo : Lang.hintApps
+        text: root.mode === "calc" ? Lang.hintCalc : Lang.hintApps
     }
 }

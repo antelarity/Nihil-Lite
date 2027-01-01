@@ -1,19 +1,15 @@
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
-import Quickshell.Hyprland
 import qs.theme
 import qs.config
 import qs.services
 import qs.components
-import qs.nilo
 
 Item {
     id: root
 
     required property string output
-
-    readonly property real eyesY: tail.y + eyes.y + eyes.height / 2
 
     Column {
         anchors.top: parent.top
@@ -45,46 +41,10 @@ Item {
     }
 
     Column {
-        id: tail
         anchors.bottom: parent.bottom
         anchors.bottomMargin: 16
         anchors.horizontalCenter: parent.horizontalCenter
         spacing: 18
-
-        Item {
-            id: eyes
-            anchors.horizontalCenter: parent.horizontalCenter
-            width: 24
-            height: 14
-            visible: Nilo.enabled && (Nilo.loaded || Nilo.loading || Nilo.busy || Nilo.peeking
-                || (Nilo.pull !== null && Nilo.pull.status !== "error"))
-            opacity: Nilo.roaming && (Hyprland.focusedMonitor?.name ?? "") === root.output ? 0 : 1
-
-            Behavior on opacity { NumberAnimation { duration: Tokens.animDrawer } }
-
-            Eyes {
-                anchors.centerIn: parent
-                eyeWidth: 4
-                eyeHeight: 11
-                gap: 5
-                mood: Nilo.confirm !== null && !Nilo.shown ? "alert"
-                    : Nilo.peeking && Nilo.peekScreen === root.output
-                    ? (Nilo.peekKind === "error" ? "error" : "happy")
-                    : Nilo.busy ? (Nilo.phase === "writing" ? "writing" : "thinking") : Nilo.loading ? "waking"
-                    : Nilo.loaded ? "idle" : "asleep"
-                pulse: Nilo.pulse
-            }
-
-            MouseArea {
-                anchors.fill: parent
-                anchors.margins: -6
-                cursorShape: Qt.PointingHandCursor
-                Accessible.role: Accessible.Button
-                Accessible.name: Lang.bindNilo
-                Accessible.onPressAction: Nilo.toggle()
-                onClicked: Nilo.toggle()
-            }
-        }
 
         Tray {
             anchors.horizontalCenter: parent.horizontalCenter

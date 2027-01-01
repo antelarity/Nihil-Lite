@@ -42,10 +42,6 @@ Singleton {
         root.rise(Tokens.ink);
     }
 
-    function nilo(): void {
-        root.sweep(Tokens.ink, 1, 3);
-    }
-
     IpcHandler {
         target: "glyph"
 

@@ -4,7 +4,7 @@ import qs.theme
 
 // beside a list or a page longer than what shows: a line of muted, there while there's more than
 // fits, as long as the part that shows and as far down. what the keyboard moves to on it comes into
-// sight, as in nilo's settings.
+// sight, as in preferences.
 QQC.ScrollIndicator {
     id: root
 

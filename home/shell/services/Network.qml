@@ -43,7 +43,7 @@ Singleton {
     }
 
     // a scan asked for while one runs comes after it, once however often it was asked: what
-    // asked may know of something newer (a network just joined, wi-fi just turned on for nilo).
+    // asked may know of something newer (a network just joined, wi-fi just turned on).
     // what waits for one is told when it's read.
     property var scanWaiting: []
     property var scanNext: []
@@ -179,7 +179,7 @@ Singleton {
             return;
         const name = root.joining.name;
         root.wifiEnabled = true;
-        // what nilo may call a saved one: its profile's name, or its network's.
+        // a saved one: its profile's name, or its network's.
         const saved = Object.create(null);
         for (const profile of root.profiles)
             saved[profile.name] = profile.uuid;
@@ -282,7 +282,7 @@ Singleton {
         onExited: root.scan()
     }
 
-    // wi-fi on, and the card ready for it, before the networks are read for nilo.
+    // wi-fi on, and the card ready for it, before the networks are read.
     Process {
         id: looking
         command: [Config.cmd.sh, "-c", `nm=$1

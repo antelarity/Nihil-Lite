@@ -61,7 +61,6 @@ in
 {
     imports =
     [
-        ./nilo.nix
         ./ascii.nix
         (lib.mkRemovedOptionModule [ "nihil" "soundPack" ] "NIHIL has one pack of sounds, sounds/nihil.")
     ];

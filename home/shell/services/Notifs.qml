@@ -109,10 +109,6 @@ Singleton {
         return n.urgency === NotificationUrgency.Critical;
     }
 
-    function niloKind(n): string {
-        return String(n?.hints?.["x-nihil-nilo"] ?? "");
-    }
-
     function timeoutFor(n): int {
         if (isCritical(n)) return criticalTimeout;
         const t = Number(n.expireTimeout) || 0;
@@ -155,13 +151,6 @@ Singleton {
             const critical = root.isCritical(n);
             if (root.dnd && !critical) {
                 if (n.transient) n.expire();
-                return;
-            }
-
-            if (root.niloKind(n) !== "") {
-                Glyph.nilo();
-                Sounds.play(Config.sounds.notify, 0.4);
-                Nilo.peek(root.niloKind(n));
                 return;
             }
 

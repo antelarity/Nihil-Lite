@@ -136,7 +136,7 @@ function networks(text, saved) {
         .sort((a, b) => (b.active - a.active) || (b.saved - a.saved) || (b.signal - a.signal));
 }
 
-// the network nilo was asked to join: the one with that name, spaces, dashes, underscores and
+// the network asked to join: the one with that name, spaces, dashes, underscores and
 // case aside, or else the only one that holds it or that it holds. the saved ones first
 // (`saved`: a profile's name or its ssid, to its uuid), then those in range (`seen`: ssid, to
 // whether it asks for a password).

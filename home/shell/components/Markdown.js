@@ -73,8 +73,8 @@ function task(done, line, s) {
 }
 
 // s: the colours and fonts (ink, dim, code, surface, mono, icons); with s.breaks, a line's end
-// is one in what shows too, as in a note, rather than a space. titles and code go with s.size, as
-// in nilo; s.line, how tall a line is against its letters, goes in each block, for a textedit,
+// is one in what shows too, as in a note, rather than a space. titles and code go with s.size;
+// s.line, how tall a line is against its letters, goes in each block, for a textedit,
 // which has no lineheight of its own.
 function html(text, s) {
     const lines = escape(String(text ?? "")).split("\n");

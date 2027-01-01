@@ -9,7 +9,6 @@ let
         panel = "SUPER + P";
         colourPicker = "SUPER + H";
         lock = "SUPER + K";
-        nilo = "SUPER + I";
         settings = "SUPER + O";
         wallpapers = "SUPER + W";
         copy = "SUPER + C";

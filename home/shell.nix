@@ -11,12 +11,6 @@ let
 	calendar = import ./calendar { inherit pkgs; };
 	systemLocale = osConfig.i18n.extraLocaleSettings.LC_TIME or osConfig.i18n.defaultLocale;
 
-	nilo =
-	{
-		enabled = nihil.nilo.enable;
-		agent = lib.optionalString nihil.nilo.enable "${import ./nilo { inherit pkgs lib osConfig; inherit (commands) terminal; }}/bin/nilo-agent";
-	};
-
 	# the desktop's widgets; preferences shows each by its text, cfgwidgetclock for clock. only
 	# the first ones are on until preferences says otherwise.
 	widgets = [ "clock" "calendar" "network" "system" "media" "weather" "photo" "note" "github" ];
@@ -108,7 +102,6 @@ let
 		    readonly property string cavaConfig: "${cavaConfig}"
 		    readonly property var sounds: (${builtins.toJSON sounds})
 		    readonly property var cmd: (${builtins.toJSON commands})
-		    readonly property var nilo: (${builtins.toJSON nilo})
 
 		    readonly property string wallpaperDir: "${nihil.wallpapers}"
 		    readonly property string wallpaperCacheDir: "${config.xdg.cacheHome}/nihil/wallpapers"

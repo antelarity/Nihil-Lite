@@ -11,7 +11,7 @@ let
 		faint   = "5E5E5E";   # text of what can't be used      3.24:1
 		muted   = "858585";   # metadata, inactive icons        5.69:1
 		dim     = "A3A3A3";   # secondary text                  8.33:1
-		code    = "E6E6E6";   # code in notes and nilo's chat  16.83:1
+		code    = "E6E6E6";   # code in notes  16.83:1
 		ink     = "F2F2F2";   # primary text, lit leds         18.76:1
 		signal  = "D71921";   # interrupts only (never small text, 4.05:1)
 	};
