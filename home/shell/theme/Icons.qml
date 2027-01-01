@@ -40,6 +40,8 @@ Singleton {
     readonly property string next: g(0xF04AD)
     readonly property string prev: g(0xF04AE)
     readonly property string power: g(0xF0425)
+    readonly property var batteryLevels: [g(0xF007A), g(0xF007B), g(0xF007C), g(0xF007D), g(0xF007E), g(0xF007F), g(0xF0080), g(0xF0081), g(0xF0082), g(0xF0079)]
+    readonly property var batteryChargingLevels: [g(0xF089C), g(0xF0086), g(0xF0087), g(0xF0088), g(0xF089D), g(0xF0089), g(0xF089E), g(0xF008A), g(0xF008B), g(0xF0085)]
     readonly property string restart: g(0xF0709)
     readonly property string sleep: g(0xF04B2)
     readonly property string logout: g(0xF0343)
@@ -68,5 +70,10 @@ Singleton {
 
     function wifi(signal: int): string {
         return wifiLevels[Math.max(0, Math.min(4, Math.round(signal / 25)))];
+    }
+
+    function battery(level: real, charging: bool, full: bool): string {
+        const band = Math.max(0, Math.min(9, Math.round(level * 10) - 1));
+        return charging && !full ? batteryChargingLevels[band] : batteryLevels[band];
     }
 }

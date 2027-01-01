@@ -1,44 +1,53 @@
 import QtQuick
 import qs.theme
+import qs.config
 import qs.services
 import qs.components
 
 Item {
     id: root
 
-    property int scan: -1
+    readonly property int percent: Math.round(Battery.level * 100)
 
-    implicitWidth: 18
-    implicitHeight: meter.implicitHeight + 6 + percent.implicitHeight
+    implicitWidth: 24
+    implicitHeight: 24
 
-    DotMeter {
-        id: meter
-        anchors.horizontalCenter: parent.horizontalCenter
-        vertical: true
-        count: 10
-        dot: 5
-        gap: 3
-        value: Battery.level
-        litColor: Battery.low ? Tokens.interrupt : Tokens.ink
-        head: root.scan
+    Ico {
+        anchors.centerIn: parent
+        glyph: Icons.battery(Battery.level, Battery.charging, Battery.full)
+        font.pixelSize: 18
+        color: Battery.low ? Tokens.interrupt : Tokens.ink
     }
 
-    Label {
-        id: percent
-        anchors.top: meter.bottom
-        anchors.topMargin: 6
-        anchors.horizontalCenter: parent.horizontalCenter
-        text: String(Math.round(Battery.level * 100))
-        color: Battery.low ? Tokens.ink : Tokens.muted
+    Rectangle {
+        anchors.left: parent.right
+        anchors.leftMargin: 8
+        anchors.verticalCenter: parent.verticalCenter
+        width: tip.implicitWidth + 12
+        height: tip.implicitHeight + 8
+        radius: Tokens.radiusSmall
+        color: Tokens.surface
+        border.width: 1
+        border.color: Tokens.line
+        opacity: pointer.containsMouse ? 1 : 0
+        visible: opacity > 0
+
+        Behavior on opacity { NumberAnimation { duration: Tokens.animFast } }
+
+        Label {
+            id: tip
+            anchors.centerIn: parent
+            text: Lang.percent.arg(root.percent)
+            color: Tokens.ink
+        }
     }
 
-    // the charging sweep, a step every half second, and only where the bar is shown: each step is a
-    // frame of the whole screen.
-    Timer {
-        running: root.visible && Battery.charging && !Battery.full
-        interval: 500
-        repeat: true
-        onTriggered: root.scan = root.scan >= 9 ? meter.lit : root.scan + 1
-        onRunningChanged: if (!running) root.scan = -1
+    MouseArea {
+        id: pointer
+        anchors.fill: parent
+        anchors.margins: -6
+        hoverEnabled: true
+        Accessible.role: Accessible.StaticText
+        Accessible.name: Lang.batteryApp + " " + Lang.percent.arg(root.percent)
     }
 }
