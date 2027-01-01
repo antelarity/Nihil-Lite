@@ -5,8 +5,7 @@ Surface {
     id: root
 
     property string glyph: ""
-    // what it does, in words: its name for a screen reader, and shown beside it after a moment
-    // under the pointer, or while it has the keyboard's focus. a glyph alone says too little.
+    // what it does, in words: its name for a screen reader; a glyph alone says too little.
     required property string label
     // 36, or 28 beside a list's title, in a row or on a card.
     property int size: 36
@@ -21,10 +20,7 @@ Surface {
     property bool bare: false
     // no fill or ring, even under the pointer: the bar's tray chevron.
     property bool ghost: false
-    // false keeps the label for screen readers without a visible tooltip.
-    property bool tooltip: true
     readonly property alias hovered: area.containsMouse
-    property bool lingered: false
 
     signal clicked()
 
@@ -70,55 +66,5 @@ Surface {
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
         onClicked: root.clicked()
-        onExited: root.lingered = false
-    }
-
-    Timer {
-        interval: 600
-        running: root.tooltip && area.containsMouse && !root.lingered
-        onTriggered: root.lingered = true
-    }
-
-    Surface {
-        id: tip
-
-        // above it, or under it where there's no room above; and along, so as not to be cut by
-        // what it's in: the nearest that clips, or else the window.
-        property bool below: false
-        property real along: 0
-
-        function place(): void {
-            let area = root.parent;
-            while (area !== null && area.parent !== null && !area.clip)
-                area = area.parent;
-            if (area === null)
-                return;
-            const at = root.mapToItem(area, 0, 0);
-            tip.below = at.y < tip.height + 12 && area.height - at.y - root.height >= tip.height + 12;
-            const left = at.x + (root.width - tip.width) / 2;
-            tip.along = left < 4 ? 4 - left : Math.min(0, area.width - 4 - left - tip.width);
-        }
-
-        visible: root.tooltip && root.label !== "" && (root.lingered || root.activeFocus)
-        onVisibleChanged: {
-            if (visible)
-                tip.place();
-        }
-        z: 10
-        x: (parent.width - width) / 2 + along
-        y: below ? parent.height + 8 : -height - 8
-        width: words.implicitWidth + 16
-        height: words.implicitHeight + 8
-        radius: Tokens.radiusSmall
-        color: Tokens.raised
-        border.width: 1
-        border.color: Tokens.line
-
-        Label {
-            id: words
-            anchors.centerIn: parent
-            text: root.label
-            color: Tokens.ink
-        }
     }
 }

@@ -108,7 +108,6 @@ Column {
             glyph: Icons.chevron
             glyphRotation: root.expanded ? 90 : -90
             label: root.expanded ? Lang.trayHide : Lang.trayShow
-            tooltip: false
             lit: root.expanded
             onClicked: root.expanded = !root.expanded
         }
