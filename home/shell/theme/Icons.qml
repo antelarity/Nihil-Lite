@@ -25,9 +25,6 @@ Singleton {
     readonly property string check: g(0xF012C)
     readonly property string refresh: g(0xF0450)
     readonly property string cog: g(0xF0493)
-    readonly property string btOff: g(0xF00B2)
-    readonly property string btOn: g(0xF00AF)
-    readonly property string btConnected: g(0xF00B1)
     readonly property string volLow: g(0xF057F)
     readonly property string volMid: g(0xF0580)
     readonly property string volHigh: g(0xF057E)
@@ -61,15 +58,8 @@ Singleton {
     readonly property string plus: g(0xF0415)
     readonly property string coffee: g(0xF0176)
     readonly property string chevronLeft: g(0xF0141)
-    readonly property string copy: g(0xF018F)
     readonly property string broom: g(0xF00E2)
-    readonly property string download: g(0xF01DA)
     readonly property string pencil: g(0xF03EB)
-    readonly property string swap: g(0xF04E1)
-    readonly property string paste: g(0xF0192)
-    readonly property string file: g(0xF0214)
-    readonly property string video: g(0xF0567)
-    readonly property string open: g(0xF03CC)
 
     function volume(level: real, muted: bool): string {
         if (muted || level <= 0) return volMute;

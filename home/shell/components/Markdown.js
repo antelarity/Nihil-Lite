@@ -6,20 +6,9 @@ function escape(text) {
         .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
-// the host a link goes to, shown while the pointer is on it.
-function host(link) {
-    const m = /^https?:\/\/([^\/?#]+)/i.exec(String(link ?? ""));
-    return m ? m[1] : "";
-}
-
 function fence(line) {
     const m = /^(\s*)```/.exec(line);
     return m ? m[1].length : -1;
-}
-
-function language(line) {
-    const m = /^\s*```\s*([\w+#.-]+)/.exec(line);
-    return m ? m[1] : "";
 }
 
 function dedent(line, indent) {
@@ -173,41 +162,6 @@ function html(text, s) {
     flushPara();
     flushList();
     return out.join("");
-}
-
-function segments(text) {
-    const found = [];
-    let prose = [];
-    let code = null;
-    let indent = 0;
-    let lang = "";
-    function flushProse() {
-        if (prose.join("").trim() !== "")
-            found.push({ kind: "text", text: prose.join("\n") });
-        prose = [];
-    }
-    for (const line of String(text ?? "").split("\n")) {
-        const at = fence(line);
-        if (code !== null) {
-            if (at >= 0) {
-                found.push({ kind: "code", text: code.join("\n"), language: lang, open: false });
-                code = null;
-            } else {
-                code.push(dedent(line, indent));
-            }
-        } else if (at >= 0) {
-            flushProse();
-            code = [];
-            indent = at;
-            lang = language(line);
-        } else {
-            prose.push(line);
-        }
-    }
-    if (code !== null)
-        found.push({ kind: "code", text: code.join("\n"), language: lang, open: true });
-    flushProse();
-    return found;
 }
 
 // the text with the task on a line ticked, or unticked: what a task's mark, task:<line>, does.

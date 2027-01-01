@@ -52,7 +52,6 @@ let
 		notifySend = "${pkgs.libnotify}/bin/notify-send";
 		brightnessctl = "${pkgs.brightnessctl}/bin/brightnessctl";
 		pwPlay = "${pkgs.pipewire}/bin/pw-play";
-		rfkill = "${pkgs.util-linux}/bin/rfkill";
 		hyprsunset = "${pkgs.hyprsunset}/bin/hyprsunset";
 		ip = "${pkgs.iproute2}/bin/ip";
 		cava = "${pkgs.cava}/bin/cava";
@@ -63,9 +62,7 @@ let
 		uwsm = "${osConfig.programs.uwsm.package}/bin/uwsm";
 		xdgOpen = "${pkgs.xdg-utils}/bin/xdg-open";
 		pavucontrol = "${pkgs.pavucontrol}/bin/pavucontrol";
-		blueman = "${pkgs.blueman}/bin/blueman-manager";
 		terminal = "${profile}/kitty";
-		editor = "${profile}/nvim";
 		lock = "${profile}/lock-screen";
 		powerOff = "${profile}/power-off";
 		micLedSync = "${profile}/mic-led-sync";
@@ -108,12 +105,7 @@ let
 		    readonly property string customWallpaperDir: "${config.home.homeDirectory}/Images/Wallpapers"
 		    readonly property string defaultWallpaperSource: "${nihil.wallpaperSource}"
 		    readonly property string defaultWallpaperMode: "${nihil.wallpaperMode}"
-		    readonly property string defaultWallpaper: "${nihil.wallpaper}"
-		    readonly property string greeting: ${builtins.toJSON nihil.user.greeting}
 		    readonly property var binds: (${builtins.toJSON nihil.binds})
-		    readonly property var bindDefaults: (${builtins.toJSON nihil.bindDefaults.keys})
-		    readonly property var gestureDefaults: (${builtins.toJSON nihil.bindDefaults.gestures})
-		    readonly property var gestures: (${builtins.toJSON nihil.gestures})
 		    readonly property var programs: (${builtins.toJSON nihil.programs})
 		}
 	'';

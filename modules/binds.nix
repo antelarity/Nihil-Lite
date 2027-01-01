@@ -73,14 +73,6 @@ in
             description = "Keys for NIHIL's actions, over the defaults in modules/binds.nix; null for none.";
         };
 
-        bindDefaults = lib.mkOption
-        {
-            type = lib.types.attrs;
-            default = { inherit keys gestures programs; };
-            readOnly = true;
-            description = "NIHIL's own keys and fingers, before the configuration changes them.";
-        };
-
         programs = lib.mkOption
         {
             type = lib.types.listOf (lib.types.submodule
