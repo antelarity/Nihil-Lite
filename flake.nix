@@ -1,5 +1,5 @@
 {
-	description = "NIHIL fork for the Rime NixOS configuration";
+	description = "Nihil-Lite fork for the Rime NixOS configuration";
 
 	inputs =
 	{
