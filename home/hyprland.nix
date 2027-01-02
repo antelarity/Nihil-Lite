@@ -466,7 +466,7 @@ in
 				}
 				{ name = "suppress-maximize"; match.class = ".*"; suppress_event = "maximize"; }
 				# polkit has no class, so it keeps its own size.
-				{ name = "default-float"; match.class = ".+"; float = true; center = true; size = "monitor_w*0.7 monitor_h*0.65"; }
+				{ name = "default-float"; match.class = ".+"; float = true; center = true; size = "monitor_w*0.91 monitor_h*0.845"; }
 				(floatingPanel "wifi-float" "nm-connection-editor")
 				(floatingPanel "bluetooth-float" ".*blueman-manager.*")
 				(floatingPanel "vol-float" "org.pulseaudio.pavucontrol")
