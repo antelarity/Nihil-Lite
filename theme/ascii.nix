@@ -168,7 +168,7 @@ let
   hex = value: builtins.match "#[0-9A-Fa-f]{6}" value != null;
   raw = value: lib.removePrefix "#" value;
 
-  encode = name: overrides:
+  encode = name: overrides: scale:
     let
       shape = shapeIds.${name};
       isModel = builtins.hasAttr name models;
@@ -176,7 +176,8 @@ let
       base = (if isModel then space // (builtins.removeAttrs model [ "controls" ])
         else if name == "jupiter" then jupiter else frost) // { inherit shape; };
       scene = base // overrides;
-      inherit (scene) color size season shimmer snow speed fps detail glowLevel invert motion;
+      size = builtins.floor (scene.size * scale + 0.5);
+      inherit (scene) color season shimmer snow speed fps detail glowLevel invert motion;
       ink = scene.ink or (builtins.elemAt inks (color - 1));
       glow = scene.glow or (builtins.elemAt glows (color - 1));
       tint = scene.fallColor or scene.snowColor or scene.petalColor or scene.seedColor or scene.leafColor
